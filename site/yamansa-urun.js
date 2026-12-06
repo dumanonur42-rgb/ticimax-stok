@@ -2963,7 +2963,6 @@ if(!photos.length){[].forEach.call(document.querySelectorAll('#divMobileImageLis
 photos.forEach(function(p){p.src=p.src.replace(/\/cdn-cgi\/image\/[^\/]+\//,'/cdn-cgi/image/width=0,quality=85,format=webp/')});
 if(window.YG_PHOTOS)photos=window.YG_PHOTOS;
 var title='';(function(){var h=document.querySelector('.ProductName h1, h1');if(!h)return;h=h.cloneNode(true);[].forEach.call(h.querySelectorAll('.productcode'),function(e){e.parentNode.removeChild(e)});title=h.textContent||''})();title=title.replace(/\s+/g,' ').trim();
-var ctxTitle=(title+' '+((document.querySelector('#divUrunKodu, .ProductName .productcode')||{}).textContent||'')).replace(/\s+/g,' ').trim();
 // --- özellikler (sayfadaki Ürün Özellikleri listesinden; tahmin yok)
 var specs=[];[].forEach.call(document.querySelectorAll('#divTabOzellikler li'),function(li){var st=li.querySelector('strong');if(!st)return;var l=st.textContent.replace(/:\s*$/,'').trim();var v=li.textContent.replace(st.textContent,'').trim();if(l&&v)specs.push({l:l,v:v});});
 if(window.YG_SPECS)specs=window.YG_SPECS;
@@ -2971,7 +2970,7 @@ var rawSpecs=specs.map(function(s){return{l:s.l,v:s.v}});
 var onyazi=[];[].forEach.call(document.querySelectorAll('#divOnyazi table td'),function(td){var st=td.querySelector('strong');if(!st)return;var l=st.textContent.replace(/:\s*$/,'').trim(),v=td.textContent.replace(st.textContent,'').trim();if(l&&v)onyazi.push({l:l,v:v})});
 var crumbs=[];[].forEach.call(document.querySelectorAll('.breadcrumb li [itemprop="name"]'),function(e){var s=e.textContent.trim();if(s&&s.toLowerCase()!='anasayfa')crumbs.push(s)});
 function num(v){var m=String(v).replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):NaN}
-var path=location.pathname,ctx={path:path,title:ctxTitle,crumbs:crumbs,specs:rawSpecs,onyazi:onyazi,num:num,data:(window.YDRAW_DATA||{})[path]||null};
+var path=location.pathname,ctx={path:path,title:title,crumbs:crumbs,specs:rawSpecs,onyazi:onyazi,num:num,data:(window.YDRAW_DATA||{})[path]||null};
 var K={d:/^[İiI]ç\s*çap/i,D:/^dış\s*çap/i,B:/^(genişlik|yükseklik|kalınlık)/i},dims={};
 specs.forEach(function(s){for(var k in K)if(K[k].test(s.l)&&!dims[k]&&!isNaN(num(s.v))){dims[k]=num(s.v);s.k=k;s.n=num(s.v);s.u=/mm/i.test(s.v)?'mm':''}});
 var hasDraw=false,ydrawMod=null,ydrawResult=null,ydrawBig='';
