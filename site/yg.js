@@ -6,9 +6,10 @@ function Q2(r){[].forEach.call(r.querySelectorAll('button'),function(b){b.type='
 // --- görseller
 var photos=[];[].forEach.call(document.querySelectorAll('#divThumbList img'),function(i){var c=J(i.getAttribute('data-cloudzoom'));var src=c.image||i.src,z=c.zoomImage||src;if(photos.every(function(p){return p.src!=src}))photos.push({src:src,zoom:z});});
 if(!photos.length){var m=document.querySelector('#imgUrunResim');if(m){var c=J(m.getAttribute('data-cloudzoom'));photos.push({src:m.src,zoom:c.zoomImage||m.src});}}
-if(!photos.length){[].forEach.call(document.querySelectorAll('#divMobileImageList a.lightItem'),function(a){if(a.closest('.owl-item.cloned'))return;var i=a.querySelector('img'),src=a.getAttribute('href')?a.href:'',raw=i&&(i.getAttribute('data-src')||i.getAttribute('src'));if(!src&&raw){var r=document.createElement('a');r.href=raw;src=r.href}if(src&&photos.every(function(p){return p.src!=src}))photos.push({src:src,zoom:src});});}
+if(!photos.length){[].forEach.call(document.querySelectorAll('#divMobileImageList a.lightItem'),function(a){if(a.closest('.owl-item.cloned'))return;var i=a.querySelector('img'),src=a.getAttribute('href')?a.href:'',raw=i&&(i.getAttribute('data-src')||i.getAttribute('src'));var z=src;if(raw&&(!src||/\/cdn-cgi\/image\//.test(raw))){var r=document.createElement('a');r.href=raw;src=r.href;z=z||src}if(src&&photos.every(function(p){return p.src!=src}))photos.push({src:src,zoom:z});});}
+photos.forEach(function(p){p.src=p.src.replace(/\/cdn-cgi\/image\/[^\/]+\//,'/cdn-cgi/image/width=0,quality=85,format=webp/')});
 if(window.YG_PHOTOS)photos=window.YG_PHOTOS;
-var title=(document.querySelector('.ProductName h1, h1')||{}).textContent||'';title=title.trim();
+var title='';(function(){var h=document.querySelector('.ProductName h1, h1');if(!h)return;h=h.cloneNode(true);[].forEach.call(h.querySelectorAll('.productcode'),function(e){e.parentNode.removeChild(e)});title=h.textContent||''})();title=title.replace(/\s+/g,' ').trim();
 // --- özellikler (sayfadaki Ürün Özellikleri listesinden; tahmin yok)
 var specs=[];[].forEach.call(document.querySelectorAll('#divTabOzellikler li'),function(li){var st=li.querySelector('strong');if(!st)return;var l=st.textContent.replace(/:\s*$/,'').trim();var v=li.textContent.replace(st.textContent,'').trim();if(l&&v)specs.push({l:l,v:v});});
 if(window.YG_SPECS)specs=window.YG_SPECS;
@@ -108,7 +109,7 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 var multi=photos.length>1;
 var stock=(document.querySelector('.stokMiktari, [class*=Stok]')||{}).textContent||'';
 var h='<div class="card" id="ygCard"><div class="photo" id="ygPhoto"><div class="lens" id="ygLens"></div>';
-photos.forEach(function(p,i){h+='<div class="view ph'+(i?' off':'')+'" data-i="'+i+'"><div class="floor"></div><img src="'+p.src+'" alt="'+title.replace(/"/g,'')+'"></div>'});
+photos.forEach(function(p,i){h+='<div class="view ph'+(i?' off':'')+'" data-i="'+i+'"><div class="floor"></div><img src="'+p.src+'"'+(i?'':' fetchpriority="high"')+' resize-banned alt="'+title.replace(/"/g,'')+'"></div>'});
 if(hasDraw)h+='<div class="view bigdraw off anim" id="ygBig"></div>';
 var sm=(document.body.innerText.match(/Stok Miktar[ıi]\s*:\s*(\d+)/)||[])[1];if(sm&&+sm>0)h+='<div class="tags"><span><i class="dot"></i>Stokta</span></div>';
 h+='<div class="tools"><button title="Yakınlaştır" data-z>'+I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M11 8v6M8 11h6"/>')+'</button><button title="Tam ekran" data-z>'+I('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',18)+'</button></div>';
