@@ -56,7 +56,8 @@ export function searchProducts(
 function dimInRange(val: number | null, min: number | null, max: number | null): boolean {
   if (min === null && max === null) return true
   if (val === null) return false
-  return (min === null || val >= min) && (max === null || val <= max)
+  if (min !== null && max !== null) return val >= min && val <= max
+  return val === (min !== null ? min : max)
 }
 
   const exact: Product[] = []
