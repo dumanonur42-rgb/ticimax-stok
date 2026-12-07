@@ -8,6 +8,7 @@ import { catalogRequest, CatalogSyncAbortedError } from './catalogRequest'
 import { catalogStorage } from './catalogStorage'
 
 const PAGE_SIZE = 1000
+const PRODUCT_CACHE_VERSION = '2'
 const PRODUCT_COLUMNS = [
   'id', 'sku', 'name', 'brand', 'category', 'type', 'seal', 'd_inner', 'd_outer', 'width',
   'stock', 'unit', 'price', 'auto_price', 'auto_price_source', 'auto_price_at', 'price_source', 'currency', 'list_price', 'card_price', 'min_order', 'shelf', 'locations',
@@ -107,14 +108,15 @@ async function pull(signal: AbortSignal): Promise<{ products: Product[]; changed
   useApp.getState().setSettings(await catalogRequest(requestSignal => loadSettings(requestSignal), signal))
   const currentGeneration = await generation(signal)
   const policy = storagePolicy()
-  const [storedGeneration, storedTime, storedPolicy] = await catalogStorage(() => Promise.all([
+  const [storedGeneration, storedTime, storedPolicy, storedCacheVersion] = await catalogStorage(() => Promise.all([
     getState('catalog_generation'),
     getState('products_cursor_time'),
-    getState('product_storage_policy')
+    getState('product_storage_policy'),
+    getState('product_cache_version')
   ]))
   const policyChanged = storedPolicy !== policy.signature
   assertActive(signal)
-  const full = !storedTime || storedGeneration !== currentGeneration || policyChanged
+  const full = !storedTime || storedGeneration !== currentGeneration || policyChanged || storedCacheVersion !== PRODUCT_CACHE_VERSION
   let changed = 0
 
   if (full) {
@@ -143,7 +145,8 @@ async function pull(signal: AbortSignal): Promise<{ products: Product[]; changed
       setState('products_cursor_time', cursor.time),
       setState('products_cursor_id', String(cursor.id)),
       setState('catalog_generation', currentGeneration),
-      setState('product_storage_policy', policy.signature)
+      setState('product_storage_policy', policy.signature),
+      setState('product_cache_version', PRODUCT_CACHE_VERSION)
     ]))
     changed = Math.max(1, products.length)
   } else {

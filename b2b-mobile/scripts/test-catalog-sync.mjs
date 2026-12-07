@@ -8,7 +8,7 @@ const sync = await readFile(new URL('../src/lib/sync.ts', import.meta.url), 'utf
 const storage = await readFile(new URL('../src/lib/catalogStorage.ts', import.meta.url), 'utf8')
 const compile = source => ts.transpileModule(source.replace(/^import .*$/gm, '').replace(/^export /gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
 const tick = () => new Promise(resolve => setImmediate(resolve))
-function setup(delta, initialStall, fail = false) {
+function setup(delta, initialStall, fail = false, cacheVersion = delta ? '2' : null) {
   let stall = initialStall
   let release
   let pages = 0
@@ -26,10 +26,12 @@ function setup(delta, initialStall, fail = false) {
     return settings
   }
   const context = { AbortController, setTimeout: (fn, ms) => setTimeout(fn, Math.min(ms, 30)), clearTimeout,
-    hasPerm: () => true, useApp: { getState: () => state },
+    configurePermRestrictions: () => {}, hasPerm: () => true, useApp: { getState: () => state },
     loadSettings: signal => response('settings', signal),
     getState: async key => ({ catalog_generation: '1', products_cursor_time: delta ? '2025-01-01T00:00:00Z' : null,
-      product_storage_policy: JSON.stringify({ role: 'admin', shelf: true, prices: true, showPricesToDealers: true }) })[key],
+      product_storage_policy: JSON.stringify({ role: 'admin', shelf: true, description: true, restrictShelf: false,
+        restrictDescription: false, prices: true, showPricesToDealers: true }),
+      product_cache_version: cacheVersion })[key],
     setState: async (key, value) => writes.push([key, value]),
     replaceProducts: async rows => writes.push(['replace', rows.length]), putProducts: async rows => writes.push(['put', rows.length]),
     removeProducts: async ids => writes.push(['remove', ids.length]), readProducts: async () => [],
@@ -68,12 +70,16 @@ for (const delta of [false, true]) {
     assert.equal(test.writes.length, written, 'Late response cannot write stale products/cursors')
   }
 }
+const staleCache = setup(true, null, false, '1')
+await staleCache.context.syncCatalog()
+assert.ok(staleCache.writes.some(([key]) => key === 'replace'), 'A stale product cache version forces a full replacement')
+assert.ok(staleCache.writes.some(([key, value]) => key === 'product_cache_version' && value === '2'))
 const failed = setup(false, null, true)
 await assert.rejects(failed.context.syncCatalog(), /network failure/)
 for (const method of ['getState', 'replaceProducts', 'putProducts', 'removeProducts', 'setState', 'readProducts']) {
   const test = setup(['putProducts', 'removeProducts'].includes(method))
   test.context[method] = async () => { throw new DOMException('Disk full', 'QuotaExceededError') }
-  await assert.rejects(test.context.syncCatalog(), error => error instanceof test.context.StorageError && error.originalError.name === 'QuotaExceededError')
+  await assert.rejects(test.context.syncCatalog(), error => error instanceof test.context.StorageError && error.originalError.name === 'QuotaExceededError', `${method} storage errors are surfaced`)
 }
 const emptyContext = { AbortController, setTimeout, clearTimeout }
 vm.runInNewContext(compile(request), emptyContext)
