@@ -22,10 +22,10 @@ export type ProductRow = {
   stock: number
   unit: string
   price: number
-  auto_price: number | null
-  auto_price_source: string | null
-  auto_price_at: string | null
-  price_source: string | null
+  auto_price?: number | null
+  auto_price_source?: string | null
+  auto_price_at?: string | null
+  price_source?: string | null
   currency: Currency
   list_price: number | null
   card_price: number | null
@@ -138,7 +138,7 @@ export type ActivityLogRow = {
 }
 
 export type SiteActivitySite = 'yamansarulman' | 'rulmansitesi' | 'teknikkesici'
-export type SiteActivityKind = 'visit' | 'search' | 'product_view' | 'cart_add' | 'order'
+export type SiteActivityKind = 'visit' | 'page' | 'search' | 'product_view' | 'cart_add' | 'order'
 export type SiteActivityDevice = '' | 'mobile' | 'tablet' | 'desktop'
 export type SiteActivityRow = {
   id: number
@@ -158,6 +158,18 @@ export type SiteActivityRow = {
   referrer: string
 }
 export type SiteActivityInsert = Omit<SiteActivityRow, 'id'> & { id?: number; at?: string }
+
+export type VisitorLabelRow = {
+  site: SiteActivitySite
+  visitor: string
+  label: string
+  note: string
+  updated_at: string
+  updated_by: string | null
+}
+
+export type VisitorLabelInsert = Pick<VisitorLabelRow, 'site' | 'visitor'> &
+  Partial<Pick<VisitorLabelRow, 'label' | 'note' | 'updated_at' | 'updated_by'>>
 
 export type ActivityLogInsert = Pick<ActivityLogRow, 'platform' | 'kind'> &
   Partial<Pick<ActivityLogRow, 'at' | 'product_id' | 'sku' | 'brand' | 'query' | 'qty' | 'order_id' | 'detail'>>
@@ -196,6 +208,7 @@ export interface Database {
       activity_log: Table<ActivityLogRow, ActivityLogInsert>
       stock_log: Table<StockLogRow>
       site_activity: Table<SiteActivityRow, SiteActivityInsert>
+      visitor_labels: Table<VisitorLabelRow, VisitorLabelInsert>
     }
     Views: Record<string, never>
     Functions: {
@@ -228,6 +241,46 @@ export interface Database {
       apply_op: { Args: { p_id: string; p_kind: string; p_payload: Record<string, unknown> }; Returns: OpReceipt }
       dashboard_orders: { Args: { p_customer: number | null }; Returns: DashboardOrdersJson }
       traffic_summary: { Args: { p_source: string; p_from: string; p_to: string }; Returns: Json }
+      traffic_pages: {
+        Args: { p_source: string; p_from: string; p_to: string }
+        Returns: { site: SiteActivitySite; path: string; title: string; visitors: number; views: number; landings: number; last_at: string }[]
+      }
+      traffic_visitors: {
+        Args: { p_source: string; p_from: string; p_to: string; p_sort?: string; p_search?: string; p_offset?: number }
+        Returns: {
+          visitor: string
+          site: SiteActivitySite
+          org: string
+          city: string
+          device: SiteActivityDevice
+          referrer: string
+          first_at: string
+          last_at: string
+          first_seen: string
+          days: number
+          events: number
+          pages: number
+          product_views: number
+          searches: number
+          cart_adds: number
+          orders: number
+          score: number
+          last_kind: SiteActivityKind
+          last_path: string
+          last_title: string
+          cart_names: string[] | null
+          label: string
+          note: string
+        }[]
+      }
+      traffic_referrers: {
+        Args: { p_source: string; p_from: string; p_to: string }
+        Returns: { referrer: string; visitors: number; visits: number }[]
+      }
+      traffic_lost_products: {
+        Args: { p_source: string; p_from: string; p_to: string }
+        Returns: { site: SiteActivitySite; sku: string; name: string; visitors: number; views: number }[]
+      }
     }
     Enums: Record<string, never>
     CompositeTypes: Record<string, never>

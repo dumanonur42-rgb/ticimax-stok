@@ -4,11 +4,21 @@ import type {
   CustomerInput,
   CustomerProfile,
   ActivityEvent,
+  ActivityRange,
+  ActivityPerson,
+  ActivityProfile,
   ActivityListQuery,
   ActivityPage,
-  ActivitySummary,
+  SiteActivityRow,
   TrafficRecentPage,
   TrafficRecentQuery,
+  TrafficJourneyQuery,
+  TrafficPageRow,
+  TrafficLostProductRow,
+  TrafficReferrerRow,
+  TrafficVisitorPage,
+  TrafficVisitorQuery,
+  TrafficSite,
   TrafficSummary,
   TrafficSummaryQuery,
   StockLogQuery,
@@ -50,8 +60,15 @@ export interface ApiMap {
   'activity:log': [ActivityEvent, void]
   'activity:open': [void, void]
   'activity:list': [ActivityListQuery, ActivityPage]
-  'activity:summary': [string, ActivitySummary]
+  'activity:people': [ActivityRange, ActivityPerson[]]
+  'activity:profile': [{ userId: string } & ActivityRange, ActivityProfile]
   'traffic:summary': [TrafficSummaryQuery, TrafficSummary]
+  'traffic:pages': [TrafficSummaryQuery, TrafficPageRow[]]
+  'traffic:visitors': [TrafficVisitorQuery, TrafficVisitorPage]
+  'traffic:label': [{ site: TrafficSite; visitor: string; label: string; note: string }, void]
+  'traffic:referrers': [TrafficSummaryQuery, TrafficReferrerRow[]]
+  'traffic:lostProducts': [TrafficSummaryQuery, TrafficLostProductRow[]]
+  'traffic:journey': [TrafficJourneyQuery, { rows: SiteActivityRow[]; truncated: boolean }]
   'traffic:recent': [TrafficRecentQuery, TrafficRecentPage]
   'stock:log': [StockLogQuery, StockLogPage]
   'clipboard:writeText': [string, void]
@@ -63,6 +80,7 @@ export interface ApiMap {
   'products:variants': [number, Product[]]
   'products:bySkus': [string[], Product[]]
   'products:save': [Partial<Product> & ProductInput, Product]
+  'products:priceSource': [{ id: number; source: 'default' | 'manual' | 'auto' }, void]
   'products:delete': [number, void]
   'products:exportExcel': [ProductFilter, string | null]
   /** Admin stock management: row-level edits, bulk delete, duplicate detection and merging. */

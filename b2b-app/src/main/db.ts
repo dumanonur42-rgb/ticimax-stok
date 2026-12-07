@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { brandOrigin, normalize, productKey } from '@shared/identity'
+import { lookupBearingDims } from '@shared/bearingDims'
 import { decryptAtRest, encryptAtRest, ensureAtRestAvailable } from './storage'
 import { setStoredValue, SESSION_CACHE_STORAGE_KEY } from './cloud/client'
 
@@ -196,7 +197,8 @@ export function wipeProducts(): void {
   database.transaction(() => {
     database.exec('DELETE FROM products')
     database.exec("INSERT INTO products_fts(products_fts) VALUES('rebuild')")
-    database.exec("DELETE FROM sync_state WHERE key IN ('products_cursor', 'catalog_generation')")
+    database.exec("DELETE FROM sync_state WHERE key IN ('products_cursor', 'catalog_generation', 'full_cursor', 'full_cursor_id', 'full_running')")
+    database.exec('DELETE FROM pull_seen')
   })()
   database.pragma('wal_checkpoint(TRUNCATE)')
   database.exec('VACUUM')
@@ -222,6 +224,10 @@ CREATE TABLE IF NOT EXISTS products (
   stock REAL NOT NULL DEFAULT 0,
   unit TEXT NOT NULL DEFAULT 'Adet',
   price REAL DEFAULT 0,
+  auto_price REAL,
+  auto_price_source TEXT NOT NULL DEFAULT '',
+  auto_price_at TEXT NOT NULL DEFAULT '',
+  price_source TEXT NOT NULL DEFAULT 'default',
   currency TEXT NOT NULL DEFAULT 'TRY',
   list_price REAL,
   card_price REAL,
@@ -306,6 +312,10 @@ function ensurePriceNullable(d: DB): void {
 function ensureProductColumns(d: DB): void {
   const cols = new Set((d.prepare('PRAGMA table_info(products)').all() as Array<{ name: string }>).map((col) => col.name))
   if (!cols.has('locations')) d.exec("ALTER TABLE products ADD COLUMN locations TEXT NOT NULL DEFAULT '[]'")
+  if (!cols.has('auto_price')) d.exec('ALTER TABLE products ADD COLUMN auto_price REAL')
+  if (!cols.has('auto_price_source')) d.exec("ALTER TABLE products ADD COLUMN auto_price_source TEXT NOT NULL DEFAULT ''")
+  if (!cols.has('auto_price_at')) d.exec("ALTER TABLE products ADD COLUMN auto_price_at TEXT NOT NULL DEFAULT ''")
+  if (!cols.has('price_source')) d.exec("ALTER TABLE products ADD COLUMN price_source TEXT NOT NULL DEFAULT 'default'")
   if (!cols.has('brand_base')) {
     d.exec("ALTER TABLE products ADD COLUMN brand_base TEXT NOT NULL DEFAULT ''")
     const rows = d.prepare('SELECT id, brand FROM products').all() as Array<{ id: number; brand: string }>
@@ -313,18 +323,30 @@ function ensureProductColumns(d: DB): void {
     d.transaction(() => {
       for (const row of rows) update.run(brandOrigin(row.brand).base, row.id)
     })()
+  } else {
+    // The rule that takes the origin and condition off a brand can change between versions; rows synced by an older one are brought in line.
+    const rows = d.prepare('SELECT id, brand, brand_base FROM products').all() as Array<{ id: number; brand: string; brand_base: string }>
+    const stale = rows.filter((row) => brandOrigin(row.brand).base !== row.brand_base)
+    if (stale.length) {
+      const update = d.prepare('UPDATE products SET brand_base = ? WHERE id = ?')
+      d.transaction(() => {
+        for (const row of stale) update.run(brandOrigin(row.brand).base, row.id)
+      })()
+    }
   }
   d.exec('CREATE INDEX IF NOT EXISTS idx_products_brand_base ON products(brand_base)')
 }
 
 function migrate(d: DB): void {
   d.exec('CREATE TABLE IF NOT EXISTS sync_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+  d.exec('CREATE TABLE IF NOT EXISTS pull_seen (id INTEGER PRIMARY KEY)')
   const v = (d.prepare("SELECT value FROM sync_state WHERE key = 'mirror_schema'").get() as { value: string } | undefined)?.value
   if (v !== MIRROR_SCHEMA) {
     d.exec(`
       DROP TRIGGER IF EXISTS products_ai; DROP TRIGGER IF EXISTS products_ad; DROP TRIGGER IF EXISTS products_au;
       DROP TABLE IF EXISTS products_fts; DROP TABLE IF EXISTS products;
-      DELETE FROM sync_state WHERE key IN ('products_cursor', 'catalog_generation');
+      DELETE FROM sync_state WHERE key IN ('products_cursor', 'catalog_generation', 'full_cursor', 'full_cursor_id', 'full_running');
+      DELETE FROM pull_seen;
     `)
     for (const t of LEGACY_TABLES) d.exec(`DROP TABLE IF EXISTS ${t}`)
     d.prepare("INSERT OR REPLACE INTO sync_state(key, value) VALUES ('mirror_schema', ?)").run(MIRROR_SCHEMA)
@@ -332,6 +354,20 @@ function migrate(d: DB): void {
   d.exec(SCHEMA)
   ensureProductColumns(d)
   ensurePriceNullable(d)
+  backfillDerivedDims(d)
+}
+
+/** Bulutta ölçüsü olmayan satırların iç/dış çap ve genişliğini rulman kodundan türetir (ISO sınır ölçü tabloları). */
+function backfillDerivedDims(d: DB): void {
+  const rows = d.prepare('SELECT id, sku, brand FROM products WHERE d_inner IS NULL').all() as Array<{ id: number; sku: string; brand: string }>
+  if (!rows.length) return
+  const update = d.prepare('UPDATE products SET d_inner = ?, d_outer = ?, width = ? WHERE id = ?')
+  d.transaction(() => {
+    for (const row of rows) {
+      const dims = lookupBearingDims(row.sku, row.brand)
+      if (dims) update.run(dims[0], dims[1], dims[2], row.id)
+    }
+  })()
 }
 
 /** Tables left behind by single-machine builds (pre-cloud); dropped on the first start of a cloud build. */

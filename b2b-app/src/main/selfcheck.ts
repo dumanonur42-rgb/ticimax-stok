@@ -249,6 +249,10 @@ export async function runSelfCheck(): Promise<number> {
     stock: 12,
     unit: 'adet',
     price: 3.2,
+    auto_price: null,
+    auto_price_source: '',
+    auto_price_at: '',
+    price_source: 'default',
     currency: 'EUR',
     list_price: null,
     card_price: null,
@@ -879,6 +883,16 @@ export async function runSelfCheck(): Promise<number> {
   const brandIdentityOk =
     brandOrigin('FAG GERMANY').base === 'FAG' && brandOrigin('FAG GERMANY').origin === 'Almanya' &&
     brandOrigin('GERMANY').origin === '' &&
+    brandOrigin('ÇİN').base === 'ÇİN' && brandOrigin('ÇİN').origin === '' &&
+    brandOrigin('SKF(ÇIKMA)').base === 'SKF' && brandOrigin('SKF(ÇIKMA)').condition === 'Çıkma' &&
+    brandOrigin('NMB ÇIKMA').base === 'NMB' && brandOrigin('NMB ÇIKMA').origin === '' &&
+    brandOrigin('NB ( JAPAN )').base === 'NB' && brandOrigin('NB ( JAPAN )').origin === 'Japonya' &&
+    brandOrigin('USA MCGILL').base === 'MCGILL' && brandOrigin('USA MCGILL').origin === 'ABD' &&
+    brandOrigin('GERMANY/İNA').base === 'İNA' && brandOrigin('ÇİN ÇIKMA').base === 'ÇİN' &&
+    brandOrigin('ÇIKMA/ÇİN').base === 'ÇİN' && brandOrigin('ÇIKMA/ÇİN').condition === 'Çıkma' && brandOrigin('ÇIKMA/ÇİN').origin === '' &&
+    brandOrigin('SKF GERMANY ÇIKMA').base === 'SKF' && brandOrigin('SKF GERMANY ÇIKMA').origin === 'Almanya' && brandOrigin('SKF GERMANY ÇIKMA').condition === 'Çıkma' &&
+    brandOrigin('SKF GERMAN').base === 'SKF' && brandOrigin('RHP UK').origin === 'İngiltere' &&
+    brandOrigin('GPZ-ZKL').base === 'GPZ-ZKL' && brandOrigin('D-TECH').base === 'D-TECH' && brandOrigin('').base === '' &&
     mergeBrandAliases({}).HOFFMAN === 'HOFFMANN' &&
     mergeBrandAliases({}).HOFFMAN === DEFAULT_BRAND_ALIASES.HOFFMAN &&
     !('HOFFMANN' in mergeBrandAliases({})) &&

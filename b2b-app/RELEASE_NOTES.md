@@ -4,6 +4,67 @@ Her sürüm `## <sürüm>` başlığı altında, kullanıcıya yönelik Türkçe
 Bu bölüm CI tarafından GitHub Release açıklamasına kopyalanır; uygulama içinde gösterilmez. Yalnızca yöneticiyi ilgilendiren maddeler
 `[yönetici]` ile başlar; bayilere gösterilmez. Bayiyi ilgilendiren madde yoksa bölüm boş kalır.
 
+## 1.0.42
+
+- [yönetici] Stok listesinde otomatik kaynak fiyatı olan ürünlerde fiyatın yanında "oto" rozeti ve kaynak fiyatı görünür.
+- Otomatik fiyat kapsamı genişledi: iki yabancı kaynaktan (123bearing, lager-techniek) uzantısı ve markası birebir eşleşen 2000+ ürüne EUR referans fiyatı işlendi.
+
+## 1.0.41
+
+- [yönetici] Otomatik fiyat sistemi: yabancı kaynaklardan bulunan EUR fiyatlar ürünlere işleniyor; Ayarlar'dan otomatik fiyatları açıp kapatabilir, varsayılan önceliği (sizin fiyatınız / otomatik) seçebilirsiniz
+- [yönetici] Ürün detayında fiyat kaynağı seçimi: her üründe manuel/otomatik/varsayılan ayrıca ayarlanabilir; manuel fiyat girilince otomatik devre dışı bırakılabilir
+- Ürün detayında ve listede gösterilen fiyat, seçilen kaynağa göre otomatik belirlenir
+
+## 1.0.40
+
+- Ölçü filtrelerinde tek sınır girildiğinde (örn. yalnızca minimum iç çap) aralık yerine tam eşleşme uygulanır; yalnızca o ölçüdeki ürünler listelenir
+
+## 1.0.39
+
+- Ürün listesinde marka logosunun yanında çıkan ek marka yazısı kaldırıldı; logo varsa yalnızca logo görünür.
+
+## 1.0.38
+
+- Filtrelerdeki ölçü arama artık çalışıyor: ürünlerin iç çap, dış çap ve genişliği rulman kodundan otomatik hesaplanıyor (ISO standart ölçü tabloları; sabit/eğik/oynak bilyalı, silindirik ve oynak makaralı, konik, eksenel, iğneli, yatak rulmanları, adaptör kovanları, KM somunlar, GE küresel düz rulmanlar dahil).
+- [yönetici] Raf konumu ve ürün açıklaması için yeni yetki sistemi: Ayarlar'dan "yalnızca kişiye özel yetkiyle görünsün" açılırsa kimse otomatik göremez; kullanıcı düzenlemeden kişiye özel açılır. Yetkisi kaldırılanın bilgisayarındaki bilgi de silinir.
+
+## 1.0.37
+
+- [yönetici] Hareketler paneli gelişti: kişiye tıklayınca yalnızca onun hareketleri, siparişe tıklayınca siparişi verenin tüm hareketleri, ürün koduna tıklayınca o ürünün hareketleri filtrelenir; hareket türü rozetine tıklayınca türe göre filtrelenir.
+- [yönetici] Hareketler paneline hızlı tarih seçimleri eklendi: Bugün / Dün / 7 gün / 30 gün.
+- [yönetici] Hareket araması artık marka adını da bulur.
+- ZKL logosu kod açıklamalarındaki "diğer markalarda" bölümünde de görünür.
+
+## 1.0.36
+
+- Ürün detayındaki kutu durumları artık birbirine yapışmadan, ayrı satırlar halinde görünür; "Kutussuz" yazım hatası otomatik düzeltilir.
+
+## 1.0.35
+
+- 25 markaya logo eklendi: CCVI, HOFFMANN, AEC, R&M, FEMINA, ORB, JBS, ROLLWAY, CBF, SYI, AKN, WANDA, DÜRKOPP, ELGES, RIV, ZWZ, IJK, WBF, NBS, KSM, LDI, AKE, GNUTTI, TAM, HIC; STEYR logosu yenilendi.
+- Ürün detayındaki kod açıklamaları genişledi: yüzlerce ek rulman kodu artık türü ve mil çapıyla açıklanıyor (inç seriler, Torrington/MRC/RBC eski yazımlar, Koyo otomotiv, Rexroth lineer üniteler, Timken/SKF inç konik parçaları ve daha fazlası).
+
+## 1.0.34
+
+- Yavaş veya kesik internette ürün listesi artık doluyor: indirme kaldığı yerden devam eder, program kapatılıp açılsa bile başa dönmez.
+- Bağlantı koparsa indirme kendiliğinden birkaç kez yeniden dener; çıkış yapıp tekrar girenlerde listenin boş kalması düzeltildi.
+
+## 1.0.33
+
+- Ürün listesinde marka logosunun yanında menşei yazmaz; menşei yalnızca ürün detayında görünür.
+
+## 1.0.32
+
+- Açılışta dünya logosu her zaman tam süresince döner; Windows ile birlikte başlatıldığında da uygulama açılış ekranından sonra açılır.
+
+## 1.0.31
+
+- Ürün detayı yenilendi: stok, fiyat ve ölçüler tek kartta; ürün kodunun açıklaması ve diğer markalardaki karşılıkları gösterilir.
+- Ürün listesinde ve detayında marka adı yerine marka logosu görünür; bütün logolar aynı boyda durur.
+- Markası yalnızca ülke olan ürünlerde (ÇİN, USA, GERMANY vb.) bayrak renklerinde ülke logosu çıkar.
+- "ÇIKMA" ürünün durumu, ülke adı menşei olarak markadan ayrı gösterilir; marka filtresinde NMB seçilince ÇIKMA olanlar da gelir.
+- Pencere kısayken ürün detayındaki stok ve fiyat kartının ezilmesi giderildi.
+
 ## 1.0.30
 
 - Aynı ürünün bütün rafları, kutu durumu ve adediyle ürün detayında görünür.

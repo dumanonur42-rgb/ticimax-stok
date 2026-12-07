@@ -51,6 +51,8 @@ export const lookupBearingDims = (sku: string, brand = ''): [number, number, num
 
   // Boşluklu yazımı birleştir: "NU 204" -> "NU204", "6204 ZZ" eklentisi soyulur
   const glued = raw.replace(/^([A-Z]{1,4})\s+(?=\d)/, '$1')
+  const exact = hit(glued.replace(/[\s-]/g, ''))
+  if (exact) return exact
   const core = stripSuffixes(glued).replace(/[\s-]+$/, '')
 
   const direct = hit(core)
@@ -144,7 +146,7 @@ export const lookupBearingDims = (sku: string, brand = ''): [number, number, num
   }
 
   // Küresel düz rulman GE serisi: "GE 40 UK 2RS", "GE20ES" — E/ES/UK/2RS ekleri sınır ölçüyü değiştirmez
-  const ge = core.match(/^GE\s?(\d{2,3})(?:E|ES|UK|DO)?(?:\s|2RS|$)/)
+  const ge = core.match(/^GE\s?(\d{1,3})[\s-]?(?:E|ES|UK|DO)?(?:\s|2RS|$)/)
   if (ge) {
     const found = hit(`GE${ge[1]}`) ?? hit(`GE${ge[1]}ES`)
     if (found) return found

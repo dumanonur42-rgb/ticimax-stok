@@ -1,5 +1,6 @@
-import type { CatalogProduct, Facets, Perm, Product, ProductFilter } from '@shared/types'
+import type { CatalogProduct, Facets, Perm, Product, ProductFilter, Currency } from '@shared/types'
 import { hasPerm } from '@shared/perms'
+import { effectivePrice } from '@shared/pricing'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft, Copy, Download, Filter, MapPin, Plus, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -20,6 +21,7 @@ import {
 } from '@shared/copy'
 import { StockPill } from '@/components/StockPill'
 import { brandOrigin, canonBox } from '@shared/identity'
+import { brandLogo } from '../lib/brandLogos'
 import { locationLabel, shelfBreakdown } from '@shared/locations'
 import { useApp, useCart } from '@/store/app'
 
@@ -48,7 +50,7 @@ const COLUMNS: Column[] = [
   { key: 'pick', label: '', min: 36 },
   { key: 'shelf', label: 'Raf', min: 240, drop: 4, sort: 'shelf', perm: 'shelf' },
   { key: 'sku', label: 'Ürün Kodu', min: 194, grow: 1.6, sort: 'sku' },
-  { key: 'brand', label: 'Marka', min: 84, grow: 0.6, drop: 5 },
+  { key: 'brand', label: 'Marka', min: 96, grow: 0.6, drop: 5 },
   { key: 'dims', label: 'd × D × B', min: 104, grow: 0.7, drop: 1 },
   { key: 'stock', label: 'Stok', min: 65, grow: 0.4, sort: 'stock', align: 'right' },
   { key: 'box', label: 'Kutu durumu', min: 170, grow: 1, drop: 2 },
@@ -97,6 +99,7 @@ export function Catalog(): ReactNode {
   const isAdmin = session?.user.role === 'admin'
   const canShelf = hasPerm(session?.user, 'shelf')
   const showPrices = settings?.show_prices_to_dealers !== false || hasPerm(session?.user, 'prices')
+  const priceOf = (prod: Product): { price: number | null; currency: Currency; source: 'manual' | 'auto' | null } => effectivePrice(prod, settings ?? {})
   const threshold = settings?.low_stock_threshold ?? 5
 
   const [q, setQ] = useState('')
@@ -240,6 +243,8 @@ export function Catalog(): ReactNode {
     return COLUMNS.map((column) => {
       if (column.key === 'shelf') return { ...column, min: gridW < 1200 ? 229 : 240 }
       if (column.key === 'sku') return { ...column, min: Math.ceil(178 * scale + 20) }
+      // Logo plate (68) + gap + the condition label ("Çıkma"); the origin is shown in the drawer only.
+      if (column.key === 'brand') return { ...column, min: Math.ceil(46 * scale + 102) }
       if (column.key === 'stock') return { ...column, min: compact ? Math.ceil(45 + 20 * scale) : 104 }
       if (column.key === 'price') return { ...column, min: Math.ceil(96 * scale + 50) }
       if (column.key === 'act') return { ...column, min: Math.ceil(72 * scale + 34) }
@@ -383,7 +388,7 @@ export function Catalog(): ReactNode {
       const p = rows.get(activeIdx)
       if (p) {
         e.preventDefault()
-        if (p.price == null || p.price <= 0) toast('Bu ürünün fiyatı girilmemiş. Fiyat için lütfen bizi arayın.', 'error')
+        if (priceOf(p).price == null) toast('Bu ürünün fiyatı girilmemiş. Fiyat için lütfen bizi arayın.', 'error')
         else {
           addToCart(p)
           toast(`${p.sku} sepete eklendi.`, 'success')
@@ -745,6 +750,9 @@ export function Catalog(): ReactNode {
                 ].filter(Boolean).join(' · ')).filter(Boolean).join(', ')
                 const shelfNames = [...new Set(locationEntries.map(({ location }) => location.shelf.trim()).filter(Boolean))]
                 const brand = brandOrigin(p.brand)
+                const logo = brandLogo(brand.base)
+                // A short one-word name fits inside the plate beside an emblem; anything longer goes after it.
+                const brandInside = !!logo?.emblem && /^[^\s\-/().,&]{1,4}$/.test(brand.base)
                 return (
                   <div
                     key={v.key}
@@ -791,8 +799,17 @@ export function Catalog(): ReactNode {
                       {p.sku}
                     </div>
                     {has.has('brand') && (
-                      <div className="cell muted truncate" role="gridcell" title={p.brand}>
-                        {brand.base}{brand.origin && <small className="muted"> · {brand.origin}</small>}
+                      <div className="cell muted brand-cell" role="gridcell" title={p.brand}>
+                        {logo
+                          ? <>
+                            <span className={`brand-plate${logo.flag ? ' flag' : ''}`}>
+                              <img src={logo.src} style={logo.size} alt="" loading="lazy" decoding="async" draggable={false} />
+                              {brandInside && <b>{brand.base}</b>}
+                            </span>
+                            {logo.named && <span className="sr-only">{brand.base} </span>}
+                          </>
+                          : brand.base && <span className={`brand-plate text${brand.base.length > 7 ? ' long' : ''}`}><span>{brand.base}</span></span>}
+                        {brand.condition && <span className="brand-cond">{brand.condition}</span>}
                       </div>
                     )}
                     {has.has('dims') && (
@@ -815,7 +832,7 @@ export function Catalog(): ReactNode {
                     )}
                     {has.has('price') && (
                       <div className="cell right nowrap" role="gridcell">
-                        {p.price != null && p.price > 0 ? money(p.price, p.currency) : <span className="badge low">Fiyat sorunuz</span>}
+                        {(() => { const e = priceOf(p); return e.price != null ? <>{money(e.price, e.currency)}{e.source === 'auto' && isAdmin && <span className="badge" title="Otomatik kaynak fiyatı" style={{ marginLeft: 4, fontSize: 10 }}>oto</span>}</> : <span className="badge low">Fiyat sorunuz</span> })()}
                       </div>
                     )}
                     <div className="cell cart-cell" role="gridcell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
@@ -823,14 +840,14 @@ export function Catalog(): ReactNode {
                         className="btn sm cart-btn"
                         onClick={(e) => {
                           e.stopPropagation()
-                          if (p.price == null || p.price <= 0) toast('Bu ürünün fiyatı girilmemiş. Fiyat için lütfen bizi arayın.', 'error')
+                          if (priceOf(p).price == null) toast('Bu ürünün fiyatı girilmemiş. Fiyat için lütfen bizi arayın.', 'error')
                           else {
                             addToCart(p)
                             toast(`${p.sku} sepete eklendi.`, 'success')
                           }
                         }}
                         aria-label={`${p.sku} sepete ekle`}
-                        disabled={(p.stock <= 0 && !isAdmin) || p.price == null || p.price <= 0}
+                        disabled={(p.stock <= 0 && !isAdmin) || priceOf(p).price == null}
                       >
                         <Plus size={16} aria-hidden /> Sepet
                       </button>

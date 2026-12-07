@@ -1,13 +1,16 @@
 import type { Product } from '@shared/types'
 import { boxParts, brandOrigin, normalize } from '@shared/identity'
-import { MapPin, Minus, Pencil, Plus, ShoppingCart, X } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { brandLogo } from '../lib/brandLogos'
+import { ArrowLeftRight, BadgeCheck, Barcode, Clock, CreditCard, Info, Layers, MapPin, Minus, Package, Pencil, Plus, ShoppingCart, Tag, TextSearch, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api } from '@/lib/api'
-import { date, mm, money, num, stockLevel } from '@/lib/format'
+import { date, money, num, stockLevel } from '@/lib/format'
 import { useApp, useCart } from '@/store/app'
 import { cardPrice } from '@shared/price'
 import { locationLabel, shelfBreakdown, shelfQuantitySummary } from '@shared/locations'
 import { hasPerm } from '@shared/perms'
+import { explainProductCode } from '@shared/bearingCodes'
+import { effectivePrice } from '@shared/pricing'
 
 export function ProductDrawer({
   product,
@@ -23,15 +26,22 @@ export function ProductDrawer({
   threshold: number
 }): ReactNode {
   const brand = brandOrigin(product.brand)
+  const logo = brandLogo(brand.base)
   const add = useCart((s) => s.add)
   const toast = useApp((s) => s.toast)
   const session = useApp((s) => s.session)
   const cardPct = useApp((s) => s.settings?.card_price_pct ?? 0)
-  const cp = cardPrice(product.price, product.card_price, cardPct)
+  const settings = useApp((s) => s.settings)
+  const showAutoPrices = settings?.show_auto_prices !== false
+  const eff = effectivePrice(product, settings ?? {})
+  const effUnit = eff.price
+  const effCur = eff.currency
+  const cp = eff.source === 'manual' ? cardPrice(product.price, product.card_price, cardPct) : null
   const [qty, setQty] = useState(String(Math.max(1, product.min_order || 1)))
   const [equivalents, setEquivalents] = useState<Product[]>([])
   const [variants, setVariants] = useState<Product[]>([])
   const canSeeShelf = hasPerm(session?.user ?? null, 'shelf')
+  const isAdmin = session?.user?.role === 'admin'
   const shelfRows = (variants.length ? variants : [product]).flatMap((variant) =>
     shelfBreakdown(variant).map((location, index) => ({ variant, location, index }))
   )
@@ -39,6 +49,11 @@ export function ProductDrawer({
   const hideShelfQuantities = shelfQuantities.hideQuantityColumn
   const ref = useRef<HTMLDivElement>(null)
   const lvl = stockLevel(product.stock, threshold)
+  const hasPrice = effUnit != null
+  const hasDims = product.d_inner != null || product.d_outer != null || product.width != null
+  const stockNote = lvl.cls === 'out' ? 'Stok yok' : lvl.cls === 'low' ? 'Az kaldı' : 'Stokta'
+  const tags = [product.box, product.category, product.type, product.seal].filter(Boolean)
+  const codeInfo = useMemo(() => explainProductCode(product.sku, product.brand), [product.sku, product.brand])
 
   useEffect(() => {
     const active = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -101,7 +116,7 @@ export function ProductDrawer({
   }, [onClose])
 
   const addNow = (): void => {
-    if (product.price == null || product.price <= 0) {
+    if (effUnit == null) {
       toast('Bu ürünün fiyatı girilmemiş. Fiyat için lütfen bizi arayın.', 'error')
       return
     }
@@ -128,19 +143,7 @@ export function ProductDrawer({
             <X size={18} aria-hidden />
           </button>
         </div>
-        <div className="drawer-body grid" style={{ gap: 18, alignContent: 'start' }}>
-          <div>
-            <h3 style={{ marginBottom: 4 }}>{product.name}</h3>
-            <div className="row wrap small">
-              {product.brand && <span className="badge info">{brand.base}{brand.origin && <small> · Menşei: {brand.origin}</small>}</span>}
-              {product.box && <span className="badge neutral">{product.box}</span>}
-              {product.category && <span className="badge neutral">{product.category}</span>}
-              {product.type && <span className="badge neutral">{product.type}</span>}
-              {product.seal && <span className="badge neutral">{product.seal}</span>}
-              {!product.active && <span className="badge out">Pasif</span>}
-            </div>
-          </div>
-
+        <div className="drawer-body grid" style={{ gap: 16, alignContent: 'start', gridAutoRows: 'max-content' }}>
           {canSeeShelf ? (
             <section className="shelf-card shelf-card-locations" role="group" aria-label="Raflar">
               <MapPin size={22} aria-hidden />
@@ -173,79 +176,157 @@ export function ProductDrawer({
             </section>
           ) : variants.length > 1 ? (
             <section className="shelf-card" role="group" aria-label="Kutu durumları">
-              <div><span className="shelf-card-label">Kutu durumları</span><div>{(variants.length ? variants : [product]).map((variant) => <span key={variant.id}>{variant.box || 'Belirtilmemiş'} · {num(variant.stock)} adet</span>)}</div></div>
+              <div><span className="shelf-card-label">Kutu durumları</span><div>{(variants.length ? variants : [product]).map((variant) => <div key={variant.id}>{(variant.box || 'Belirtilmemiş').replace(/kutussuz/gi, 'Kutusuz')} · {num(variant.stock)} adet</div>)}</div></div>
             </section>
           ) : null}
 
-          {(product.d_inner != null || product.d_outer != null || product.width != null) && (
-            <div className="dims" role="group" aria-label="Ölçüler">
-              <div className="dim">
-                <b>{num(product.d_inner)}</b>
-                <span>İç çap d (mm)</span>
+          <section className="pd-card" aria-labelledby="pd-name">
+            <div className="pd-head">
+              <div className="pd-head-text">
+                <span className="pd-eyebrow">Ürün</span>
+                <h3 id="pd-name" className="pd-name">{product.name}</h3>
               </div>
-              <div className="dim">
-                <b>{num(product.d_outer)}</b>
-                <span>Dış çap D (mm)</span>
-              </div>
-              <div className="dim">
-                <b>{num(product.width)}</b>
-                <span>Genişlik B (mm)</span>
-              </div>
+              {product.brand && (
+                <span className={`pd-brand${logo ? ' has-logo' : ''}`}>
+                  {logo && <span className="pd-logo"><img src={logo.src} style={logo.size} alt={logo.named ? brand.base : ''} /></span>}
+                  {!logo?.named && <b>{brand.base}</b>}
+                  {brand.origin && <small>Menşei: {brand.origin}</small>}
+                </span>
+              )}
+              {(tags.length > 0 || brand.condition || !product.active) && (
+                <ul className="pd-tags" aria-label="Özellikler">
+                  {brand.condition && <li className="cond">{brand.condition}</li>}
+                  {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  {!product.active && <li className="out">Pasif</li>}
+                </ul>
+              )}
             </div>
+
+            <dl className="pd-stats">
+              <div className={`pd-stat pd-stock ${lvl.cls}`}>
+                <dt><Package size={13} aria-hidden /> Stok</dt>
+                <dd>
+                  <b>{num(Math.max(0, product.stock))}</b> <small>{product.unit.trim() || 'adet'}</small>
+                  <span className="pd-stat-note"><i aria-hidden />{stockNote}</span>
+                </dd>
+              </div>
+              {showPrices && (
+                <div className="pd-stat">
+                  <dt><Tag size={13} aria-hidden /> Fiyat</dt>
+                  <dd>
+                    <b className={hasPrice ? '' : 'ask'}>{hasPrice ? money(effUnit as number, effCur) : 'Fiyat sorunuz'}</b>
+                    {eff.source === 'auto' && isAdmin && <span className="pd-stat-note">otomatik kaynak fiyatı</span>}
+                    {product.list_price != null && product.price != null && product.list_price > product.price && (
+                      <span className="pd-stat-note">Liste {hasPrice ? <s>{money(product.list_price, product.currency)}</s> : money(product.list_price, product.currency)}</span>
+                    )}
+                  </dd>
+                </div>
+              )}
+              {showPrices && cp != null && (
+                <div className="pd-stat">
+                  <dt><CreditCard size={13} aria-hidden /> Kredi kartı</dt>
+                  <dd><b>{money(cp, product.currency)}</b></dd>
+                </div>
+              )}
+            </dl>
+
+            {isAdmin && (
+              <div className="pd-priceadmin" role="group" aria-label="Fiyat kaynağı yönetimi" style={{ margin: '8px 0', padding: '8px 10px', border: '1px solid var(--line, #4444)', borderRadius: 8, fontSize: 12 }}>
+                <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 6 }}>
+                  <span>Manuel: <b>{product.price != null && product.price > 0 ? money(product.price, product.currency) : 'yok'}</b></span>
+                  <span>Otomatik: <b>{showAutoPrices && product.auto_price != null && product.auto_price > 0 ? money(product.auto_price, 'EUR') : showAutoPrices ? 'yok' : 'kapalı'}</b>
+                    {showAutoPrices && product.auto_price != null && product.auto_price > 0 && product.auto_price_source && (
+                      <small className="muted"> ({product.auto_price_source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}{product.auto_price_at ? `, ${date(product.auto_price_at)}` : ''})</small>
+                    )}
+                  </span>
+                </div>
+                <div className="seg" role="group" aria-label="Fiyat kaynağı" style={{ display: 'flex', gap: 4 }}>
+                  {([['default', 'Varsayılan'], ['manual', 'Manuel'], ['auto', 'Otomatik']] as const).map(([val, label]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      className={`btn sm${(product.price_source || 'default') === val ? ' primary' : ''}`}
+                      onClick={() => void api('products:priceSource', { id: product.id, source: val }).catch(() => toast('Fiyat kaynağı kaydedilemedi.', 'error'))}
+                    >{label}</button>
+                  ))}
+                  <small className="muted" style={{ marginLeft: 6, alignSelf: 'center' }}>bu üründe hangi fiyat görünsün</small>
+                </div>
+              </div>
+            )}
+
+            {hasDims && (
+              <div className="pd-dims" role="group" aria-label="Ölçüler">
+                <div className="pd-dim">
+                  <i aria-hidden>d</i>
+                  <span><b>{num(product.d_inner)}</b><small>İç çap (mm)</small></span>
+                </div>
+                <div className="pd-dim">
+                  <i aria-hidden>D</i>
+                  <span><b>{num(product.d_outer)}</b><small>Dış çap (mm)</small></span>
+                </div>
+                <div className="pd-dim">
+                  <i aria-hidden>B</i>
+                  <span><b>{num(product.width)}</b><small>Genişlik (mm)</small></span>
+                </div>
+              </div>
+            )}
+
+            <dl className="pd-meta">
+              {product.min_order > 1 && <div><dt><Layers size={13} aria-hidden /> Min. sipariş</dt><dd>{num(product.min_order)}</dd></div>}
+              {product.barcode && <div><dt><Barcode size={13} aria-hidden /> Barkod</dt><dd className="mono">{product.barcode}</dd></div>}
+              <div><dt><Clock size={13} aria-hidden /> Güncelleme</dt><dd>{date(product.updated_at)}</dd></div>
+            </dl>
+          </section>
+
+          {product.description && <p className="pd-description">{product.description}</p>}
+
+          {codeInfo && (
+            <section className="code-info" aria-labelledby="code-title">
+              <div className="code-head">
+                <span className="code-head-icon" aria-hidden><TextSearch size={20} /></span>
+                <div>
+                  <h3 id="code-title">Kod açıklaması</h3>
+                  <p>Koddaki her parçanın anlamı</p>
+                </div>
+              </div>
+              <ol className="code-steps">
+                <li className="code-note base">
+                  <span className="code-chip">{codeInfo.base}</span>
+                  <div>
+                    <strong>{codeInfo.type}</strong>
+                    {codeInfo.size && <p className="code-size">{codeInfo.size}</p>}
+                    {codeInfo.typeDetail && <p>{codeInfo.typeDetail}</p>}
+                  </div>
+                </li>
+                {codeInfo.notes.map((note) => (
+                  <li className="code-note" key={note.code}>
+                    <span className="code-chip">{note.code}</span>
+                    <div>
+                      <strong>{note.title}</strong>
+                      {note.detail && <p>{note.detail}</p>}
+                      {note.sameEverywhere && <p className="code-same"><BadgeCheck size={15} aria-hidden /> Bütün markalarda aynı yazılır.</p>}
+                      {note.equivalents.length > 0 && (
+                        <div className="code-equivalents" aria-label="Diğer markalardaki yazılışı">
+                          <small><ArrowLeftRight size={12} aria-hidden /> Diğer markalarda</small>
+                          <ul>
+                            {note.equivalents.map((item) => {
+                              const mark = brandLogo(item.brand)
+                              return (
+                                <li key={item.brand}>
+                                  {mark && !mark.emblem && normalize(item.brand) !== 'ZKL' ? <i><span className="eq-logo"><img src={mark.src} style={mark.size} alt={item.brand} /></span></i> : <b>{item.brand}</b>} <span>{item.code}</span>
+                                </li>
+                              )
+                            })}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="code-disclaimer"><Info size={14} aria-hidden /> <span>Açıklamalar üreticilerin genel kodlamasına göredir. Kritik kullanımda üretici kataloğundan teyit edin.</span></p>
+            </section>
           )}
-
-          <dl className="dl">
-            <dt>Stok</dt>
-            <dd>
-              <span className={`badge ${lvl.cls}`}>{lvl.label}</span> <span className="muted small">{product.unit}</span>
-            </dd>
-            {showPrices && (
-              <>
-                <dt>Fiyat</dt>
-                <dd>
-                  <strong>{product.price != null && product.price > 0 ? money(product.price, product.currency) : 'Fiyat sorunuz'}</strong>
-                  {product.list_price != null && product.price != null && product.list_price > product.price && (
-                    <span className="muted small">
-                      {' '}
-                      · liste <s>{money(product.list_price, product.currency)}</s>
-                    </span>
-                  )}
-                </dd>
-                {cp != null && (
-                  <>
-                    <dt>Kredi Kartı Fiyatı</dt>
-                    <dd>
-                      <strong>{money(cp, product.currency)}</strong>
-                    </dd>
-                  </>
-                )}
-              </>
-            )}
-            {product.min_order > 1 && (
-              <>
-                <dt>Min. sipariş</dt>
-                <dd>{num(product.min_order)}</dd>
-              </>
-            )}
-            {product.barcode && (
-              <>
-                <dt>Barkod</dt>
-                <dd className="mono">{product.barcode}</dd>
-              </>
-            )}
-            {(product.d_inner != null || product.d_outer != null || product.width != null) && (
-              <>
-                <dt>Ölçü</dt>
-                <dd>
-                  {mm(product.d_inner)} × {mm(product.d_outer)} × {mm(product.width)}
-                </dd>
-              </>
-            )}
-            <dt>Güncelleme</dt>
-            <dd className="small">{date(product.updated_at)}</dd>
-          </dl>
-
-          {product.description && <p>{product.description}</p>}
 
           {product.equivalents && (
             <section aria-labelledby="eq-title">
@@ -289,11 +370,11 @@ export function ProductDrawer({
           <span className="spacer" />
           {showPrices && (
             <span aria-live="polite" className="nowrap drawer-price">
-              <strong>{product.price != null && product.price > 0 ? money(product.price * (Number(qty) || 1), product.currency) : 'Fiyat sorunuz'}</strong>
+              <strong>{effUnit != null ? money(effUnit * (Number(qty) || 1), effCur) : 'Fiyat sorunuz'}</strong>
               {cp != null && <span className="muted small"> · kart {money(cp * (Number(qty) || 1), product.currency)}</span>}
             </span>
           )}
-          <button className="btn primary" onClick={addNow} disabled={product.price == null || product.price <= 0}>
+          <button className="btn primary" onClick={addNow} disabled={effUnit == null}>
             <ShoppingCart size={16} aria-hidden /> Sepete ekle
           </button>
         </div>

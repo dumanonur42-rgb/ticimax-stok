@@ -96,6 +96,7 @@ export function Stock(): ReactNode {
   const { settings, toast } = useApp()
   const threshold = settings?.low_stock_threshold ?? 5
   const cardPct = settings?.card_price_pct ?? 0
+  const showAutoPrices = settings?.show_auto_prices !== false
   const [tab, setTab] = useState<Tab>('list')
 
   const [q, setQ] = useState('')
@@ -505,7 +506,15 @@ export function Stock(): ReactNode {
                         {p.box && <span className="faint small"> · {p.box}</span>}
                       </div>
                       {cell(p, v.index, 'stock', 'stok', <span className={`stock-dot ${lvl.cls}`} title={lvl.label} aria-label={lvl.label} />)}
-                      {cell(p, v.index, 'price', 'peşin fiyat')}
+                      {cell(
+                        p,
+                        v.index,
+                        'price',
+                        'peşin fiyat',
+                        showAutoPrices && p.auto_price != null && p.auto_price > 0
+                          ? <span className="faint small nowrap" title="Otomatik kaynak fiyatı">oto {money(p.auto_price, 'EUR')}</span>
+                          : undefined
+                      )}
                       {cell(
                         p,
                         v.index,
@@ -635,7 +644,7 @@ export function Stock(): ReactNode {
                           {p.box ? <span className="box-tag">{p.box}</span> : <span className="faint">kutu boş</span>}
                         </span>
                         <StockPill stock={p.stock} threshold={threshold} unit={p.unit} />
-                        <span className="nowrap">{money(p.price, p.currency)}</span>
+                        <span className="nowrap">{money(p.price, p.currency)}{showAutoPrices && p.auto_price != null && p.auto_price > 0 && <small className="muted" title="Otomatik kaynak fiyatı" style={{ marginLeft: 4 }}>oto {money(p.auto_price, 'EUR')}</small>}</span>
                         {p.shelf ? <span className="shelf-tag sm">{p.shelf}</span> : <span className="faint">—</span>}
                         <button className="btn ghost icon sm" onClick={() => setEditing(p)} aria-label={`${p.sku} düzenle`} title="Düzenle">
                           <Pencil size={14} aria-hidden />

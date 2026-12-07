@@ -4,6 +4,8 @@ import { persist } from 'zustand/middleware'
 import { api } from '@/lib/api'
 import { toEur } from '@/lib/format'
 import { findRefreshedCartProduct } from '@shared/cart'
+import { effectivePrice } from '@shared/pricing'
+import { configurePermRestrictions } from '@shared/perms'
 
 export type Page = 'dashboard' | 'catalog' | 'cart' | 'orders' | 'stock' | 'customers' | 'import' | 'settings' | 'help' | 'activity'
 
@@ -40,11 +42,17 @@ export const useApp = create<AppState>()((set, get) => ({
   toasts: [],
   sidebarCollapsed: false,
   setSession: (session) => set({ session }),
-  loadSettings: async () => set({ settings: await api('settings:get', undefined) }),
+  loadSettings: async () => {
+    const settings = await api('settings:get', undefined)
+    configurePermRestrictions(settings)
+    set({ settings })
+  },
   updateSettings: async (patch) => {
     const cur = get().settings
     if (cur) set({ settings: { ...cur, ...patch } })
-    set({ settings: await api('settings:set', patch) })
+    const updated = await api('settings:set', patch)
+    configurePermRestrictions(updated)
+    set({ settings: updated })
   },
   go: (page, param = null) => set({ page, pageParam: param }),
   toast: (text, kind = 'info') => {
@@ -99,7 +107,8 @@ export const useCart = create<CartState>()(
       payment: 'pesin',
       add: (p, qty) => {
         const step = qty ?? Math.max(1, p.min_order || 1)
-        const eurUnit = toEur(p.price ?? 0, p.currency) ?? 0
+        const eff = effectivePrice(p, useApp.getState().settings ?? {})
+        const eurUnit = eff.price != null ? toEur(eff.price, eff.currency) ?? 0 : 0
         const eurCard = p.card_price != null ? toEur(p.card_price, p.currency) : null
         set((s) => {
           const ex = s.lines.find((l) => l.product_id === p.id)
@@ -144,7 +153,7 @@ export const useCart = create<CartState>()(
                     ...line,
                     product_id: product.id,
                     box: product.box,
-                    unit_price: toEur(product.price ?? 0, product.currency) ?? 0,
+                    unit_price: (() => { const e = effectivePrice(product, useApp.getState().settings ?? {}); return e.price != null ? toEur(e.price, e.currency) ?? 0 : 0 })(),
                     card_price: product.card_price != null ? toEur(product.card_price, product.currency) : null,
                     currency: 'EUR',
                     stock: product.stock,
