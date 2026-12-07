@@ -313,7 +313,7 @@ export function ProductDrawer({
                               const mark = brandLogo(item.brand)
                               return (
                                 <li key={item.brand}>
-                                  {mark && !mark.emblem ? <i><span className="eq-logo"><img src={mark.src} style={mark.size} alt={item.brand} /></span></i> : <b>{item.brand}</b>} <span>{item.code}</span>
+                                  {mark && !mark.emblem && normalize(item.brand) !== 'ZKL' ? <i><span className="eq-logo"><img src={mark.src} style={mark.size} alt={item.brand} /></span></i> : <b>{item.brand}</b>} <span>{item.code}</span>
                                 </li>
                               )
                             })}
