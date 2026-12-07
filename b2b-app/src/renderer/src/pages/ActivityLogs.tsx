@@ -427,7 +427,7 @@ export function ActivityLogs(): ReactNode {
                         <td><b>{row.sku}</b><small>{[row.brand, row.box].filter(Boolean).join(' · ')}</small></td>
                         <td>{row.old_stock ?? '—'} → {row.new_stock}</td>
                         <td className={row.delta > 0 ? 'activity-positive' : row.delta < 0 ? 'activity-negative' : ''}>{row.delta > 0 ? '+' : ''}{row.delta}</td>
-                        <td className="activity-person">{row.user_id
+                        <td className="activity-person">{row.user_id && row.source !== 'order_status'
                           ? <button className="activity-person-btn" type="button" title="Bu kişinin müşteri profilini aç" onClick={() => openProfile(row.user_id ?? '')}>
                             <b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small>
                           </button>
