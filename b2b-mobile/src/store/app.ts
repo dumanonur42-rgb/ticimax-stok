@@ -154,7 +154,7 @@ function applyPricePolicy(products: Product[], settings: Settings): Product[] {
     if (p.price === null) return p
     const eff = effectivePrice(p, settings)
     if (eff.price == null) return p.price === 0 || p.price == null ? p : { ...p, price: 0 }
-    if (eff.source === 'auto') return { ...p, price: eff.price, currency: 'EUR' as const }
+    if (eff.source === 'auto') return { ...p, price: eff.price, list_price: null, card_price: null, currency: eff.currency }
     return p
   })
 }
