@@ -55,6 +55,10 @@ create table if not exists public.products (
   stock numeric not null default 0,
   unit text not null default 'Adet',
   price numeric not null default 0,
+  auto_price numeric,
+  auto_price_source text,
+  auto_price_at timestamptz,
+  price_source text not null default 'default',
   currency text not null default 'TRY',
   list_price numeric,
   card_price numeric,
@@ -70,6 +74,10 @@ create table if not exists public.products (
   deleted boolean not null default false,
   updated_at timestamptz not null default now()
 );
+alter table public.products add column if not exists auto_price numeric;
+alter table public.products add column if not exists auto_price_source text;
+alter table public.products add column if not exists auto_price_at timestamptz;
+alter table public.products add column if not exists price_source text not null default 'default';
 alter table public.products add column if not exists locations jsonb not null default '[]'::jsonb;
 create index if not exists products_updated_at on public.products (updated_at, id);
 -- v1.0.8: code-only identity -> code + brand + box
