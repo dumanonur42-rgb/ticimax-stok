@@ -462,7 +462,7 @@ function Users(): ReactNode {
               <fieldset className="perm-set" style={{ gridColumn: 'span 2' }}>
                 <legend>Ek özellikler</legend>
                 {PERMS.map((perm) => {
-                  const inherent = ROLE_PERMS[editing.role].includes(perm)
+                  const inherent = ROLE_PERMS[editing.role].includes(perm) && !(perm === 'shelf' && f.restrict_shelf)
                   const checked = inherent || editing.perms.includes(perm)
                   return (
                     <label key={perm} className="check perm-check" title={PERM_INFO[perm].hint}>
