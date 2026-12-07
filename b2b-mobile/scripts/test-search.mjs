@@ -39,4 +39,14 @@ for (const query of ['6205-ZZ', '6205.ZZ', '6205 ZZ']) {
   assert.equal(skus(query)[0], '6205 ZZ')
 }
 
+const dimensionEntries = indexProducts([
+  { ...product('D-19', 'SKF'), d_inner: 19 },
+  { ...product('D-20', 'SKF'), d_inner: 20 },
+  { ...product('D-21', 'SKF'), d_inner: 21 },
+  { ...product('D-NULL', 'SKF'), d_inner: null }
+])
+const dimensionsFor = (dMin, dMax) => ({ dMin, dMax, DMin: null, DMax: null, bMin: null, bMax: null })
+assert.deepEqual(searchProducts(dimensionEntries, '', { dimensions: dimensionsFor(20, null) }).map((item) => item.sku), ['D-20', 'D-21'])
+assert.deepEqual(searchProducts(dimensionEntries, '', { dimensions: dimensionsFor(null, 20) }).map((item) => item.sku), ['D-19', 'D-20'])
+
 console.log('Search regression tests passed.')
