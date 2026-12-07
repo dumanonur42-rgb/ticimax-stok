@@ -890,6 +890,9 @@ create table if not exists public.site_activity (
   city text not null default '',
   org text not null default ''
 );
+alter table public.site_activity drop constraint if exists site_activity_kind_check;
+alter table public.site_activity add constraint site_activity_kind_check
+  check (kind in ('visit', 'page', 'search', 'product_view', 'cart_add', 'order'));
 create index if not exists site_activity_at on public.site_activity (at desc);
 create index if not exists site_activity_site_at on public.site_activity (site, at desc);
 create index if not exists site_activity_visitor_at on public.site_activity (visitor, at desc);
