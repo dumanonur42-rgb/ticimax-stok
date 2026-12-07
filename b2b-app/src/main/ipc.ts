@@ -1,4 +1,5 @@
 import type { ApiArgs, ApiChannel, ApiResult, AppEvent } from '@shared/api'
+import { brandOrigin } from '@shared/identity'
 import { hasPerm } from '@shared/perms'
 import type {
   ActivityEvent,
@@ -192,7 +193,7 @@ function resolveActivityProducts(rows: Array<{ product_id?: number | null; sku?:
   for (const id of new Set(rows.map((row) => row.product_id).filter((value): value is number => value !== null && value !== undefined))) {
     byId.set(id, profileProduct(getProduct(id)))
   }
-  const unresolved = rows.filter((row) => row.product_id === null || row.product_id === undefined || !byId.get(row.product_id))
+  const unresolved = rows.filter((row) => row.product_id === null || row.product_id === undefined)
   const candidates = productsBySkus([...new Set(unresolved.map((row) => row.sku?.trim() ?? '').filter(Boolean))])
   const bySku = new Map<string, Product[]>()
   for (const product of candidates) {
@@ -204,10 +205,11 @@ function resolveActivityProducts(rows: Array<{ product_id?: number | null; sku?:
   return rows.map((row) => {
     const identified = row.product_id == null ? null : byId.get(row.product_id) ?? null
     if (identified) return identified
+    if (row.product_id != null) return null
     const options = bySku.get(normalize(row.sku ?? '')) ?? []
-    const brand = normalize(row.brand ?? '')
-    const match = options.find((product) => normalize(product.brand) === brand) ?? options[0]
-    return profileProduct(match)
+    const brand = normalize(brandOrigin(row.brand ?? '').base)
+    const matches = options.filter((product) => normalize(brandOrigin(product.brand).base) === brand)
+    return matches.length === 1 ? profileProduct(matches[0]) : null
   })
 }
 
