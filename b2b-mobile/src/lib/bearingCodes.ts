@@ -653,7 +653,7 @@ const prefixedType = (prefix: string, number: string, rest: string, brand: strin
   if (/^LBA[S]?$/.test(prefix) && digits && digits.length <= 2) return { family: 'linear', type: 'Lineer bilyalı rulman (SKF)', size: `Mil çapı ${mm(Number(digits))}` }
   // Torrington/Koyo inç iğneli kovan "J-68": ilk haneler mil çapı, son hane genişlik (1/16 inç birimi).
   if ((prefix === 'J' || prefix === 'MJH' || prefix === 'JH') && /^\d{2,3}$/.test(digits)) {
-    const cut = digits.length === 3 && Number(digits[0]) <= 2 ? 1 : digits.length - 1
+    const cut = digits.length - 1
     const bore16 = Number(digits.slice(0, cut))
     if (bore16 >= 2 && bore16 <= 40) return { family: 'needle', type: 'İnç ölçülü iğneli kovan (Torrington J serisi)', detail: 'Kafesli, iki ucu açık çekme kovan; sertleştirilmiş mil veya iç bilezik üzerinde çalışır.', size: `Mil çapı ${mm(Math.round(bore16 / 16 * 25.4 * 1000) / 1000)} (inç ölçülü)` }
   }
@@ -667,7 +667,15 @@ const prefixedType = (prefix: string, number: string, rest: string, brand: strin
   if (prefix === 'MG' && digits) return { family: 'other', type: 'Forklift mast makarası (mast rulmanı)', detail: 'Forklift direğinde (mastta) çalışan kalın dış bilezikli makaralı rulmandır.', size: '' }
   // INA / Fafnir tarım ve yatak rulmanları: "203 KRR" (altıgen delikli tarım rulmanı), "G 112 KRRB", "RALE 30 NPP".
   if (/^(GRA?E?|RALE|RLE|RAL)$/.test(prefix) && digits && digits.length <= 2 && /(NPP|KRR)/.test(rest)) return { family: 'insert', type: 'Yatak rulmanı, eksantrik kilit bilezikli', detail: 'Dış bileziği küreseldir; yatak gövdesine takılır.', size: bore(Number(digits)) }
-  if (prefix === 'G' && digits && /(KRR|NPP)/.test(rest)) return { family: 'insert', type: 'Yatak rulmanı (Fafnir)', detail: 'Dış bileziği küreseldir; yatak gövdesine takılır.', size: bore(Number(digits)) }
+  if (prefix === 'G' && digits && /(KRR|NPP)/.test(rest)) {
+    const inchCode = digits.match(/^(\d)(\d{2})$/)
+    let size = bore(Number(digits))
+    if (inchCode && Number(inchCode[1]) > 0 && Number(inchCode[2]) < 16) {
+      const sixteenths = Number(inchCode[1]) * 16 + Number(inchCode[2])
+      size = `İç çap ${mm(Math.round((sixteenths / 16) * 25.4 * 1000) / 1000)} (inç ölçülü)`
+    }
+    return { family: 'insert', type: 'Yatak rulmanı (Fafnir)', detail: 'Dış bileziği küreseldir; yatak gövdesine takılır.', size }
+  }
   if ((prefix === 'SA' || prefix === 'SB' || prefix === 'UC' || prefix === 'UK' || prefix === 'YAR' || prefix === 'YET' || prefix === 'YEL') && /^[23]\d\d$/.test(digits)) {
     // "-100" is 1 in (inches + sixteenths), "-16" is 16/16 in.
     const inchCode = rest.match(/^-(\d{2,3})(?=[\s-]|$)/)?.[1]
