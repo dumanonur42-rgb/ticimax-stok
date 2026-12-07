@@ -1,163 +1,304 @@
-import type { ActivityKind, ActivityPlatform, ActivityRow, ActivitySummary, StockLogRow, TrafficSource } from '@shared/types'
-import type { Customer, User } from '@shared/types'
-import { CalendarDays, Eye, Globe, LogIn, Monitor, PackageCheck, RefreshCw, Search, ShoppingCart, Smartphone } from 'lucide-react'
-import { Fragment, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react'
+import type { ActivityKind, ActivityPerson, ActivityPlatform, ActivityRange, ActivityRow, Customer, StockLogRow, TrafficSource, User } from '@shared/types'
+import { CalendarDays, Eye, LogIn, PackageCheck, RefreshCw, Search, ShoppingCart } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { ActivityCustomers } from '@/components/ActivityCustomers'
+import { ActivityAvatar, ActivityBrandPlate, ActivityPlatformChip } from '@/components/ActivityPrimitives'
+import { Empty, LoadError, Spinner } from '@/components/ui'
 import { api, onEvent } from '@/lib/api'
-import { LoadError } from '@/components/ui'
+import { num } from '@/lib/format'
 import { useApp } from '@/store/app'
 import { TrafficView } from './TrafficView'
 
-type Tab = 'activity' | 'stock'
+type Tab = 'customers' | 'activity' | 'stock'
+type Period = 1 | 7 | 30 | 90 | 'custom'
+type DayGroup<T extends { at: string }> = { key: string; label: string; rows: T[] }
+
+const periods: [Period, string][] = [[1, 'Bugün'], [7, '7 gün'], [30, '30 gün'], [90, '90 gün'], ['custom', 'Özel tarih']]
 const kinds: [ActivityKind, string][] = [['login', 'Giriş'], ['search', 'Arama'], ['product_view', 'Ürün görüntüleme'], ['cart_add', 'Sepete ekleme'], ['order', 'Sipariş']]
 const platforms: [ActivityPlatform, string][] = [['windows', 'Windows'], ['android', 'Android'], ['ios', 'iPhone'], ['web', 'Web']]
-const sources: [string, string][] = [['order', 'Sipariş'], ['order_status', 'Sipariş durumu'], ['merge', 'Birleştirme'], ['stock_screen', 'Stok yönetimi'], ['adjust', 'Stok düzeltme'], ['new_product', 'Yeni ürün'], ['manual', 'Elle / Excel']]
+const stockSources: [string, string][] = [['order', 'Sipariş'], ['order_status', 'Sipariş durumu'], ['merge', 'Birleştirme'], ['stock_screen', 'Stok yönetimi'], ['adjust', 'Stok düzeltme'], ['new_product', 'Yeni ürün'], ['manual', 'Elle / Excel']]
 const sourceTabs: [TrafficSource, string][] = [['all', 'Genel'], ['app', 'Yamansa Rulman Uygulama'], ['yamansarulman', 'Yamansa Rulman Web'], ['rulmansitesi', 'Rulman Sitesi Web'], ['teknikkesici', 'Teknik Kesici Web']]
-const kindIcons = { login: LogIn, search: Search, product_view: Eye, cart_add: ShoppingCart, order: PackageCheck }
-const dateText = (value: string): string => {
-  const d = new Date(value)
-  const p = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d)
-  const part = Object.fromEntries(p.map((x) => [x.type, x.value]))
-  return `${part.day}.${part.month}.${part.year} ${part.hour}:${part.minute}`
+const kindIcons: Record<ActivityKind, LucideIcon> = { login: LogIn, search: Search, product_view: Eye, cart_add: ShoppingCart, order: PackageCheck }
+const dayMs = 86_400_000
+
+function istanbulDay(value: number): string {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(value))
+  const date = Object.fromEntries(parts.map((part) => [part.type, part.value]))
+  return `${date.year}-${date.month}-${date.day}`
 }
-const timeText = (value: string): string => new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(value))
-const dayKey = (date: Date): string => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
-const dayLabel = (date: Date): string => {
-  const today = new Date()
-  if (dayKey(date) === dayKey(today)) return 'Bugün'
-  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)
-  if (dayKey(date) === dayKey(yesterday)) return 'Dün'
-  return new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(date)
+
+function dayStart(value: string): number {
+  return new Date(`${value}T00:00:00+03:00`).getTime()
 }
-type DayGroup<T extends { at: string }> = { key: string; label: string; rows: T[] }
-const groupByDay = <T extends { at: string }>(rows: T[]): DayGroup<T>[] => {
+
+function dayString(value: number): string {
+  return istanbulDay(value)
+}
+
+function rangeFor(period: Period, customFrom: string, customTo: string): { range: ActivityRange; fromDate: string; toDate: string } {
+  const today = istanbulDay(Date.now())
+  if (period === 'custom') {
+    const toDate = customTo || today
+    const fromDate = customFrom || dayString(dayStart(toDate) - 29 * dayMs)
+    const from = dayStart(fromDate)
+    const to = dayStart(toDate) + dayMs
+    return { range: { from: new Date(from).toISOString(), to: new Date(to).toISOString() }, fromDate, toDate }
+  }
+  const to = dayStart(today) + dayMs
+  const from = to - period * dayMs
+  return {
+    range: { from: new Date(from).toISOString(), to: new Date(to).toISOString() },
+    fromDate: dayString(from),
+    toDate: today
+  }
+}
+
+function instantText(value: string): string {
+  return new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(value))
+}
+
+function dateKey(value: string): string {
+  return istanbulDay(new Date(value).getTime())
+}
+
+function dayLabel(value: string): string {
+  const key = dateKey(value)
+  const today = istanbulDay(Date.now())
+  if (key === today) return 'Bugün'
+  if (key === dayString(dayStart(today) - dayMs)) return 'Dün'
+  const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Istanbul', year: 'numeric' }).format(new Date(value))
+  const thisYear = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Istanbul', year: 'numeric' }).format(new Date())
+  return new Intl.DateTimeFormat('tr-TR', {
+    timeZone: 'Europe/Istanbul',
+    day: 'numeric',
+    month: 'long',
+    weekday: 'long',
+    ...(year !== thisYear ? { year: 'numeric' as const } : {})
+  }).format(new Date(value))
+}
+
+function groupByDay<T extends { at: string }>(rows: T[]): DayGroup<T>[] {
   const groups: DayGroup<T>[] = []
   for (const row of rows) {
-    const date = new Date(row.at)
-    const key = dayKey(date)
+    const key = dateKey(row.at)
     const last = groups.at(-1)
     if (last?.key === key) last.rows.push(row)
-    else groups.push({ key, label: dayLabel(date), rows: [row] })
+    else groups.push({ key, label: dayLabel(row.at), rows: [row] })
   }
   return groups
 }
-const sourceName = (source: string): string => sources.find(([key]) => key === source)?.[1] ?? 'Hızlı giriş'
-const activityText = (row: ActivityRow): string => {
-  const product = [row.sku, row.brand].filter(Boolean).join(' · ')
+
+function activityDescription(row: ActivityRow): string {
   if (row.kind === 'login') return row.detail?.restored === true ? 'Uygulamayı açtı' : 'Giriş yaptı'
-  if (row.kind === 'search') return `“${row.query}” aradı`
-  if (row.kind === 'product_view') return `${product || 'Ürüne'} baktı`
-  if (row.kind === 'cart_add') return `${product || 'Ürün'} sepete ekledi (${row.qty ?? 1} adet)`
-  if (row.kind === 'order') {
-    const no = row.detail?.order_no ?? (row.order_id ? `Sipariş #${row.order_id}` : '')
-    return no ? `${String(no)} siparişini verdi` : 'Sipariş verdi'
-  }
-  return 'Sipariş verdi'
+  if (row.kind === 'search') return `“${row.query || 'Boş arama'}” aradı`
+  if (row.kind === 'product_view') return 'Ürüne baktı'
+  if (row.kind === 'cart_add') return 'Sepete ekledi'
+  const orderNo = row.detail?.order_no
+  return `Sipariş verdi${orderNo ? ` · ${String(orderNo)}` : row.order_id ? ` · #${row.order_id}` : ''}`
 }
-const PlatformIcon = ({ platform }: { platform: ActivityPlatform }): ReactNode =>
-  platform === 'windows' ? <Monitor size={15} /> : platform === 'web' ? <Globe size={15} /> : <Smartphone size={15} />
-const ActivityKindBadge = ({ kind }: { kind: ActivityKind }): ReactNode => {
+
+function ActivityKindBadge({ kind }: { kind: ActivityKind }): ReactNode {
   const Icon = kindIcons[kind]
   return <span className={`activity-kind-badge activity-kind-${kind}`} aria-hidden="true"><Icon size={14} /></span>
 }
 
+function PeriodControls({ period, setPeriod, customFrom, customTo, setCustomFrom, setCustomTo }: {
+  period: Period
+  setPeriod: (period: Period) => void
+  customFrom: string
+  customTo: string
+  setCustomFrom: (value: string) => void
+  setCustomTo: (value: string) => void
+}): ReactNode {
+  return <div className="activity-period-toolbar">
+    <div className="traffic-periods" role="group" aria-label="Hareket dönemini seç">
+      {periods.map(([value, label]) => <button key={value} type="button" className={`btn sm ${period === value ? 'primary' : ''}`} aria-pressed={period === value} onClick={() => setPeriod(value)}>{label}</button>)}
+    </div>
+    <span className="activity-period-caption">İstanbul saatine göre</span>
+    {period === 'custom' && <div className="activity-custom-dates">
+      <label className="activity-date"><CalendarDays size={14} aria-hidden /><span className="sr-only">Başlangıç tarihi</span><input className="input sm" type="date" aria-label="Başlangıç tarihi" value={customFrom} onChange={(event) => setCustomFrom(event.target.value)} /></label>
+      <span aria-hidden>–</span>
+      <label className="activity-date"><CalendarDays size={14} aria-hidden /><span className="sr-only">Bitiş tarihi</span><input className="input sm" type="date" aria-label="Bitiş tarihi" value={customTo} onChange={(event) => setCustomTo(event.target.value)} /></label>
+    </div>}
+  </div>
+}
+
+function ActivityDescription({ row, onKind, onSku }: { row: ActivityRow; onKind: () => void; onSku: () => void }): ReactNode {
+  const product = row.product
+  const sku = product?.sku || row.sku
+  const brand = product?.brand || row.brand
+  return <span className="activity-description">
+    <button className="activity-kind-btn" type="button" title="Bu hareket türüne filtrele" onClick={onKind}><ActivityKindBadge kind={row.kind} /></button>
+    {row.kind === 'search'
+      ? <span className="activity-description-main">
+        <span>{activityDescription(row)}</span>
+        {row.results === 0 ? <span className="activity-result-pill danger">Katalogda yok</span> : row.results === null || row.results === undefined ? null : <span className="activity-result-pill">{num(row.results)} sonuç</span>}
+      </span>
+      : row.kind === 'product_view' || row.kind === 'cart_add'
+        ? <span className="activity-description-main activity-description-product">
+          <ActivityBrandPlate brand={brand ?? ''} />
+          <span className="activity-action-label">{row.kind === 'cart_add' ? 'Sepete ekledi' : 'Ürüne baktı'}</span>
+          {sku ? <button className="activity-product-feed-link" type="button" onClick={onSku}>
+            <b>{sku}</b>{product?.name && <small>{product.name}</small>}
+          </button> : <span>{activityDescription(row)}</span>}
+          {row.kind === 'cart_add' && <span className="activity-qty-pill">+{num(row.qty ?? 1)} adet</span>}
+        </span>
+        : <span className={`activity-description-main${row.kind === 'order' ? ' activity-description-order' : ''}`}>{activityDescription(row)}</span>}
+  </span>
+}
+
 export function ActivityLogs(): ReactNode {
-  const toast = useApp((s) => s.toast)
+  const toast = useApp((state) => state.toast)
   const [sourceTab, setSourceTab] = useState<TrafficSource>('all')
-  const [tab, setTab] = useState<Tab>('activity')
+  const [tab, setTab] = useState<Tab>('customers')
   const [users, setUsers] = useState<User[]>([])
   const [customers, setCustomers] = useState<Customer[]>([])
-  const [userId, setUserId] = useState('')
+  const [feedUserId, setFeedUserId] = useState('')
+  const [profileUserId, setProfileUserId] = useState('')
   const [kind, setKind] = useState('')
   const [platform, setPlatform] = useState('')
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
   const [text, setText] = useState('')
   const [debouncedText, setDebouncedText] = useState('')
+  const [period, setPeriod] = useState<Period>(30)
+  const [customFrom, setCustomFrom] = useState('')
+  const [customTo, setCustomTo] = useState('')
+  const [stockFrom, setStockFrom] = useState('')
+  const [stockTo, setStockTo] = useState('')
   const [sku, setSku] = useState('')
-  const [source, setSource] = useState('')
+  const [stockSource, setStockSource] = useState('')
   const [activityOffset, setActivityOffset] = useState(0)
   const [stockOffset, setStockOffset] = useState(0)
   const [activityHasMore, setActivityHasMore] = useState(false)
   const [stockHasMore, setStockHasMore] = useState(false)
   const [activityRefresh, setActivityRefresh] = useState(0)
   const [stockRefresh, setStockRefresh] = useState(0)
+  const [peopleRefresh, setPeopleRefresh] = useState(0)
+  const [people, setPeople] = useState<ActivityPerson[]>([])
+  const [peopleLoading, setPeopleLoading] = useState(true)
+  const [peopleError, setPeopleError] = useState('')
+  const peopleRange = useRef('')
   const [activity, setActivity] = useState<ActivityRow[]>([])
   const [stock, setStock] = useState<StockLogRow[]>([])
   const [activityLoading, setActivityLoading] = useState(true)
   const [stockLoading, setStockLoading] = useState(true)
-  const [summary, setSummary] = useState<ActivitySummary | null>(null)
   const [activityError, setActivityError] = useState('')
   const [stockError, setStockError] = useState('')
+  const [periodRefresh, setPeriodRefresh] = useState(0)
+  const selectedRange = useMemo(() => rangeFor(period, customFrom, customTo), [period, customFrom, customTo])
   const activityGroups = useMemo(() => groupByDay(activity), [activity])
   const stockGroups = useMemo(() => groupByDay(stock), [stock])
+  const companyById = useMemo(() => new Map(customers.map((customer) => [customer.id, customer.name])), [customers])
+
   useEffect(() => {
     if (sourceTab !== 'app') return
     void api('activity:open', undefined)
-    api('users:list', undefined).then(setUsers).catch((e) => toast(e.message, 'error'))
-    api('customers:list', {}).then(setCustomers).catch(() => undefined)
-  }, [sourceTab])
+    api('users:list', undefined).then(setUsers).catch((error: Error) => toast(error.message, 'error'))
+    api('customers:list', { q: '' }).then(setCustomers).catch((error: Error) => toast(error.message, 'error'))
+  }, [sourceTab, toast])
+
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedText(text.trim()), 300)
     return () => window.clearTimeout(timer)
   }, [text])
+
   useEffect(() => {
     setActivityOffset(0)
     setActivityHasMore(false)
-  }, [userId, kind, platform, from, to, debouncedText])
+  }, [feedUserId, kind, platform, selectedRange.range.from, selectedRange.range.to, debouncedText])
+
   useEffect(() => {
     setStockOffset(0)
     setStockHasMore(false)
-  }, [userId, from, to, sku, source])
+  }, [feedUserId, stockFrom, stockTo, sku, stockSource])
+
+  useEffect(() => {
+    if (sourceTab !== 'app' || tab !== 'customers') return
+    let cancelled = false
+    const key = `${selectedRange.range.from}:${selectedRange.range.to}`
+    if (peopleRange.current !== key) setPeople([])
+    setPeopleLoading(true)
+    setPeopleError('')
+    api('activity:people', selectedRange.range)
+      .then((rows) => { if (!cancelled) { peopleRange.current = key; setPeople(rows) } })
+      .catch((error: Error) => { if (!cancelled) { peopleRange.current = key; setPeopleError(error.message || 'Müşteriler alınamadı.'); setPeople([]) } })
+      .finally(() => { if (!cancelled) setPeopleLoading(false) })
+    return () => { cancelled = true }
+  }, [sourceTab, tab, selectedRange.range, peopleRefresh, periodRefresh])
+
   useEffect(() => {
     if (sourceTab !== 'app' || tab !== 'activity') return
     let cancelled = false
     setActivityError('')
     setActivityLoading(true)
-    api('activity:list', { userId: userId || undefined, kind: (kind || undefined) as ActivityKind | undefined, platform: (platform || undefined) as ActivityPlatform | undefined, from: from || undefined, to: to || undefined, text: debouncedText || undefined, offset: activityOffset, limit: 50 })
-      .then((page) => { if (!cancelled) { setActivity((prev) => activityOffset ? [...prev, ...page.rows] : page.rows); setActivityHasMore(page.hasMore); setActivityLoading(false) } })
-      .catch((e) => { if (!cancelled) { setActivityError((e as Error).message || 'Hareketler alınamadı.'); setActivityLoading(false) } })
+    api('activity:list', {
+      userId: feedUserId || undefined,
+      kind: (kind || undefined) as ActivityKind | undefined,
+      platform: (platform || undefined) as ActivityPlatform | undefined,
+      from: selectedRange.range.from,
+      to: selectedRange.range.to,
+      text: debouncedText || undefined,
+      offset: activityOffset,
+      limit: 50
+    }).then((page) => {
+      if (cancelled) return
+      setActivity((previous) => {
+        if (!activityOffset) return page.rows
+        const seen = new Set(previous.map((row) => row.id))
+        return [...previous, ...page.rows.filter((row) => !seen.has(row.id))]
+      })
+      setActivityHasMore(page.hasMore)
+      setActivityLoading(false)
+    }).catch((error: Error) => {
+      if (!cancelled) { setActivityError(error.message || 'Hareketler alınamadı.'); setActivityLoading(false) }
+    })
     return () => { cancelled = true }
-  }, [sourceTab, tab, userId, kind, platform, from, to, debouncedText, activityOffset, activityRefresh])
+  }, [sourceTab, tab, feedUserId, kind, platform, selectedRange.range, debouncedText, activityOffset, activityRefresh])
+
   useEffect(() => {
     if (sourceTab !== 'app' || tab !== 'stock') return
     let cancelled = false
     setStockError('')
     setStockLoading(true)
-    api('stock:log', { sku: sku || undefined, userId: userId || undefined, source: source || undefined, from: from || undefined, to: to || undefined, offset: stockOffset, limit: 50 })
-      .then((page) => { if (!cancelled) { setStock((prev) => stockOffset ? [...prev, ...page.rows] : page.rows); setStockHasMore(page.hasMore); setStockLoading(false) } })
-      .catch((e) => { if (!cancelled) { setStockError((e as Error).message || 'Stok hareketleri alınamadı.'); setStockLoading(false) } })
+    api('stock:log', {
+      sku: sku || undefined,
+      userId: feedUserId || undefined,
+      source: stockSource || undefined,
+      from: stockFrom || undefined,
+      to: stockTo || undefined,
+      offset: stockOffset,
+      limit: 50
+    }).then((page) => {
+      if (cancelled) return
+      setStock((previous) => {
+        if (!stockOffset) return page.rows
+        const seen = new Set(previous.map((row) => row.id))
+        return [...previous, ...page.rows.filter((row) => !seen.has(row.id))]
+      })
+      setStockHasMore(page.hasMore)
+      setStockLoading(false)
+    }).catch((error: Error) => {
+      if (!cancelled) { setStockError(error.message || 'Stok hareketleri alınamadı.'); setStockLoading(false) }
+    })
     return () => { cancelled = true }
-  }, [sourceTab, tab, sku, userId, source, from, to, stockOffset, stockRefresh])
-  useEffect(() => {
-    if (sourceTab !== 'app' || !userId) { setSummary(null); return }
-    let cancelled = false
-    setSummary(null)
-    api('activity:summary', userId).then((value) => { if (!cancelled) setSummary(value) }).catch((e) => toast(e.message, 'error'))
-    return () => { cancelled = true }
-  }, [sourceTab, userId, activityRefresh])
+  }, [sourceTab, tab, feedUserId, stockSource, stockFrom, stockTo, sku, stockOffset, stockRefresh])
+
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (sourceTab !== 'app' || document.visibilityState !== 'visible') return
+      if (tab === 'customers') setPeopleRefresh((value) => value + 1)
       if (tab === 'activity' && activityOffset === 0) setActivityRefresh((value) => value + 1)
       if (tab === 'stock' && stockOffset === 0) setStockRefresh((value) => value + 1)
     }, 60_000)
     return () => window.clearInterval(timer)
   }, [sourceTab, tab, activityOffset, stockOffset])
-  const companyById = useMemo(() => new Map(customers.map((customer) => [customer.id, customer.name])), [customers])
-  const filterPerson = <select className="select sm activity-person-filter" aria-label="Kişi filtresi" value={userId} onChange={(e) => setUserId(e.target.value)}><option value="">Tüm kişiler</option>{users.map((u) => <option key={u.id} value={u.id}>{u.display_name || u.username}{u.customer_id ? ` · ${companyById.get(u.customer_id) ?? ''}` : ''}</option>)}</select>
-  const dateFilters = <><label className="activity-date"><CalendarDays size={14} /><input className="input sm" type="date" aria-label="Başlangıç tarihi" value={from} onChange={(e) => setFrom(e.target.value)} /></label><label className="activity-date"><CalendarDays size={14} /><input className="input sm" type="date" aria-label="Bitiş tarihi" value={to} onChange={(e) => setTo(e.target.value)} /></label><span className="activity-quick-dates"><button type="button" onClick={() => quickDay(0)}>Bugün</button><button type="button" onClick={() => quickDay(1)}>Dün</button><button type="button" onClick={() => quickDay(6)}>7 gün</button><button type="button" onClick={() => quickDay(29)}>30 gün</button>{(from || to) ? <button type="button" onClick={() => { setFrom(''); setTo('') }}>Tümü</button> : null}</span></>
-  const refresh = (): void => {
-    if (tab === 'activity') {
-      setActivityOffset(0)
-      setActivityRefresh((value) => value + 1)
-    } else {
-      setStockOffset(0)
-      setStockRefresh((value) => value + 1)
-    }
-  }
+
   useEffect(() => {
     const reload = (): void => {
-      if (sourceTab === 'app') refresh()
+      if (sourceTab !== 'app') return
+      if (tab === 'customers') setPeopleRefresh((value) => value + 1)
+      if (tab === 'activity') { setActivityOffset(0); setActivityRefresh((value) => value + 1) }
+      if (tab === 'stock') { setStockOffset(0); setStockRefresh((value) => value + 1) }
     }
     window.addEventListener('online', reload)
     const offSync = onEvent('sync:changed', reload)
@@ -166,28 +307,25 @@ export function ActivityLogs(): ReactNode {
       offSync()
     }
   }, [sourceTab, tab])
-  const selectedUser = users.find((user) => user.id === userId)
-  function pickUser(id: string | null): void {
-    if (!id) return
-    setUserId(id)
-    setActivityOffset(0)
-    setStockOffset(0)
-  }
-  function pickSku(value: string | null | undefined): void {
-    if (!value) return
-    setText(value)
-    setActivityOffset(0)
-  }
-  function quickDay(days: number): void {
-    const end = new Date()
-    const start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - days)
-    const iso = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-    setFrom(iso(start))
-    setTo(iso(end))
-  }
-  const userChip = userId ? <button className="activity-filter-chip" type="button" title="Kişi filtresini kaldır" onClick={() => setUserId('')}>{selectedUser?.display_name || selectedUser?.username || 'Seçili kişi'} ×</button> : null
-  const stockHasFilters = Boolean(sku.trim() || userId || source || from || to)
+
+  const filterPerson = <select className="select sm activity-person-filter" aria-label="Kişi filtresi" value={feedUserId} onChange={(event) => setFeedUserId(event.target.value)}>
+    <option value="">Tüm kişiler</option>
+    {users.map((user) => <option key={user.id} value={user.id}>{user.display_name || user.username}{user.customer_id ? ` · ${companyById.get(user.customer_id) ?? ''}` : ''}</option>)}
+  </select>
   const hasMore = tab === 'activity' ? activityHasMore : stockHasMore
+  const refreshNow = (): void => {
+    if (tab === 'activity') { setActivityOffset(0); setActivityRefresh((value) => value + 1) }
+    else if (tab === 'stock') { setStockOffset(0); setStockRefresh((value) => value + 1) }
+    else { setPeopleRefresh((value) => value + 1); setPeriodRefresh((value) => value + 1) }
+  }
+  const openProfile = (userId: string): void => {
+    peopleRange.current = ''
+    setPeople([])
+    setPeopleLoading(true)
+    setPeopleError('')
+    setProfileUserId(userId)
+    setTab('customers')
+  }
   const onSourceKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
@@ -196,32 +334,113 @@ export function ActivityLogs(): ReactNode {
     setSourceTab(sourceTabs[next][0])
     event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus()
   }
+
   return <section className="activity-page">
     <div className="tabs traffic-source-tabs" role="tablist" aria-label="Hareket kaynağı" onKeyDown={onSourceKeyDown}>
       {sourceTabs.map(([key, label]) => <button className="tab" type="button" role="tab" aria-selected={sourceTab === key} tabIndex={sourceTab === key ? 0 : -1} key={key} onClick={() => setSourceTab(key)}>{label}</button>)}
     </div>
-    {sourceTab === 'all' || sourceTab === 'yamansarulman' || sourceTab === 'rulmansitesi' || sourceTab === 'teknikkesici'
+    {sourceTab !== 'app'
       ? <TrafficView source={sourceTab} />
       : <>
-    <div className="tabs" role="tablist" aria-label="Hareket kayıtları">
-      <button className="tab" role="tab" aria-selected={tab === 'activity'} onClick={() => setTab('activity')}>Kullanıcı hareketleri</button>
-      <button className="tab" role="tab" aria-selected={tab === 'stock'} onClick={() => setTab('stock')}>Stok hareketleri</button>
-    </div>
-    {tab === 'activity' ? <>
-      <div className="activity-filters">{filterPerson}{userChip}<select className="select sm" aria-label="Hareket türü" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">Tüm hareketler</option>{kinds.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select><select className="select sm" aria-label="Platform" value={platform} onChange={(e) => setPlatform(e.target.value)}><option value="">Tüm platformlar</option>{platforms.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select><input className="input sm activity-text-filter" aria-label="Ürün kodu veya arama" placeholder="Ürün kodu veya arama" value={text} onChange={(e) => setText(e.target.value)} />{dateFilters}<button className="btn sm activity-refresh" onClick={refresh}><RefreshCw size={15} aria-hidden /> Yenile</button></div>
-      {userId && summary && <div className="card activity-summary">
-        <div className="activity-summary-head"><b>{selectedUser?.display_name || selectedUser?.username || 'Silinmiş kullanıcı'}</b><div><span>Son giriş: {summary.lastLogin ? dateText(summary.lastLogin) : 'Kayıt yok'}</span><span>Son hareket: {summary.lastActivity ? dateText(summary.lastActivity) : 'Kayıt yok'}</span></div></div>
-        <div className="activity-summary-counts">{kinds.map(([key, label]) => <span className="activity-summary-count" key={key}><b>{summary.kindCounts[key] ?? 0}</b>{label}</span>)}</div>
-        <div className="activity-summary-platforms"><b>Kullandığı platformlar</b><span>{summary.platforms.length ? summary.platforms.map((key) => <span className="activity-platform" key={key}><PlatformIcon platform={key} />{platforms.find(([value]) => value === key)?.[1] ?? key}</span>) : 'Kayıt yok'}</span></div>
-        <div className="activity-summary-list"><b>En çok baktığı ürünler</b>{summary.topViewedProducts.length ? summary.topViewedProducts.map((product) => <span key={`${product.product_id}-${product.sku}`}>{product.sku}{product.brand && ` · ${product.brand}`} ({product.views})</span>) : <span>Kayıt yok</span>}</div>
-        <div className="activity-summary-list"><b>En çok aradığı kelimeler</b>{summary.topSearchTerms.length ? summary.topSearchTerms.map((term) => <span key={term.query}>“{term.query}” ({term.searches})</span>) : <span>Kayıt yok</span>}</div>
-      </div>}
-      <div className="activity-table-wrap"><table className="table activity-table"><thead><tr><th>Zaman</th><th>Kişi</th><th>Platform</th><th>Hareket</th></tr></thead><tbody>{activityGroups.map((group) => <Fragment key={group.key}><tr className="activity-day-row"><th colSpan={4} scope="rowgroup">{group.label}</th></tr>{group.rows.map((row) => <tr key={row.id}><td>{timeText(row.at)}</td><td className="activity-person"><button className="activity-person-btn" type="button" title="Yalnızca bu kişinin hareketlerini göster" onClick={() => pickUser(row.user_id)}><b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small></button></td><td><span className="activity-platform"><PlatformIcon platform={row.platform} />{platforms.find(([key]) => key === row.platform)?.[1] ?? row.platform}</span></td><td><span className="activity-description"><button className="activity-kind-btn" type="button" title="Bu hareket türüne filtrele" onClick={() => setKind((cur) => cur === row.kind ? '' : row.kind)}><ActivityKindBadge kind={row.kind} /></button>{row.kind === 'order' ? <button className="activity-order-btn" type="button" title="Bu siparişi verenin tüm hareketlerini göster" onClick={() => pickUser(row.user_id)}>{activityText(row)}</button> : (row.kind === 'product_view' || row.kind === 'cart_add') && row.sku ? <button className="activity-order-btn" type="button" title="Bu ürünün hareketlerine filtrele" onClick={() => pickSku(row.sku)}>{activityText(row)}</button> : <span>{activityText(row)}</span>}</span></td></tr>)}</Fragment>)}</tbody></table>{activityError ? <LoadError message={activityError} onRetry={refresh} /> : activityLoading ? <p className="activity-empty" role="status">Hareketler yükleniyor…</p> : !activity.length && <p className="activity-empty">Kayıt bulunamadı.</p>}</div>
-    </> : <>
-      <div className="activity-filters">{userChip}<input className="input sm" aria-label="Ürün kodu ara" placeholder="Ürün kodu" value={sku} onChange={(e) => setSku(e.target.value)} />{filterPerson}<select className="select sm" aria-label="Stok kaynağı" value={source} onChange={(e) => setSource(e.target.value)}><option value="">Tüm kaynaklar</option>{sources.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>{dateFilters}<button className="btn sm activity-refresh" onClick={refresh}><RefreshCw size={15} aria-hidden /> Yenile</button></div>
-      <div className="activity-table-wrap"><table className="table activity-table stock-activity-table"><thead><tr><th>Zaman</th><th>Ürün</th><th>Eski → Yeni</th><th>Fark</th><th>Kim</th><th>Kaynak</th></tr></thead><tbody>{stockGroups.map((group) => <Fragment key={group.key}><tr className="activity-day-row"><th colSpan={6} scope="rowgroup">{group.label}</th></tr>{group.rows.map((row) => <tr key={row.id}><td>{timeText(row.at)}</td><td><b>{row.sku}</b><small>{[row.brand, row.box].filter(Boolean).join(' · ')}</small></td><td>{row.old_stock ?? '—'} → {row.new_stock}</td><td className={row.delta > 0 ? 'activity-positive' : row.delta < 0 ? 'activity-negative' : ''}>{row.delta > 0 ? '+' : ''}{row.delta}</td><td className="activity-person">{row.user_id ? <button className="activity-person-btn" type="button" title="Yalnızca bu kişinin hareketlerini göster" onClick={() => pickUser(row.user_id)}><b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small></button> : <><b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small></>}</td><td>{sourceName(row.source)}</td></tr>)}</Fragment>)}</tbody></table>{stockError ? <LoadError message={stockError} onRetry={refresh} /> : stockLoading ? <p className="activity-empty" role="status">Stok hareketleri yükleniyor…</p> : !stock.length && <p className="activity-empty">{stockHasFilters ? 'Kayıt bulunamadı.' : 'Henüz stok değişikliği yok.'}</p>}</div>
-    </>}
-    {hasMore && <button className="btn activity-more" onClick={() => tab === 'activity' ? setActivityOffset((value) => value + 50) : setStockOffset((value) => value + 50)}>Daha fazla yükle</button>}
-    </>}
+        <div className="tabs activity-subtabs" role="tablist" aria-label="Uygulama hareketleri">
+          <button className="tab" type="button" role="tab" aria-selected={tab === 'customers'} onClick={() => setTab('customers')}>Müşteriler</button>
+          <button className="tab" type="button" role="tab" aria-selected={tab === 'activity'} onClick={() => setTab('activity')}>Tüm hareketler</button>
+          <button className="tab" type="button" role="tab" aria-selected={tab === 'stock'} onClick={() => setTab('stock')}>Stok hareketleri</button>
+        </div>
+        {tab !== 'stock' && <PeriodControls period={period} setPeriod={setPeriod} customFrom={customFrom} customTo={customTo} setCustomFrom={setCustomFrom} setCustomTo={setCustomTo} />}
+        {tab === 'customers'
+          ? <ActivityCustomers
+            people={people}
+            peopleLoading={peopleLoading}
+            peopleReady={peopleRange.current === `${selectedRange.range.from}:${selectedRange.range.to}`}
+            peopleError={peopleError}
+            selectedUserId={profileUserId}
+            onSelectUser={setProfileUserId}
+            range={selectedRange.range}
+            refreshKey={peopleRefresh + periodRefresh}
+            onRetry={refreshNow}
+          />
+          : tab === 'activity'
+            ? <>
+              <div className="activity-filters">
+                {filterPerson}
+                <select className="select sm" aria-label="Hareket türü" value={kind} onChange={(event) => setKind(event.target.value)}>
+                  <option value="">Tüm hareketler</option>
+                  {kinds.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+                <select className="select sm" aria-label="Platform" value={platform} onChange={(event) => setPlatform(event.target.value)}>
+                  <option value="">Tüm platformlar</option>
+                  {platforms.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+                <input className="input sm activity-text-filter" aria-label="Ürün kodu veya arama" placeholder="Ürün kodu veya arama" value={text} onChange={(event) => setText(event.target.value)} />
+                <button className="btn sm activity-refresh" type="button" onClick={refreshNow}><RefreshCw size={15} aria-hidden /> Yenile</button>
+              </div>
+              <div className="activity-table-wrap">
+                {activityError
+                  ? <LoadError message={activityError} onRetry={refreshNow} />
+                  : <table className="table activity-table">
+                    <thead><tr><th>Zaman</th><th>Kişi</th><th>Platform</th><th>Hareket</th></tr></thead>
+                    <tbody>{activityGroups.map((group) => <Fragment key={group.key}>
+                      <tr className="activity-day-row"><th colSpan={4} scope="rowgroup">{group.label}</th></tr>
+                      {group.rows.map((row) => <tr key={row.id}>
+                        <td><time>{instantText(row.at)}</time></td>
+                        <td className="activity-person">
+                          <button className="activity-person-btn activity-feed-person" type="button" title="Bu kişinin müşteri profilini aç" onClick={() => openProfile(row.user_id)}>
+                            <ActivityAvatar name={row.person.display_name || row.person.username || 'Kullanıcı'} />
+                            <span><b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username !== row.person.display_name ? row.person.username : ''].filter(Boolean).join(' · ')}</small></span>
+                          </button>
+                        </td>
+                        <td><ActivityPlatformChip platform={row.platform} /></td>
+                        <td><ActivityDescription
+                          row={row}
+                          onKind={() => setKind((current) => current === row.kind ? '' : row.kind)}
+                          onSku={() => { setText(row.product?.sku || row.sku || ''); setActivityOffset(0) }}
+                        /></td>
+                      </tr>)}
+                    </Fragment>)}</tbody>
+                  </table>}
+                {activityLoading && <p className="activity-empty" role="status"><Spinner label="Hareketler yükleniyor" /></p>}
+                {!activityLoading && !activityError && !activity.length && <Empty title="Kayıt bulunamadı" />}
+              </div>
+            </>
+            : <>
+              <div className="activity-filters">
+                <input className="input sm" aria-label="Ürün kodu ara" placeholder="Ürün kodu" value={sku} onChange={(event) => setSku(event.target.value)} />
+                {filterPerson}
+                <select className="select sm" aria-label="Stok kaynağı" value={stockSource} onChange={(event) => setStockSource(event.target.value)}>
+                  <option value="">Tüm kaynaklar</option>
+                  {stockSources.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+                <label className="activity-date"><CalendarDays size={14} aria-hidden /><input className="input sm" type="date" aria-label="Başlangıç tarihi" value={stockFrom} onChange={(event) => setStockFrom(event.target.value)} /></label>
+                <label className="activity-date"><CalendarDays size={14} aria-hidden /><input className="input sm" type="date" aria-label="Bitiş tarihi" value={stockTo} onChange={(event) => setStockTo(event.target.value)} /></label>
+                <button className="btn sm activity-refresh" type="button" onClick={refreshNow}><RefreshCw size={15} aria-hidden /> Yenile</button>
+              </div>
+              <div className="activity-table-wrap">
+                {stockError
+                  ? <LoadError message={stockError} onRetry={refreshNow} />
+                  : <table className="table activity-table stock-activity-table">
+                    <thead><tr><th>Zaman</th><th>Ürün</th><th>Eski → Yeni</th><th>Fark</th><th>Kim</th><th>Kaynak</th></tr></thead>
+                    <tbody>{stockGroups.map((group) => <Fragment key={group.key}>
+                      <tr className="activity-day-row"><th colSpan={6} scope="rowgroup">{group.label}</th></tr>
+                      {group.rows.map((row) => <tr key={row.id}>
+                        <td><time>{instantText(row.at)}</time></td>
+                        <td><b>{row.sku}</b><small>{[row.brand, row.box].filter(Boolean).join(' · ')}</small></td>
+                        <td>{row.old_stock ?? '—'} → {row.new_stock}</td>
+                        <td className={row.delta > 0 ? 'activity-positive' : row.delta < 0 ? 'activity-negative' : ''}>{row.delta > 0 ? '+' : ''}{row.delta}</td>
+                        <td className="activity-person">{row.user_id
+                          ? <button className="activity-person-btn" type="button" title="Bu kişinin müşteri profilini aç" onClick={() => openProfile(row.user_id ?? '')}>
+                            <b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small>
+                          </button>
+                          : <><b>{row.person.display_name || row.person.username || '—'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small></>}</td>
+                        <td>{stockSources.find(([key]) => key === row.source)?.[1] ?? 'Hızlı giriş'}</td>
+                      </tr>)}
+                    </Fragment>)}</tbody>
+                  </table>}
+                {stockLoading && <p className="activity-empty" role="status"><Spinner label="Stok hareketleri yükleniyor" /></p>}
+                {!stockLoading && !stockError && !stock.length && <Empty title="Stok hareketi bulunamadı" />}
+              </div>
+            </>}
+        {hasMore && <button className="btn activity-more" type="button" onClick={() => tab === 'activity' ? setActivityOffset((value) => value + 50) : setStockOffset((value) => value + 50)}>Daha fazla yükle</button>}
+      </>}
   </section>
 }

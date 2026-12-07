@@ -878,7 +878,7 @@ create table if not exists public.site_activity (
   at timestamptz not null default now(),
   site text not null check (site in ('yamansarulman', 'rulmansitesi', 'teknikkesici')),
   visitor text not null check (length(visitor) between 8 and 64),
-  kind text not null check (kind in ('visit', 'search', 'product_view', 'cart_add', 'order')),
+  kind text not null check (kind in ('visit', 'page', 'search', 'product_view', 'cart_add', 'order')),
   sku text not null default '',
   name text not null default '',
   path text not null default '',
@@ -892,12 +892,27 @@ create table if not exists public.site_activity (
 );
 create index if not exists site_activity_at on public.site_activity (at desc);
 create index if not exists site_activity_site_at on public.site_activity (site, at desc);
+create index if not exists site_activity_visitor_at on public.site_activity (visitor, at desc);
+create index if not exists site_activity_org_at on public.site_activity (org, at desc) where org <> '';
 alter table public.site_activity enable row level security;
 revoke all on public.site_activity from anon;
 revoke insert, update, delete, truncate on public.site_activity from authenticated;
 grant select on public.site_activity to authenticated;
 drop policy if exists site_activity_admin_select on public.site_activity;
 create policy site_activity_admin_select on public.site_activity for select to authenticated using (is_admin());
+
+create table if not exists public.visitor_labels (
+  site text not null check (site in ('yamansarulman', 'rulmansitesi', 'teknikkesici')),
+  visitor text not null check (length(visitor) between 8 and 64),
+  label text not null default '' check (length(label) <= 80),
+  note text not null default '' check (length(note) <= 500),
+  updated_at timestamptz not null default now(),
+  updated_by uuid default auth.uid() references auth.users(id) on delete set null,
+  primary key (site, visitor)
+);
+alter table public.visitor_labels enable row level security;
+drop policy if exists visitor_labels_admin on public.visitor_labels;
+create policy visitor_labels_admin on public.visitor_labels for all to authenticated using (is_admin()) with check (is_admin());
 
 create or replace function public.prune_logs() returns void
 language plpgsql security definer set search_path = public as $$
@@ -1012,3 +1027,120 @@ begin
 end $$;
 revoke execute on function public.traffic_summary(text, timestamptz, timestamptz) from public, anon;
 grant execute on function public.traffic_summary(text, timestamptz, timestamptz) to authenticated;
+
+create or replace function public.traffic_pages(p_source text, p_from timestamptz, p_to timestamptz)
+returns table(site text, path text, title text, visitors bigint, views bigint, landings bigint, last_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'Bu işlem için yetkiniz yok.'; end if;
+  if p_source not in ('all', 'yamansarulman', 'rulmansitesi', 'teknikkesici') then raise exception 'Geçersiz kaynak.'; end if;
+  return query
+  select s.site, s.path,
+         coalesce((array_agg(s.name order by s.at desc) filter (where s.name <> ''))[1], '')::text,
+         count(distinct s.visitor), count(*), count(*) filter (where s.kind = 'visit'), max(s.at)
+  from public.site_activity s
+  where s.at >= p_from and s.at < p_to
+    and (p_source = 'all' or s.site = p_source)
+    and s.kind in ('visit', 'page') and s.path <> ''
+    and (s.kind = 'page' or not exists (
+      select 1 from public.site_activity b
+      where b.visitor = s.visitor and b.kind = 'product_view' and b.path = s.path
+        and b.at between s.at - interval '5 seconds' and s.at + interval '5 seconds'))
+  group by s.site, s.path
+  order by count(distinct s.visitor) desc, s.path
+  limit 300;
+end $$;
+revoke execute on function public.traffic_pages(text, timestamptz, timestamptz) from public, anon;
+grant execute on function public.traffic_pages(text, timestamptz, timestamptz) to authenticated;
+
+drop function if exists public.traffic_visitors(text, timestamptz, timestamptz, text, text, integer);
+create or replace function public.traffic_visitors(p_source text, p_from timestamptz, p_to timestamptz, p_sort text default 'recent', p_search text default '', p_offset integer default 0)
+returns table(visitor text, site text, org text, city text, device text, referrer text, first_at timestamptz, last_at timestamptz, first_seen timestamptz, days bigint, events bigint, pages bigint, product_views bigint, searches bigint, cart_adds bigint, orders bigint, score bigint, last_kind text, last_path text, last_title text, cart_names text[], label text, note text)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not is_admin() then raise exception 'Bu işlem için yetkiniz yok.'; end if;
+  if p_source not in ('all', 'yamansarulman', 'rulmansitesi', 'teknikkesici') then raise exception 'Geçersiz kaynak.'; end if;
+  return query
+  with g as (
+    select s.visitor as v, s.site as st, max(s.org) as o, max(s.city) as c, max(s.device) as d,
+           coalesce((array_agg(s.referrer order by s.at) filter (where s.referrer <> ''))[1], '') as r,
+           min(s.at) as fa, max(s.at) as la,
+           count(distinct (s.at at time zone 'Europe/Istanbul')::date) as dy,
+           count(*) as ev,
+           count(*) filter (where s.kind in ('visit', 'page')) as pg,
+           count(*) filter (where s.kind = 'product_view') as pv,
+           count(*) filter (where s.kind = 'search') as se,
+           count(*) filter (where s.kind = 'cart_add') as ca,
+           count(*) filter (where s.kind = 'order') as od,
+           (array_agg(s.kind order by s.at desc))[1] as lk,
+           (array_agg(s.path order by s.at desc))[1] as lp,
+           (array_agg(s.name order by s.at desc))[1] as lt,
+           (array_agg(distinct coalesce(nullif(s.name, ''), s.sku)) filter (where s.kind = 'cart_add' and (s.name <> '' or s.sku <> '')))[1:5] as cn
+    from public.site_activity s
+    where s.at >= p_from and s.at < p_to and (p_source = 'all' or s.site = p_source)
+    group by s.visitor, s.site
+    having coalesce(p_search, '') = ''
+        or bool_or(s.org ilike '%' || p_search || '%' or s.city ilike '%' || p_search || '%' or s.name ilike '%' || p_search || '%' or s.sku ilike '%' || p_search || '%' or s.query ilike '%' || p_search || '%')
+        or exists (select 1 from public.visitor_labels l where l.site = s.site and l.visitor = s.visitor and (l.label ilike '%' || p_search || '%' or l.note ilike '%' || p_search || '%'))
+  ), scored as (
+    select g.*, (g.pv * 2 + g.ca * 8 + g.od * 15 + least(g.pg, 10) + case when g.dy > 1 then 5 else 0 end + case when g.o <> '' then 3 else 0 end)::bigint as sc
+    from g
+    where p_sort <> 'abandoned' or (g.ca > 0 and g.od = 0)
+  )
+  select x.v, x.st, x.o, x.c, x.d, x.r, x.fa, x.la,
+         (select min(f.at) from public.site_activity f where f.visitor = x.v and f.site = x.st),
+         x.dy, x.ev, x.pg, x.pv, x.se, x.ca, x.od, x.sc, x.lk, x.lp, x.lt, x.cn,
+         coalesce(l.label, ''), coalesce(l.note, '')
+  from scored x
+  left join public.visitor_labels l on l.site = x.st and l.visitor = x.v
+  order by
+    case when p_sort = 'hot' then x.sc end desc nulls last,
+    case when p_sort = 'active' then x.ev end desc nulls last,
+    case when p_sort = 'cart' then x.ca end desc nulls last,
+    x.la desc
+  limit 100 offset greatest(coalesce(p_offset, 0), 0);
+end $$;
+revoke execute on function public.traffic_visitors(text, timestamptz, timestamptz, text, text, integer) from public, anon;
+grant execute on function public.traffic_visitors(text, timestamptz, timestamptz, text, text, integer) to authenticated;
+
+create or replace function public.traffic_referrers(p_source text, p_from timestamptz, p_to timestamptz)
+returns table(referrer text, visitors bigint, visits bigint)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not is_admin() then raise exception 'Bu işlem için yetkiniz yok.'; end if;
+  if p_source not in ('all', 'yamansarulman', 'rulmansitesi', 'teknikkesici') then raise exception 'Geçersiz kaynak.'; end if;
+  return query
+  select s.referrer, count(distinct s.visitor), count(*)
+  from public.site_activity s
+  where s.at >= p_from and s.at < p_to and (p_source = 'all' or s.site = p_source) and s.kind = 'visit'
+  group by s.referrer
+  order by count(distinct s.visitor) desc, s.referrer
+  limit 30;
+end $$;
+revoke execute on function public.traffic_referrers(text, timestamptz, timestamptz) from public, anon;
+grant execute on function public.traffic_referrers(text, timestamptz, timestamptz) to authenticated;
+
+create or replace function public.traffic_lost_products(p_source text, p_from timestamptz, p_to timestamptz)
+returns table(site text, sku text, name text, visitors bigint, views bigint)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not is_admin() then raise exception 'Bu işlem için yetkiniz yok.'; end if;
+  if p_source not in ('all', 'yamansarulman', 'rulmansitesi', 'teknikkesici') then raise exception 'Geçersiz kaynak.'; end if;
+  return query
+  with v as (
+    select s.site as st, upper(trim(s.sku)) as k, max(s.name) as n, count(distinct s.visitor) as vi, count(*) as vw
+    from public.site_activity s
+    where s.at >= p_from and s.at < p_to and (p_source = 'all' or s.site = p_source) and s.kind = 'product_view' and s.sku <> ''
+    group by s.site, upper(trim(s.sku))
+    having count(distinct s.visitor) >= 3
+  )
+  select v.st, v.k, v.n, v.vi, v.vw from v
+  where not exists (select 1 from public.site_activity c where c.site = v.st and c.kind = 'cart_add' and upper(trim(c.sku)) = v.k and c.at >= p_from and c.at < p_to)
+  order by v.vi desc, v.k
+  limit 15;
+end $$;
+revoke execute on function public.traffic_lost_products(text, timestamptz, timestamptz) from public, anon;
+grant execute on function public.traffic_lost_products(text, timestamptz, timestamptz) to authenticated;

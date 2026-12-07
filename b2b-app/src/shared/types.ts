@@ -258,7 +258,8 @@ export type ActivityPlatform = 'windows' | 'android' | 'ios' | 'web'
 
 export type TrafficSite = 'yamansarulman' | 'rulmansitesi' | 'teknikkesici'
 export type TrafficSource = 'all' | 'app' | TrafficSite
-export type SiteActivityKind = 'visit' | 'search' | 'product_view' | 'cart_add' | 'order'
+export type SiteActivityKind = 'visit' | 'page' | 'search' | 'product_view' | 'cart_add' | 'order'
+export type SiteActivityDevice = '' | 'mobile' | 'tablet' | 'desktop'
 export interface SiteActivityRow {
   id: number
   at: string
@@ -271,16 +272,20 @@ export interface SiteActivityRow {
   query: string
   results: number | null
   qty: number | null
-  device: '' | 'mobile' | 'tablet' | 'desktop'
+  device: SiteActivityDevice
   city: string
   org: string
   referrer: string
+  label?: string
+  label_note?: string
 }
 export interface TrafficRecentQuery {
   site?: TrafficSite
   offset: number
   city?: string
   org?: string
+  path?: string
+  visitor?: string
 }
 export interface TrafficRecentPage {
   rows: SiteActivityRow[]
@@ -290,6 +295,81 @@ export interface TrafficSummaryQuery {
   source: TrafficSource
   from: string
   to: string
+}
+
+export interface TrafficPageRow {
+  site: TrafficSite
+  path: string
+  title: string
+  visitors: number
+  views: number
+  landings: number
+  last_at: string
+}
+
+export type TrafficVisitorSort = 'recent' | 'hot' | 'active' | 'cart' | 'abandoned'
+
+export interface TrafficVisitorRow {
+  visitor: string
+  site: TrafficSite
+  org: string
+  city: string
+  device: SiteActivityDevice
+  referrer: string
+  first_at: string
+  last_at: string
+  first_seen: string
+  days: number
+  events: number
+  pages: number
+  product_views: number
+  searches: number
+  cart_adds: number
+  orders: number
+  score: number
+  last_kind: SiteActivityKind
+  last_path: string
+  last_title: string
+  cart_names: string[] | null
+  label: string
+  note: string
+}
+
+export interface TrafficVisitorQuery extends ActivityRange {
+  source: 'all' | TrafficSite
+  sort: TrafficVisitorSort
+  search?: string
+  offset?: number
+}
+
+export interface TrafficVisitorPage {
+  rows: TrafficVisitorRow[]
+  hasMore: boolean
+}
+
+export interface TrafficReferrerRow {
+  referrer: string
+  visitors: number
+  visits: number
+}
+
+export interface TrafficLostProductRow {
+  site: TrafficSite
+  sku: string
+  name: string
+  visitors: number
+  views: number
+}
+
+export interface ActivityRange {
+  from: string
+  to: string
+}
+
+export interface TrafficJourneyQuery extends ActivityRange {
+  site?: TrafficSite
+  visitor?: string
+  org?: string
 }
 export interface TrafficCounts {
   visitors: number
@@ -323,10 +403,87 @@ export interface ActivityEvent {
   detail?: Record<string, unknown>
 }
 
-export interface ActivityPerson {
+export interface ActivityPersonInfo {
   display_name: string
   username: string
   company: string
+}
+
+export interface ActivityPerson extends ActivityPersonInfo {
+  user_id: string
+  role: UserRole
+  lastAt: string
+  platforms: ActivityPlatform[]
+  events: number
+  searches: number
+  productViews: number
+  cartAdds: number
+  orders: number
+}
+
+export interface ProfileProduct {
+  id: number
+  sku: string
+  brand: string
+  name: string
+  stock: number
+}
+
+export interface ProfileEvent {
+  id: number
+  at: string
+  kind: ActivityKind
+  platform: ActivityPlatform
+  sku: string
+  brand: string
+  query: string
+  qty: number | null
+  order_id: number | null
+  order_no: string | null
+  restored: boolean
+  product: ProfileProduct | null
+  results: number | null
+}
+
+export interface ProfileSession {
+  start: string
+  end: string
+  platform: ActivityPlatform
+  events: ProfileEvent[]
+}
+
+export interface ActivityProfile {
+  person: { user_id: string; display_name: string; username: string; company: string; role: UserRole }
+  firstActivity: string | null
+  lastActivity: string | null
+  lastLogin: string | null
+  truncated: boolean
+  totals: {
+    sessions: number
+    activeDays: number
+    searches: number
+    zeroSearches: number
+    productViews: number
+    uniqueProducts: number
+    cartAdds: number
+    cartQty: number
+    orders: number
+  }
+  platforms: { platform: ActivityPlatform; events: number }[]
+  sessions: ProfileSession[]
+  products: {
+    key: string
+    product: ProfileProduct | null
+    sku: string
+    brand: string
+    views: number
+    cartAdds: number
+    cartQty: number
+    ordered: boolean
+    lastAt: string
+  }[]
+  searches: { query: string; count: number; results: number | null; lastAt: string; viewedAfter: boolean }[]
+  heat: number[][]
 }
 
 export interface ActivityRow extends ActivityEvent {
@@ -334,7 +491,9 @@ export interface ActivityRow extends ActivityEvent {
   at: string
   user_id: string
   platform: ActivityPlatform
-  person: ActivityPerson
+  person: ActivityPersonInfo
+  product?: ProfileProduct | null
+  results?: number | null
 }
 
 export interface ActivityListQuery {
@@ -353,15 +512,6 @@ export interface ActivityPage {
   hasMore: boolean
 }
 
-export interface ActivitySummary {
-  lastLogin: string | null
-  lastActivity: string | null
-  kindCounts: Record<ActivityKind, number>
-  platforms: ActivityPlatform[]
-  topViewedProducts: { product_id: number | null; sku: string; brand: string; views: number }[]
-  topSearchTerms: { query: string; searches: number }[]
-}
-
 export interface StockLogRow {
   id: number
   at: string
@@ -374,7 +524,7 @@ export interface StockLogRow {
   delta: number
   user_id: string | null
   source: string
-  person: ActivityPerson
+  person: ActivityPersonInfo
 }
 
 export interface StockLogQuery {
