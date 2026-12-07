@@ -3,11 +3,12 @@ import { CalendarDays, Eye, LogIn, PackageCheck, RefreshCw, Search, ShoppingCart
 import type { LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ActivityCustomers } from '@/components/ActivityCustomers'
-import { ActivityAvatar, ActivityBrandPlate, ActivityPlatformChip } from '@/components/ActivityPrimitives'
+import { ActivityAvatar, ActivityBrandPlate, ActivityPlatformChip, personSecondaryDetails } from '@/components/ActivityPrimitives'
 import { Empty, LoadError, Spinner } from '@/components/ui'
 import { api, onEvent } from '@/lib/api'
 import { num } from '@/lib/format'
 import { useApp } from '@/store/app'
+import { distinctProductName } from '@/components/trafficDisplay'
 import { TrafficView } from './TrafficView'
 
 type Tab = 'customers' | 'activity' | 'stock'
@@ -140,7 +141,7 @@ function ActivityDescription({ row, onKind, onSku }: { row: ActivityRow; onKind:
           <ActivityBrandPlate brand={brand ?? ''} />
           <span className="activity-action-label">{row.kind === 'cart_add' ? 'Sepete ekledi' : 'Ürüne baktı'}</span>
           {sku ? <button className="activity-product-feed-link" type="button" onClick={onSku}>
-            <b>{sku}</b>{product?.name && <small>{product.name}</small>}
+            <b>{sku}</b>{distinctProductName(product?.name, sku) && <small>{distinctProductName(product?.name, sku)}</small>}
           </button> : <span>{activityDescription(row)}</span>}
           {row.kind === 'cart_add' && <span className="activity-qty-pill">+{num(row.qty ?? 1)} adet</span>}
         </span>
@@ -157,6 +158,7 @@ export function ActivityLogs(): ReactNode {
   const [feedUserId, setFeedUserId] = useState('')
   const [profileUserId, setProfileUserId] = useState('')
   const [kind, setKind] = useState('')
+  const [hideLogins, setHideLogins] = useState(true)
   const [platform, setPlatform] = useState('')
   const [text, setText] = useState('')
   const [debouncedText, setDebouncedText] = useState('')
@@ -205,7 +207,7 @@ export function ActivityLogs(): ReactNode {
   useEffect(() => {
     setActivityOffset(0)
     setActivityHasMore(false)
-  }, [feedUserId, kind, platform, selectedRange.range.from, selectedRange.range.to, debouncedText])
+  }, [feedUserId, kind, platform, hideLogins, selectedRange.range.from, selectedRange.range.to, debouncedText])
 
   useEffect(() => {
     setStockOffset(0)
@@ -234,6 +236,7 @@ export function ActivityLogs(): ReactNode {
     api('activity:list', {
       userId: feedUserId || undefined,
       kind: (kind || undefined) as ActivityKind | undefined,
+      hideLogin: hideLogins,
       platform: (platform || undefined) as ActivityPlatform | undefined,
       from: selectedRange.range.from,
       to: selectedRange.range.to,
@@ -253,7 +256,7 @@ export function ActivityLogs(): ReactNode {
       if (!cancelled) { setActivityError(error.message || 'Hareketler alınamadı.'); setActivityLoading(false) }
     })
     return () => { cancelled = true }
-  }, [sourceTab, tab, feedUserId, kind, platform, selectedRange.range, debouncedText, activityOffset, activityRefresh])
+  }, [sourceTab, tab, feedUserId, kind, platform, hideLogins, selectedRange.range, debouncedText, activityOffset, activityRefresh])
 
   useEffect(() => {
     if (sourceTab !== 'app' || tab !== 'stock') return
@@ -372,6 +375,7 @@ export function ActivityLogs(): ReactNode {
                   <option value="">Tüm platformlar</option>
                   {platforms.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>
+                <label className="activity-personnel-toggle activity-hide-logins"><input type="checkbox" checked={hideLogins} onChange={(event) => setHideLogins(event.target.checked)} /> Giriş kayıtlarını gizle</label>
                 <input className="input sm activity-text-filter" aria-label="Ürün kodu veya arama" placeholder="Ürün kodu veya arama" value={text} onChange={(event) => setText(event.target.value)} />
                 <button className="btn sm activity-refresh" type="button" onClick={refreshNow}><RefreshCw size={15} aria-hidden /> Yenile</button>
               </div>
@@ -382,12 +386,16 @@ export function ActivityLogs(): ReactNode {
                     <thead><tr><th>Zaman</th><th>Kişi</th><th>Platform</th><th>Hareket</th></tr></thead>
                     <tbody>{activityGroups.map((group) => <Fragment key={group.key}>
                       <tr className="activity-day-row"><th colSpan={4} scope="rowgroup">{group.label}</th></tr>
-                      {group.rows.map((row) => <tr key={row.id}>
+                      {group.rows.map((row) => {
+                        const displayName = row.person.display_name || row.person.username || 'Silinmiş kullanıcı'
+                        const details = personSecondaryDetails(displayName, row.person.company, row.person.username)
+                        const secondary = [details.company, details.username].filter(Boolean).join(' · ')
+                        return <tr key={row.id}>
                         <td><time>{instantText(row.at)}</time></td>
                         <td className="activity-person">
                           <button className="activity-person-btn activity-feed-person" type="button" title="Bu kişinin müşteri profilini aç" onClick={() => openProfile(row.user_id)}>
-                            <ActivityAvatar name={row.person.display_name || row.person.username || 'Kullanıcı'} />
-                            <span><b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username !== row.person.display_name ? row.person.username : ''].filter(Boolean).join(' · ')}</small></span>
+                            <ActivityAvatar name={displayName} />
+                            <span><b>{displayName}</b><small>{secondary}</small></span>
                           </button>
                         </td>
                         <td><ActivityPlatformChip platform={row.platform} /></td>
@@ -396,7 +404,7 @@ export function ActivityLogs(): ReactNode {
                           onKind={() => setKind((current) => current === row.kind ? '' : row.kind)}
                           onSku={() => { setText(row.product?.sku || row.sku || ''); setActivityOffset(0) }}
                         /></td>
-                      </tr>)}
+                      </tr>})}
                     </Fragment>)}</tbody>
                   </table>}
                 {activityLoading && <p className="activity-empty" role="status"><Spinner label="Hareketler yükleniyor" /></p>}
@@ -422,18 +430,22 @@ export function ActivityLogs(): ReactNode {
                     <thead><tr><th>Zaman</th><th>Ürün</th><th>Eski → Yeni</th><th>Fark</th><th>Kim</th><th>Kaynak</th></tr></thead>
                     <tbody>{stockGroups.map((group) => <Fragment key={group.key}>
                       <tr className="activity-day-row"><th colSpan={6} scope="rowgroup">{group.label}</th></tr>
-                      {group.rows.map((row) => <tr key={row.id}>
+                      {group.rows.map((row) => {
+                        const displayName = row.person.display_name || row.person.username || '—'
+                        const details = personSecondaryDetails(displayName, row.person.company, row.person.username)
+                        const secondary = [details.company, details.username].filter(Boolean).join(' · ')
+                        return <tr key={row.id}>
                         <td><time>{instantText(row.at)}</time></td>
                         <td><b>{row.sku}</b><small>{[row.brand, row.box].filter(Boolean).join(' · ')}</small></td>
                         <td>{row.old_stock ?? '—'} → {row.new_stock}</td>
                         <td className={row.delta > 0 ? 'activity-positive' : row.delta < 0 ? 'activity-negative' : ''}>{row.delta > 0 ? '+' : ''}{row.delta}</td>
                         <td className="activity-person">{row.user_id && row.source !== 'order_status'
                           ? <button className="activity-person-btn" type="button" title="Bu kişinin müşteri profilini aç" onClick={() => openProfile(row.user_id ?? '')}>
-                            <b>{row.person.display_name || row.person.username || 'Silinmiş kullanıcı'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small>
+                            <b>{displayName}</b><small>{secondary}</small>
                           </button>
-                          : <><b>{row.person.display_name || row.person.username || '—'}</b><small>{[row.person.company, row.person.username].filter(Boolean).join(' · ')}</small></>}</td>
+                          : <><b>{displayName}</b><small>{secondary}</small></>}</td>
                         <td>{stockSources.find(([key]) => key === row.source)?.[1] ?? 'Hızlı giriş'}</td>
-                      </tr>)}
+                      </tr>})}
                     </Fragment>)}</tbody>
                   </table>}
                 {stockLoading && <p className="activity-empty" role="status"><Spinner label="Stok hareketleri yükleniyor" /></p>}

@@ -528,6 +528,7 @@ export function registerIpc(): void {
     let query = cloud().from('activity_log').select('*')
     if (filters.userId) query = query.eq('user_id', filters.userId)
     if (filters.kind) query = query.eq('kind', filters.kind)
+    else if (filters.hideLogin) query = query.neq('kind', 'login')
     if (filters.platform) query = query.eq('platform', filters.platform)
     if (filters.from) query = query.gte('at', activityDateBoundary(filters.from).value)
     if (filters.to) {

@@ -8,7 +8,8 @@ import { StockPill } from '@/components/StockPill'
 import { api } from '@/lib/api'
 import { num } from '@/lib/format'
 import { useApp } from '@/store/app'
-import { ActivityAvatar, ActivityBrandPlate, ActivityPlatformChip } from './ActivityPrimitives'
+import { ActivityAvatar, ActivityBrandPlate, ActivityPlatformChip, personSecondaryDetails } from './ActivityPrimitives'
+import { distinctProductName } from './trafficDisplay'
 
 type ProfileTab = 'timeline' | 'products' | 'searches'
 type ProductFilter = 'all' | 'viewed' | 'cart'
@@ -111,6 +112,7 @@ function TimelineEvent({ event, onProduct, threshold }: {
   const Icon = kindIcons[event.kind]
   const product = event.product
   const sku = product?.sku || event.sku
+  const productName = distinctProductName(product?.name, sku)
   const brand = product?.brand || event.brand
   let content: ReactNode
   if (event.kind === 'search') {
@@ -125,7 +127,7 @@ function TimelineEvent({ event, onProduct, threshold }: {
   } else if (event.kind === 'product_view' || event.kind === 'cart_add') {
     const details = <span className="activity-event-product-copy">
       <b>{sku || 'Ürün kodu yok'}</b>
-      {product?.name && <small>{product.name}</small>}
+      {productName && <small>{productName}</small>}
       {brand && <small>{brand}</small>}
     </span>
     const productRow = product
@@ -191,7 +193,7 @@ function Funnel({ profile }: { profile: ActivityProfile }): ReactNode {
         return <div className="activity-funnel-step" key={step.label}>
           <div><span>{step.label}</span><b>{count(step.value)}</b></div>
           <span className="activity-funnel-track"><i style={{ width: `${step.value ? Math.max(3, step.value / maximum * 100) : 0}%` }} /></span>
-          {index > 0 && <small>{percent === null ? '—' : `%${percent}`} önceki adımdan</small>}
+          {index > 0 && previous > 0 && <small>%{percent} önceki adımdan</small>}
         </div>
       })}
     </div>
@@ -234,7 +236,7 @@ function ProductTable({ profile, filter, onFilterChange, onProduct, threshold }:
               <ActivityBrandPlate brand={row.brand} />
               <button type="button" className="activity-product-link" disabled={!row.product} onClick={() => row.product && onProduct(row.product)}>
                 <b>{row.sku || 'Ürün kodu yok'}</b>
-                {row.product?.name && <small>{row.product.name}</small>}
+                {distinctProductName(row.product?.name, row.sku) && <small>{distinctProductName(row.product?.name, row.sku)}</small>}
               </button>
               {row.views >= 2 && row.cartAdds === 0 && <span className="activity-opportunity-badge">Fırsat</span>}
             </div>
@@ -319,6 +321,8 @@ export function ActivityProfileView({ profile, loading, error, onRetry }: {
 
   const productsWithoutCart = profile.products.filter((product) => product.views > 0 && product.cartAdds === 0).length
   const cartWithoutOrder = profile.products.filter((product) => product.cartAdds > 0 && !product.ordered).length
+  const personName = profile.person.display_name || profile.person.username
+  const personDetails = personSecondaryDetails(personName, profile.person.company, profile.person.username)
   return <div className="activity-profile">
     {error && <LoadError message={error} onRetry={onRetry} />}
     <section className="card activity-profile-header">
@@ -328,7 +332,7 @@ export function ActivityProfileView({ profile, loading, error, onRetry }: {
           <h2>{profile.person.display_name || profile.person.username || 'Silinmiş kullanıcı'}</h2>
           <span className={`activity-role-badge role-${profile.person.role}`}>{roleLabel(profile.person.role)}</span>
         </div>
-        <p>{profile.person.company || 'Şirket bilgisi yok'}{profile.person.username && profile.person.username !== profile.person.display_name ? ` · @${profile.person.username}` : ''}</p>
+        <p>{[personDetails.company, personDetails.username && `@${personDetails.username}`].filter(Boolean).join(' · ') || (!profile.person.company ? 'Şirket bilgisi yok' : '')}</p>
         <div className="activity-profile-platforms">
           {profile.platforms.map((item) => <ActivityPlatformChip key={item.platform} platform={item.platform} count={item.events} />)}
           {!profile.platforms.length && <span className="muted">Platform kaydı yok</span>}

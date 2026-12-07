@@ -5228,6 +5228,10 @@ dialog.update-dialog {
 .activity-personnel-toggle input {
   accent-color: var(--primary);
 }
+.activity-hide-logins {
+  flex: none;
+  padding-inline: 3px;
+}
 .activity-people-options .select {
   min-width: 0;
   width: 155px;
@@ -5738,26 +5742,37 @@ dialog.update-dialog {
   text-align: right;
 }
 .activity-timeline-dot {
+  --activity-timeline-color: var(--primary);
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
   width: 23px;
   height: 23px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--bg-elev);
   border-radius: 50%;
-  background: var(--bg-elev);
-  color: var(--primary);
+  background: color-mix(in srgb, var(--activity-timeline-color) 18%, var(--bg-elev));
+  box-shadow: 0 0 0 1px var(--border-soft);
+  color: var(--activity-timeline-color);
 }
 .activity-kind-search.activity-timeline-dot {
-  color: #0f766e;
+  --activity-timeline-color: #0f766e;
 }
 .activity-kind-product_view.activity-timeline-dot {
-  color: #6d28d9;
+  --activity-timeline-color: #6d28d9;
 }
 .activity-kind-cart_add.activity-timeline-dot,
 .activity-kind-order.activity-timeline-dot {
-  color: var(--success);
+  --activity-timeline-color: var(--success);
+}
+.activity-kind-login.activity-timeline-dot {
+  --activity-timeline-color: var(--text-muted);
+}
+[data-theme='dark'] .activity-kind-search.activity-timeline-dot {
+  --activity-timeline-color: #5eead4;
+}
+[data-theme='dark'] .activity-kind-product_view.activity-timeline-dot {
+  --activity-timeline-color: #c4b5fd;
 }
 .activity-timeline-content {
   min-width: 0;
@@ -5995,6 +6010,10 @@ dialog.update-dialog {
   font-size: 0.68rem;
   line-height: 1.5;
   white-space: nowrap;
+}
+.traffic-site-entry-pill {
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border-soft));
+  color: var(--success);
 }
 .traffic-site-chip {
   border-color: color-mix(in srgb, var(--primary) 32%, var(--border-soft));
@@ -6316,11 +6335,14 @@ dialog.update-dialog {
 [data-theme='contrast'] .activity-description-order {
   color: var(--text);
 }
-[data-theme='contrast'] .activity-timeline-dot,
 [data-theme='contrast'] .traffic-journey-event-icon {
   border: 2px solid currentColor;
   background: var(--bg-elev);
   color: var(--text);
+}
+[data-theme='contrast'] .activity-timeline-dot {
+  border: 1px solid var(--bg-elev);
+  box-shadow: 0 0 0 1px var(--text);
 }
 
 @media (max-width: 1200px) {
@@ -6602,16 +6624,25 @@ dialog.update-dialog {
 }
 .traffic-visitor-list-name {
   display: flex;
+  flex: 1;
   align-items: flex-start;
   gap: 6px;
   min-width: 0;
-  overflow-wrap: anywhere;
   font-size: 0.82rem;
 }
 .traffic-visitor-list-name svg {
   flex: none;
   margin-top: 2px;
   color: var(--primary);
+}
+.traffic-visitor-list-name b {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 .traffic-visitor-last {
   flex: none;

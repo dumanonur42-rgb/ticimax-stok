@@ -1,7 +1,8 @@
 import type { SiteActivityRow } from '@shared/types'
 import { Eye, FileText, Globe, PackageCheck, Search, ShoppingCart } from 'lucide-react'
 import { useMemo, type ReactNode } from 'react'
-import { pageCategory, pageCategoryLabels, pageTitle } from '@shared/sitePages'
+import { pageCategory, pageCategoryLabels, pageEventDescription } from '@shared/sitePages'
+import { distinctProductName, mergeTrafficProductPageRows, type MergedTrafficRow } from './trafficDisplay'
 
 function formatCount(value: number): string {
   return Number(value || 0).toLocaleString('tr-TR')
@@ -15,8 +16,8 @@ function sessionDate(value: string): string {
   return new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short' }).format(new Date(value))
 }
 
-export function groupTrafficSessions(rows: SiteActivityRow[]): SiteActivityRow[][] {
-  const groups: SiteActivityRow[][] = []
+export function groupTrafficSessions(rows: MergedTrafficRow[]): MergedTrafficRow[][] {
+  const groups: MergedTrafficRow[][] = []
   for (const row of rows) {
     const previous = groups.at(-1)
     const last = previous?.at(-1)
@@ -27,7 +28,7 @@ export function groupTrafficSessions(rows: SiteActivityRow[]): SiteActivityRow[]
 }
 
 function JourneyEvent({ row, org, nameForVisitor }: {
-  row: SiteActivityRow
+  row: MergedTrafficRow
   org: boolean
   nameForVisitor: (visitor: string) => string
 }): ReactNode {
@@ -37,19 +38,21 @@ function JourneyEvent({ row, org, nameForVisitor }: {
     const category = pageCategory(row.site, row.path)
     icon = row.kind === 'page' ? <FileText size={14} /> : <Globe size={14} />
     content = <>
-      <span className="traffic-journey-event-title">{pageTitle(row.name, row.path)} sayfasına {row.kind === 'visit' ? 'girdi' : 'baktı'}</span>
+      <span className="traffic-journey-event-title">{pageEventDescription(row.site, row.path, row.kind, row.name)}</span>
       <span className="traffic-category-chip">{pageCategoryLabels[category]}</span>
       <small className="traffic-journey-path">{row.path}</small>
     </>
   } else if (row.kind === 'product_view') {
     icon = <Eye size={14} />
-    content = <><span className="traffic-journey-event-title">Ürüne baktı</span>{row.name && <b>{row.name}</b>}{row.sku && <small>{row.sku}</small>}</>
+    const productName = distinctProductName(row.name, row.sku)
+    content = <><span className="traffic-journey-event-title">Ürüne baktı</span>{productName && <b>{productName}</b>}{row.sku && <small>{row.sku}</small>}{row.siteEntry && <span className="traffic-category-chip traffic-site-entry-pill">Siteye giriş</span>}</>
   } else if (row.kind === 'search') {
     icon = <Search size={14} />
     content = <><span className="traffic-journey-event-title">“{row.query || 'Boş arama'}” aradı</span>{row.results === 0 ? <span className="activity-result-pill danger">Sonuç bulunamadı</span> : row.results !== null ? <span className="activity-result-pill">{formatCount(row.results)} sonuç</span> : null}</>
   } else if (row.kind === 'cart_add') {
     icon = <ShoppingCart size={14} />
-    content = <><span className="traffic-journey-event-title">Sepete ekledi</span>{row.name && <b>{row.name}</b>}{row.sku && <small>{row.sku}</small>}{row.qty !== null && <span className="activity-qty-pill">+{formatCount(Number(row.qty))} adet</span>}</>
+    const productName = distinctProductName(row.name, row.sku)
+    content = <><span className="traffic-journey-event-title">Sepete ekledi</span>{productName && <b>{productName}</b>}{row.sku && <small>{row.sku}</small>}{row.qty !== null && <span className="activity-qty-pill">+{formatCount(Number(row.qty))} adet</span>}</>
   } else {
     icon = <PackageCheck size={14} />
     content = <><span className="traffic-journey-event-title">Sipariş verdi</span>{(row.name || row.sku) && <b>{row.name || row.sku}</b>}</>
@@ -78,7 +81,8 @@ export function TrafficJourneyTimeline({ rows, org, nameForVisitor, showDuration
   nameForVisitor: (visitor: string) => string
   showDuration?: boolean
 }): ReactNode {
-  const groups = useMemo(() => groupTrafficSessions(rows), [rows])
+  const mergedRows = useMemo(() => mergeTrafficProductPageRows(rows), [rows])
+  const groups = useMemo(() => groupTrafficSessions(mergedRows), [mergedRows])
   return <div className="traffic-journey-timeline">
     {groups.map((session, index) => <section className="traffic-journey-session" key={`${session[0].id}-${index}`}>
       <header>

@@ -5,7 +5,7 @@ import { Empty, LoadError, Spinner } from '@/components/ui'
 import { api } from '@/lib/api'
 import { num } from '@/lib/format'
 import { ActivityProfileView } from '@/components/ActivityProfileView'
-import { ActivityAvatar, ActivityPlatformChip } from '@/components/ActivityPrimitives'
+import { ActivityAvatar, ActivityPlatformChip, personSecondaryDetails } from '@/components/ActivityPrimitives'
 
 type Sort = 'recent' | 'active' | 'cart'
 
@@ -30,7 +30,8 @@ function relativeActivity(value: string): { label: string; now: boolean } {
 
 function PersonItem({ person, selected, onSelect }: { person: ActivityPerson; selected: boolean; onSelect: () => void }): ReactNode {
   const name = person.display_name || person.username || 'Silinmiş kullanıcı'
-  const secondary = [person.company, person.username && person.username !== name ? `@${person.username}` : ''].filter(Boolean).join(' · ')
+  const details = personSecondaryDetails(name, person.company, person.username)
+  const secondary = [details.company, details.username && `@${details.username}`].filter(Boolean).join(' · ')
   const relative = relativeActivity(person.lastAt)
   return <button type="button" className={`activity-person-card${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={onSelect}>
     <ActivityAvatar name={name} />

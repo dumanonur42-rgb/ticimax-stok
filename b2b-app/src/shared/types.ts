@@ -499,6 +499,7 @@ export interface ActivityRow extends ActivityEvent {
 export interface ActivityListQuery {
   userId?: string
   kind?: ActivityKind
+  hideLogin?: boolean
   platform?: ActivityPlatform
   from?: string
   to?: string

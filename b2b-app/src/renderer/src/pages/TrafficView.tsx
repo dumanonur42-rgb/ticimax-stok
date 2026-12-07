@@ -2,13 +2,13 @@ import type { ActivityRange, SiteActivityRow, TrafficCounts, TrafficLostProductR
 import { Activity, Building2, Eye, FileText, Filter, Flame, Globe, MapPin, Monitor, PackageCheck, RefreshCw, Search, ShoppingCart, Smartphone, TabletSmartphone, Tag } from 'lucide-react'
 import { Fragment, useCallback, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { PageCategory } from '@shared/sitePages'
-import { pageCategory, pageCategoryLabels, pageTitle } from '@shared/sitePages'
+import { pageCategory, pageCategoryLabels, pageEventDescription, pageTitle } from '@shared/sitePages'
 import { api } from '@/lib/api'
 import { Empty, LoadError, Spinner } from '@/components/ui'
 import { useApp } from '@/store/app'
 import { TrafficJourneyDrawer, type TrafficJourneyTarget } from '@/components/TrafficJourneyDrawer'
 import { TrafficVisitorsView } from '@/components/TrafficVisitorsView'
-import { trafficReferrerLabel, trafficSiteLabels, visitorName } from '@/components/trafficDisplay'
+import { distinctProductName, mergeTrafficProductPageRows, trafficReferrerLabel, trafficSiteLabels, visitorName } from '@/components/trafficDisplay'
 
 type Period = 1 | 7 | 30 | 90
 const periods: [Period, string][] = [[1, 'Bugün'], [7, 'Son 7 gün'], [30, 'Son 30 gün'], [90, 'Son 90 gün']]
@@ -117,8 +117,8 @@ function dayTitle(value: string): string {
   return key === today ? 'Bugün' : key === yesterday ? 'Dün' : formatDay(key)
 }
 
-function recentGroups(rows: SiteActivityRow[]): { key: string; label: string; rows: SiteActivityRow[] }[] {
-  const groups: { key: string; label: string; rows: SiteActivityRow[] }[] = []
+function recentGroups<T extends SiteActivityRow>(rows: T[]): { key: string; label: string; rows: T[] }[] {
+  const groups: { key: string; label: string; rows: T[] }[] = []
   for (const row of rows) {
     const key = dayKey(row.at)
     const previous = groups.at(-1)
@@ -276,7 +276,7 @@ function DailyChart({ daily, days }: { daily: TrafficSummary['daily']; days: num
   </Panel>
 }
 
-const pageCategoryOrder: PageCategory[] = ['home', 'info', 'category', 'brand', 'search', 'cart', 'account', 'contact', 'blog']
+const pageCategoryOrder: PageCategory[] = ['home', 'info', 'category', 'brand', 'product', 'search', 'cart', 'account', 'contact', 'blog']
 
 function PagesPanel({ pages, source, category, setCategory, showAll, setShowAll, loading, error, onRetry, onSelectPage }: {
   pages: TrafficPageRow[]
@@ -530,7 +530,8 @@ function RecentActivity({ site, city, org, path, refresh, onClearCity, onClearOr
     }).catch((error: Error) => { if (!cancelled) { setLoaded(true); setError(error.message || 'Hareketler alınamadı.') } })
     return () => { cancelled = true }
   }, [site, city, org, path, pageCount, retry, refresh])
-  const groups = useMemo(() => recentGroups(rows), [rows])
+  const displayRows = useMemo(() => mergeTrafficProductPageRows(rows), [rows])
+  const groups = useMemo(() => recentGroups(displayRows), [displayRows])
   return <Panel title="Son hareketler" icon={<Activity size={17} />} className="traffic-recent-panel">
     {(city || org || path) && <div className="traffic-filter-chips">
       {city && <button type="button" className="traffic-filter-chip" onClick={onClearCity} aria-label={`Şehir filtresini kaldır: ${city}`}>Şehir: {city} ×</button>}
@@ -545,21 +546,23 @@ function RecentActivity({ site, city, org, path, refresh, onClearCity, onClearOr
           const displayName = row.label || row.org || nickname
           const pageEvent = row.kind === 'visit' || row.kind === 'page'
           const category = pageEvent ? pageCategory(row.site, row.path) : null
-          const detail = pageEvent
-            ? `${pageTitle(row.name, row.path)} sayfasına ${row.kind === 'visit' ? 'girdi' : 'baktı'}`
+          const productName = distinctProductName(row.name, row.sku)
+          const detail = row.kind === 'visit' || row.kind === 'page'
+            ? pageEventDescription(row.site, row.path, row.kind, row.name)
             : row.kind === 'search'
               ? `“${row.query || 'Boş arama'}” aradı`
               : row.kind === 'product_view'
-                ? `${row.name || row.sku || 'Ürün'} görüntülendi`
+                ? `Ürüne baktı${productName ? ` · ${productName}` : ''}${row.sku ? ` · ${row.sku}` : ''}`
                 : row.kind === 'cart_add'
-                  ? `${row.name || row.sku || 'Ürün'} sepete eklendi${row.qty !== null && row.qty !== undefined ? ` (${formatCount(row.qty)} adet)` : ''}`
+                  ? `${[productName, row.sku].filter(Boolean).join(' · ') || 'Ürün'} sepete eklendi${row.qty !== null && row.qty !== undefined ? ` (${formatCount(row.qty)} adet)` : ''}`
                   : 'Sipariş verildi'
           return <article className="traffic-recent-row" key={row.id}>
             <span className={`activity-kind-badge activity-kind-${row.kind}`} aria-hidden="true"><Icon size={14} /></span>
             <span className="traffic-recent-detail">
               <span>{detail}</span>
               {category && <span className="traffic-category-chip">{pageCategoryLabels[category]}</span>}
-              {row.sku && row.kind !== 'product_view' ? <small>{row.sku}</small> : row.path && !pageEvent ? <small>{row.path}</small> : null}
+              {row.kind === 'product_view' && row.siteEntry && <span className="traffic-category-chip traffic-site-entry-pill">Siteye giriş</span>}
+              {row.sku && row.kind !== 'product_view' && row.kind !== 'cart_add' ? <small>{row.sku}</small> : row.path && !pageEvent ? <small>{row.path}</small> : null}
               {pageEvent && row.path && <small className="traffic-recent-path">{row.path}</small>}
             </span>
             <span className="traffic-visitor">

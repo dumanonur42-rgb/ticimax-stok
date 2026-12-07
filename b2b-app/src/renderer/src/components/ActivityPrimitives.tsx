@@ -5,6 +5,21 @@ import { brandLogo } from '@/lib/brandLogos'
 
 const hues = [198, 221, 251, 278, 323, 14, 43, 155]
 
+function normalizePersonPart(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr-TR')
+}
+
+export function personSecondaryDetails(displayName: string, company: string, username: string): { company: string; username: string } {
+  const nameKey = normalizePersonPart(displayName)
+  const companyText = company.trim()
+  const usernameText = username.trim()
+  const companyKey = normalizePersonPart(companyText)
+  return {
+    company: companyText && companyKey !== nameKey ? companyText : '',
+    username: usernameText && normalizePersonPart(usernameText) !== nameKey && normalizePersonPart(usernameText) !== companyKey ? usernameText : ''
+  }
+}
+
 export function ActivityAvatar({ name, large = false }: { name: string; large?: boolean }): ReactNode {
   let hash = 0
   for (const char of name) hash = Math.imul(hash, 31) + char.charCodeAt(0)

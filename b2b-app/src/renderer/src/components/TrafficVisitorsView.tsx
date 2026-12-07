@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Empty, LoadError, Spinner } from '@/components/ui'
 import { api } from '@/lib/api'
 import { TrafficJourneyTimeline } from '@/components/TrafficJourneyTimeline'
-import { trafficReferrerLabel, trafficSiteLabels, visitorName } from '@/components/trafficDisplay'
+import { displayOrganizationName, trafficReferrerLabel, trafficSiteLabels, visitorName } from '@/components/trafficDisplay'
 
 function formatCount(value: number): string {
   return Number(value || 0).toLocaleString('tr-TR')
@@ -83,9 +83,11 @@ function VisitorListItem({ row, source, range, selected, onSelect }: {
 }): ReactNode {
   const name = visitorNameParts(row)
   const nicknameSecondary = name.primary !== name.nickname
+  const isOrganization = !row.label && Boolean(row.org)
+  const primary = isOrganization ? displayOrganizationName(row.org) : name.primary
   return <button type="button" className={`traffic-visitor-list-item${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={onSelect}>
     <span className="traffic-visitor-list-heading">
-      <span className="traffic-visitor-list-name">{name.icon}<b>{name.primary}</b></span>
+      <span className="traffic-visitor-list-name">{name.icon}<b title={isOrganization ? row.org : undefined}>{primary}</b></span>
       <span className="traffic-visitor-last"><LiveTime value={row.last_at} /></span>
     </span>
     {nicknameSecondary && <small className="traffic-visitor-nickname">{name.nickname}</small>}
