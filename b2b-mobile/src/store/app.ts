@@ -1,9 +1,9 @@
 import { create } from 'zustand'
-import { effectivePrice } from '@shared/pricing'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { boxIdentity, normalize } from '@shared/identity'
 import type { Customer, PaymentType, Product, Settings, Session } from '@shared/types'
 import { cachedShowPricesToDealers, DEFAULT_SETTINGS } from '../lib/defaults'
+import { applyPricePolicy } from '../lib/catalogPricing'
 import type { DimensionFilters } from '../lib/search'
 import { CART_STORAGE_KEY, secureStorage } from '../lib/secureStorage'
 import { dismissIOSKeyboard } from '../lib/iosKeyboard'
@@ -147,17 +147,6 @@ interface AppState {
   setSelectedOrderId: (id: number | null) => void
 }
 
-
-/** Otomatik/manuel fiyat politikasını ürün listesine uygular; bayiye gösterilen fiyat burada netleşir. */
-function applyPricePolicy(products: Product[], settings: Settings): Product[] {
-  return products.map((p) => {
-    if (p.price === null) return p
-    const eff = effectivePrice(p, settings)
-    if (eff.price == null) return p.price === 0 || p.price == null ? p : { ...p, price: 0 }
-    if (eff.source === 'auto') return { ...p, price: eff.price, list_price: null, card_price: null, currency: eff.currency }
-    return p
-  })
-}
 
 export const useApp = create<AppState>((set) => ({
   tab: 'home',

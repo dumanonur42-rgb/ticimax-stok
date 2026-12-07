@@ -65,7 +65,7 @@ function toProduct(row: ProductRow, policy: ProductStoragePolicy): Product {
     width: row.width == null ? null : Number(row.width),
     stock: Number(row.stock),
     unit: row.unit,
-    price: policy.hidePrices ? null : Number(row.price),
+    price: policy.hidePrices || row.price == null ? null : Number(row.price),
     auto_price: policy.hidePrices || row.auto_price == null ? null : Number(row.auto_price),
     auto_price_source: row.auto_price_source ?? '',
     auto_price_at: row.auto_price_at ?? '',
