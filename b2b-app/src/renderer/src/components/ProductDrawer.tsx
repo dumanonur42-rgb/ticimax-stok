@@ -32,6 +32,7 @@ export function ProductDrawer({
   const session = useApp((s) => s.session)
   const cardPct = useApp((s) => s.settings?.card_price_pct ?? 0)
   const settings = useApp((s) => s.settings)
+  const showAutoPrices = settings?.show_auto_prices !== false
   const eff = effectivePrice(product, settings ?? {})
   const effUnit = eff.price
   const effCur = eff.currency
@@ -233,8 +234,8 @@ export function ProductDrawer({
               <div className="pd-priceadmin" role="group" aria-label="Fiyat kaynağı yönetimi" style={{ margin: '8px 0', padding: '8px 10px', border: '1px solid var(--line, #4444)', borderRadius: 8, fontSize: 12 }}>
                 <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 6 }}>
                   <span>Manuel: <b>{product.price != null && product.price > 0 ? money(product.price, product.currency) : 'yok'}</b></span>
-                  <span>Otomatik: <b>{product.auto_price != null && product.auto_price > 0 ? money(product.auto_price, 'EUR') : 'yok'}</b>
-                    {product.auto_price != null && product.auto_price > 0 && product.auto_price_source && (
+                  <span>Otomatik: <b>{showAutoPrices && product.auto_price != null && product.auto_price > 0 ? money(product.auto_price, 'EUR') : showAutoPrices ? 'yok' : 'kapalı'}</b>
+                    {showAutoPrices && product.auto_price != null && product.auto_price > 0 && product.auto_price_source && (
                       <small className="muted"> ({product.auto_price_source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}{product.auto_price_at ? `, ${date(product.auto_price_at)}` : ''})</small>
                     )}
                   </span>
