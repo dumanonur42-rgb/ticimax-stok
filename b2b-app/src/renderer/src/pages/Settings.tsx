@@ -254,6 +254,7 @@ function Company({ s }: { s: S }): ReactNode {
 type UserForm = { id?: string; username: string; display_name: string; role: UserRole; perms: Perm[]; customer_id: number | null; password?: string; active: number }
 
 function Users(): ReactNode {
+  const restrictShelf = useApp((s) => s.settings?.restrict_shelf ?? false)
   const { toast, session } = useApp()
   const [users, setUsers] = useState<User[]>([])
   const [customers, setCustomers] = useState<Customer[]>([])
@@ -462,7 +463,7 @@ function Users(): ReactNode {
               <fieldset className="perm-set" style={{ gridColumn: 'span 2' }}>
                 <legend>Ek özellikler</legend>
                 {PERMS.map((perm) => {
-                  const inherent = ROLE_PERMS[editing.role].includes(perm) && !(perm === 'shelf' && f.restrict_shelf)
+                  const inherent = ROLE_PERMS[editing.role].includes(perm) && !(perm === 'shelf' && restrictShelf)
                   const checked = inherent || editing.perms.includes(perm)
                   return (
                     <label key={perm} className="check perm-check" title={PERM_INFO[perm].hint}>
