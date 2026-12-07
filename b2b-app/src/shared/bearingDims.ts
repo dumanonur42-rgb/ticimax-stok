@@ -54,8 +54,10 @@ export const lookupBearingDims = (sku: string, brand = ''): [number, number, num
   const core = stripSuffixes(glued).replace(/[\s-]+$/, '')
   const separatedBore = core.match(/^(\d{3})[\s-]+(\d{2})$/)
   if (separatedBore) {
-    const separated = hit(`${separatedBore[1]}-${separatedBore[2]}`)
+    const [, series, bore] = separatedBore
+    const separated = hit(`${series}-${bore}`)
     if (separated) return separated
+    return bore.startsWith('0') ? hit(`${series}${bore}`) : null
   }
   const exact = hit(glued.replace(/[\s-]/g, ''))
   if (exact) return exact
