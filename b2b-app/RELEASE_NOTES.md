@@ -9,6 +9,14 @@ Bu bölüm CI tarafından GitHub Release açıklamasına kopyalanır; uygulama i
 - [yönetici] Stok listesinde otomatik kaynak fiyatı olan ürünlerde fiyatın yanında "oto" rozeti ve kaynak fiyatı görünür.
 - Otomatik fiyat kapsamı genişledi: iki yabancı kaynaktan (123bearing, lager-techniek) uzantısı ve markası birebir eşleşen 2000+ ürüne EUR referans fiyatı işlendi.
 
+## 1.0.43
+
+- [yönetici] Hareketler baştan tasarlandı: müşteri listesi ve müşteri profili; özet, satın alma hunisi, aktif saatler, oturum oturum zaman akışı, baktığı ürünler ve aramalar.
+- [yönetici] Web sitelerinde ziyaretçi yolculuğu, sıcak ziyaretçiler, sepette bırakanlar, ürün dışı sayfalar (ör. Hurda), geliş kaynakları ve ziyaretçiye isim/not verme.
+- Rulman ölçüleri artık "320-22", "H304-E", "GE40-UK-2RS", "J-208" ve "G 112 KRRB" gibi kodlarda doğru gösterilir.
+- [yönetici] Stok listesindeki otomatik fiyat rozeti ve ayar düzeltmeleri; ara rollere raf yetkisi verilebiliyor.
+- Karşılıklar tablosunda ZKL, okunur yazıyla gösteriliyor.
+
 ## 1.0.41
 
 - [yönetici] Otomatik fiyat sistemi: yabancı kaynaklardan bulunan EUR fiyatlar ürünlere işleniyor; Ayarlar'dan otomatik fiyatları açıp kapatabilir, varsayılan önceliği (sizin fiyatınız / otomatik) seçebilirsiniz
