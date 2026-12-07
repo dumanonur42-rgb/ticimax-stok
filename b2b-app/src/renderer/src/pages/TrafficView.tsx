@@ -288,7 +288,7 @@ function PagesPanel({ pages, source, category, setCategory, showAll, setShowAll,
   loading: boolean
   error: string
   onRetry: () => void
-  onSelectPage: (path: string) => void
+  onSelectPage: (site: TrafficSite, path: string) => void
 }): ReactNode {
   const available = new Set(pages.map((row) => pageCategory(row.site, row.path)))
   const categories = pageCategoryOrder.filter((item) => available.has(item))
@@ -313,11 +313,11 @@ function PagesPanel({ pages, source, category, setCategory, showAll, setShowAll,
               key={`${row.site}:${row.path}`}
               tabIndex={0}
               aria-label={`${pageTitle(row.title, row.path)}, ${pageCategoryLabels[kind]}`}
-              onClick={() => onSelectPage(row.path)}
+              onClick={() => onSelectPage(row.site, row.path)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault()
-                  onSelectPage(row.path)
+                  onSelectPage(row.site, row.path)
                 }
               }}
             >
@@ -599,6 +599,7 @@ export function TrafficView({ source }: { source: TrafficSource }): ReactNode {
   const [pageCategoryFilter, setPageCategoryFilter] = useState<'all' | PageCategory>('all')
   const [showAllPages, setShowAllPages] = useState(false)
   const [pathFilter, setPathFilter] = useState<string>()
+  const [pathSiteFilter, setPathSiteFilter] = useState<TrafficSite>()
   const [journeyTarget, setJourneyTarget] = useState<TrafficJourneyTarget | null>(null)
   const [requestedVisitor, setRequestedVisitor] = useState<TrafficVisitorRow | null>(null)
   const site = source === 'all' || source === 'app' ? null : source as TrafficSite
@@ -623,6 +624,7 @@ export function TrafficView({ source }: { source: TrafficSource }): ReactNode {
     setCityFilter(undefined)
     setCompanyFilter(undefined)
     setPathFilter(undefined)
+    setPathSiteFilter(undefined)
     setPageCategoryFilter('all')
     setShowAllPages(false)
     setJourneyTarget(null)
@@ -685,7 +687,8 @@ export function TrafficView({ source }: { source: TrafficSource }): ReactNode {
     setRefresh((value) => value + 1)
   }
 
-  function selectPage(path: string): void {
+  function selectPage(pageSite: TrafficSite, path: string): void {
+    setPathSiteFilter(pageSite)
     setPathFilter(path)
     window.requestAnimationFrame(() => document.querySelector('.traffic-recent-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
@@ -769,15 +772,15 @@ export function TrafficView({ source }: { source: TrafficSource }): ReactNode {
             </>}
           </div>
           {source !== 'app' && <RecentActivity
-            key={`${source}:${cityFilter ?? ''}:${companyFilter ?? ''}:${pathFilter ?? ''}`}
-            site={site}
+            key={`${source}:${cityFilter ?? ''}:${companyFilter ?? ''}:${pathSiteFilter ?? ''}:${pathFilter ?? ''}`}
+            site={pathSiteFilter ?? site}
             city={cityFilter}
             org={companyFilter}
             path={pathFilter}
             refresh={refresh}
             onClearCity={() => setCityFilter(undefined)}
             onClearOrg={() => setCompanyFilter(undefined)}
-            onClearPath={() => setPathFilter(undefined)}
+            onClearPath={() => { setPathFilter(undefined); setPathSiteFilter(undefined) }}
             onJourney={setJourneyTarget}
             onFilterOrg={filterCompany}
           />}
