@@ -10,7 +10,7 @@ import {
   PackageSearch, Plus, RefreshCw, Search, Send, ShoppingCart, SlidersHorizontal,
   Trash2, UserRound, X, Eye, EyeOff, WifiOff, Phone, Download,
   Package, Table2, LayoutGrid, ArrowUp, ArrowDown, ArrowUpDown, Box, MapPin, Sparkles,
-  Monitor, Moon, Sun, Building2, IdCard, Lock, LogIn, UserPlus, CircleAlert, CircleCheck
+  Monitor, Moon, Sun, Building2, IdCard, Lock, LogIn, UserPlus, CircleAlert, CircleCheck, Mail
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { explainProductCode } from './lib/bearingCodes'
@@ -122,11 +122,13 @@ export default function App(): ReactNode {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loginError, setLoginError] = useState('')
-  const [loginFieldError, setLoginFieldError] = useState<'username' | 'company' | 'password' | 'password2' | null>(null)
+  const [loginFieldError, setLoginFieldError] = useState<'username' | 'company' | 'phone' | 'email' | 'password' | 'password2' | null>(null)
   const [loginMode, setLoginMode] = useState<'login' | 'register'>('login')
   const [loginNotice, setLoginNotice] = useState('')
   const [companyName, setCompanyName] = useState('')
   const [displayName, setDisplayName] = useState('')
+  const [regPhone, setRegPhone] = useState('')
+  const [regEmail, setRegEmail] = useState('')
   const [password2, setPassword2] = useState('')
   const [loginBusy, setLoginBusy] = useState(false)
   const [homeCatalogStatus, setHomeCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -541,6 +543,8 @@ export default function App(): ReactNode {
     const invalid: [boolean, NonNullable<typeof loginFieldError>, string][] = [
       [registering ? loginName.trim().length < 3 : !loginName.trim(), 'username', 'username'],
       [registering && companyName.trim().length < 2, 'company', 'company-name'],
+      [registering && regPhone.replace(/\D/g, '').length < 10, 'phone', 'reg-phone'],
+      [registering && !!regEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(regEmail.trim()), 'email', 'reg-email'],
       [registering ? password.length < 6 : !password, 'password', 'password'],
       [registering && password !== password2, 'password2', 'password2']
     ]
@@ -554,10 +558,12 @@ export default function App(): ReactNode {
     setLoginBusy(true)
     try {
       if (registering) {
-        await signUp({ username: loginName, companyName, displayName, password })
+        await signUp({ username: loginName, companyName, displayName, phone: regPhone, email: regEmail, password })
         switchLoginMode('login')
         setCompanyName('')
         setDisplayName('')
+        setRegPhone('')
+        setRegEmail('')
         setLoginNotice('Kaydınız alındı. Bir yönetici bayi hesabınızı onayladığında giriş yapabilirsiniz.')
         return
       }
@@ -715,6 +721,42 @@ export default function App(): ReactNode {
                         maxLength={80}
                         value={displayName}
                         onChange={(event) => { setDisplayName(event.target.value); setLoginError('') }}
+                        onKeyDown={focusOnEnter('reg-phone')}
+                      />
+                    </LoginField>
+                    <LoginField id="reg-phone" label="Telefon" icon={<Phone size={19} aria-hidden />} error={loginFieldError === 'phone' ? 'Geçerli bir telefon numarası yazın (en az 10 rakam)' : ''}>
+                      <input
+                        id="reg-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        enterKeyHint="next"
+                        maxLength={40}
+                        placeholder="05xx xxx xx xx"
+                        aria-invalid={loginFieldError === 'phone'}
+                        aria-describedby={loginFieldError === 'phone' ? 'reg-phone-error' : undefined}
+                        value={regPhone}
+                        onChange={(event) => { setRegPhone(event.target.value); setLoginError(''); setLoginFieldError(null) }}
+                        onKeyDown={focusOnEnter('reg-email')}
+                      />
+                    </LoginField>
+                    <LoginField id="reg-email" label="E-posta" optional icon={<Mail size={19} aria-hidden />} error={loginFieldError === 'email' ? 'E-posta adresi geçersiz' : ''}>
+                      <input
+                        id="reg-email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        enterKeyHint="next"
+                        maxLength={120}
+                        aria-invalid={loginFieldError === 'email'}
+                        aria-describedby={loginFieldError === 'email' ? 'reg-email-error' : undefined}
+                        value={regEmail}
+                        onChange={(event) => { setRegEmail(event.target.value); setLoginError(''); setLoginFieldError(null) }}
                         onKeyDown={focusOnEnter('password')}
                       />
                     </LoginField>
