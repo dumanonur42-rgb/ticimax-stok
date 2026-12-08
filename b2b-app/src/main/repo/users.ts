@@ -311,6 +311,7 @@ export async function saveUser(u: {
   const id = created.data.user?.id
   if (!id) throw new Error('Kullanıcı oluşturulamadı.')
   try {
+    const autoCard = u.customer_id != null ? (must(await sb.from('profiles').select('customer_id').eq('id', id).single()).customer_id as number | null) : null
     const r = await sb
       .from('profiles')
       .update({ role: u.role, perms, customer_id: u.customer_id ?? undefined, active: !!u.active, approved: true })
@@ -319,6 +320,7 @@ export async function saveUser(u: {
       .single()
     const user = toUser(must(r))
     mustVoid(await sb.rpc('admin_set_password', { p_user: id, p_password: u.password }))
+    if (autoCard && autoCard !== u.customer_id) await dropUnusedCard(sb, autoCard)
     return user
   } catch (err) {
     try {
@@ -337,22 +339,41 @@ export async function approveUser(id: string): Promise<User> {
   return toUser(must(r))
 }
 
+/** Removes a dealer card nothing references any more (no orders, no logins); returns the removed card. */
+async function dropUnusedCard(sb: ReturnType<typeof cloud>, cardId: number): Promise<Customer | null> {
+  const orders = must(await sb.from('orders').select('id').eq('customer_id', cardId).limit(1))
+  const logins = must(await sb.from('profiles').select('id').eq('customer_id', cardId).limit(1))
+  if (orders.length > 0 || logins.length > 0) return null
+  const card = must(await sb.from('customers').select('*').eq('id', cardId).maybeSingle())
+  if (!card) return null
+  mustVoid(await sb.from('customers').delete().eq('id', cardId))
+  return toCustomer(card)
+}
+
 /**
- * Moves a login under an existing dealer card (and approves it). Used when a self-service
- * applicant turns out to belong to a dealer that already has a card: the auto-created,
- * never-used card of the applicant is removed so the dealer list does not get a duplicate.
+ * Moves a login under an existing dealer card. A pending applicant is approved by this; an
+ * already approved login keeps its active/passive state. The applicant's auto-created card is
+ * removed once nothing references it, and its phone/e-mail are carried over to the target card
+ * (into empty fields, otherwise into the notes) so the contact details are not lost.
  */
 export async function attachUser(userId: string, customerId: number): Promise<User> {
   const sb = cloud()
   const before = toUser(must(await sb.from('profiles').select('*').eq('id', userId).single()))
   if (before.role === 'admin') throw new Error('Yönetici hesabı bir bayiye bağlanamaz.')
-  must(await sb.from('customers').select('id').eq('id', customerId).single())
-  const user = toUser(must(await sb.from('profiles').update({ customer_id: customerId, approved: true, active: true }).eq('id', userId).select('*').single()))
+  const target = toCustomer(must(await sb.from('customers').select('*').eq('id', customerId).single()))
+  const patch = before.approved ? { customer_id: customerId } : { customer_id: customerId, approved: true, active: true }
+  const user = toUser(must(await sb.from('profiles').update(patch).eq('id', userId).select('*').single()))
   const old = before.customer_id
   if (old && old !== customerId) {
-    const orders = must(await sb.from('orders').select('id').eq('customer_id', old).limit(1))
-    const logins = must(await sb.from('profiles').select('id').eq('customer_id', old).limit(1))
-    if (orders.length === 0 && logins.length === 0) mustVoid(await sb.from('customers').delete().eq('id', old))
+    const removed = await dropUnusedCard(sb, old)
+    if (removed && (removed.phone || removed.email)) {
+      const fill: Partial<Pick<Customer, 'phone' | 'email' | 'notes'>> = {}
+      if (removed.phone && !target.phone) fill.phone = removed.phone
+      if (removed.email && !target.email) fill.email = removed.email
+      const leftover = [removed.phone && target.phone ? removed.phone : '', removed.email && target.email ? removed.email : ''].filter(Boolean)
+      if (leftover.length > 0) fill.notes = [target.notes, `${user.display_name || user.username} (${user.username}): ${leftover.join(' · ')}`].filter(Boolean).join('\n')
+      mustVoid(await sb.from('customers').update(fill).eq('id', customerId))
+    }
   }
   return user
 }
