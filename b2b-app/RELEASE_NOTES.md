@@ -4,6 +4,11 @@ Her sürüm `## <sürüm>` başlığı altında, kullanıcıya yönelik Türkçe
 Bu bölüm CI tarafından GitHub Release açıklamasına kopyalanır; uygulama içinde gösterilmez. Yalnızca yöneticiyi ilgilendiren maddeler
 `[yönetici]` ile başlar; bayilere gösterilmez. Bayiyi ilgilendiren madde yoksa bölüm boş kalır.
 
+## 1.0.45
+
+- Kayıt formuna telefon (zorunlu) ve e-posta alanları eklendi.
+- [yönetici] Bayiler ekranında onay bekleyen kayıtların yetkili adı, telefonu ve e-postası görünür.
+
 ## 1.0.44
 
 - Bazı bilgisayarlarda uygulama açılırken giriş yapılamaması ("No handler registered for 'auth:login'") düzeltildi; açılışta bir sorun olursa sebebi ekranda gösterilir.
