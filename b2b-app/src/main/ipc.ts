@@ -69,7 +69,7 @@ import {
 } from './repo/products'
 import { seedDemo } from './repo/seed'
 import { getSettings, isLocalSetting, pullSettings, setLiveExchangeRates, setLocalSettings, setSettings } from './repo/settings'
-import { approveUser, changePassword, createDealerAccount, currentSession, deleteUser, isTransientRestoreError, listUsers, login, logout, registerUser, rememberedSession, revealPassword, saveUser, trySilentReauth } from './repo/users'
+import { approveUser, attachUser, changePassword, createDealerAccount, currentSession, deleteUser, isTransientRestoreError, listUsers, login, logout, registerUser, rememberedSession, revealPassword, saveUser, trySilentReauth } from './repo/users'
 import { requestUpdateCheck, updateState } from './updater'
 
 let session: Session | null = null
@@ -1209,6 +1209,13 @@ export function registerIpc(onSetupError: (step: string, error: unknown) => void
     requireRole('admin')
     const r = await approveUser(id)
     broadcast('users:changed')
+    return r
+  })
+  handle('users:attach', async ({ userId, customerId }) => {
+    requireRole('admin')
+    const r = await attachUser(userId, customerId)
+    broadcast('users:changed')
+    broadcast('customers:changed')
     return r
   })
 

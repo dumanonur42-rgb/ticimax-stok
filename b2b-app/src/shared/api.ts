@@ -113,6 +113,7 @@ export interface ApiMap {
   ]
   'users:delete': [string, void]
   'users:approve': [string, User]
+  'users:attach': [{ userId: string; customerId: number }, User]
   'users:revealPassword': [string, string | null]
 
   'settings:get': [void, Settings]

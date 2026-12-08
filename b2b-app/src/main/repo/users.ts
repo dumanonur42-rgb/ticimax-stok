@@ -337,6 +337,26 @@ export async function approveUser(id: string): Promise<User> {
   return toUser(must(r))
 }
 
+/**
+ * Moves a login under an existing dealer card (and approves it). Used when a self-service
+ * applicant turns out to belong to a dealer that already has a card: the auto-created,
+ * never-used card of the applicant is removed so the dealer list does not get a duplicate.
+ */
+export async function attachUser(userId: string, customerId: number): Promise<User> {
+  const sb = cloud()
+  const before = toUser(must(await sb.from('profiles').select('*').eq('id', userId).single()))
+  if (before.role === 'admin') throw new Error('Yönetici hesabı bir bayiye bağlanamaz.')
+  must(await sb.from('customers').select('id').eq('id', customerId).single())
+  const user = toUser(must(await sb.from('profiles').update({ customer_id: customerId, approved: true, active: true }).eq('id', userId).select('*').single()))
+  const old = before.customer_id
+  if (old && old !== customerId) {
+    const orders = must(await sb.from('orders').select('id').eq('customer_id', old).limit(1))
+    const logins = must(await sb.from('profiles').select('id').eq('customer_id', old).limit(1))
+    if (orders.length === 0 && logins.length === 0) mustVoid(await sb.from('customers').delete().eq('id', old))
+  }
+  return user
+}
+
 export async function deleteUser(id: string): Promise<void> {
   mustVoid(await cloud().rpc('admin_delete_user', { p_user: id }))
 }

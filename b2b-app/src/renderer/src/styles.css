@@ -1831,6 +1831,232 @@ textarea.input {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Bayiler: dealer cards with their logins */
+.dealer-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.dealer-filters .seg-btn b {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-selected);
+  font-size: 0.78rem;
+}
+.dealer-filters .seg-btn.warn b {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.dealer-pending {
+  margin: 0 14px 12px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  background: var(--warning-bg);
+  overflow: hidden;
+}
+.dealer-pending > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: var(--warning);
+  font-weight: 650;
+}
+.dealer-pending > header small {
+  color: var(--text);
+  font-weight: 400;
+}
+.dealer-pending-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.dealer-pending-item .who strong {
+  display: block;
+}
+.dealer-pending-item .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.9rem;
+}
+.dealer-pending-item .contact a {
+  color: inherit;
+}
+.dealer-pending-item .contact .missing {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.dealer-pending-item .actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.dealer-row {
+  cursor: pointer;
+}
+.dealer-row:hover td {
+  background: var(--bg-hover, var(--bg-selected));
+}
+.dealer-row.selected td {
+  background: var(--bg-selected);
+}
+.dealer-row td.firm strong {
+  display: block;
+}
+.login-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.login-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.82rem;
+}
+.login-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.login-chip.off::before {
+  background: var(--text-muted);
+}
+.login-chip.pending::before {
+  background: var(--warning);
+}
+.login-chip.staff {
+  border-style: dashed;
+}
+.dealer-drawer .dd-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.dealer-drawer .dd-title h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.dealer-drawer .dd-title small {
+  color: var(--text-muted);
+}
+.dd-section {
+  display: grid;
+  gap: 8px;
+}
+.dd-section > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dd-section > header h3 {
+  margin: 0;
+  flex: 1;
+  font-size: 0.95rem;
+}
+.dd-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.dd-kv div {
+  min-width: 0;
+}
+.dd-kv dt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.dd-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dd-kv dd a {
+  color: inherit;
+}
+.dd-kv .span2 {
+  grid-column: span 2;
+}
+.dd-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.dd-login .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.dd-login .meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.dd-login .pw {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.dd-login .tools {
+  display: flex;
+  gap: 2px;
+}
+.dd-empty {
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+button.link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.user-editor-owner {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--bg-selected);
+}
 /* Product drawer: summary card */
 .pd-card {
   border: 1px solid var(--border-soft);

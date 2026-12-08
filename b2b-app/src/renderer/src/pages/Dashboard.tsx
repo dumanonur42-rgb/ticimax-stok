@@ -9,7 +9,7 @@ import { ProductEditor } from '@/components/ProductEditor'
 import { Empty, LoadError, Spinner } from '@/components/ui'
 import { api, onEvent } from '@/lib/api'
 import { date, money, num, STATUS_CLASS, STATUS_LABEL } from '@/lib/format'
-import { SETTINGS_TAB_USERS } from '@/pages/Settings'
+import { CUSTOMERS_PENDING } from '@/pages/Customers'
 import { useApp, useCart } from '@/store/app'
 
 export function Dashboard(): ReactNode {
@@ -130,7 +130,7 @@ export function Dashboard(): ReactNode {
         <Stat icon={<ClipboardList size={18} aria-hidden />} label="Bugünkü sipariş" value={num(stats.ordersToday)} onClick={() => go('orders')} />
         {isAdmin && <Stat icon={<Users size={18} aria-hidden />} label="Bayi" value={num(stats.customerCount)} onClick={() => go('customers')} />}
         {isAdmin && stats.pendingUsers > 0 && (
-          <Stat icon={<UserCheck size={18} aria-hidden />} label="Onay bekleyen kayıt" value={num(stats.pendingUsers)} onClick={() => go('settings', SETTINGS_TAB_USERS)} />
+          <Stat icon={<UserCheck size={18} aria-hidden />} label="Onay bekleyen kayıt" value={num(stats.pendingUsers)} onClick={() => go('customers', CUSTOMERS_PENDING)} />
         )}
         {isAdmin && (
           <div className="card stat">

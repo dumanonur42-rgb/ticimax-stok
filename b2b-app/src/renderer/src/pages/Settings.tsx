@@ -1,10 +1,11 @@
-import { PERMS, type Currency, type Customer, type CustomerProfile, type Perm, type Settings as S, type SyncStatus, type User, type UserRole } from '@shared/types'
-import { PERM_INFO, ROLE_PERMS } from '@shared/perms'
-import { Building2, Check, ChevronRight, Copy, Contrast, Database, Eye, EyeOff, LockKeyhole, Minus, Monitor, Moon, Pencil, Plus, RotateCcw, Save, Sun, Trash2, UserCheck, Users as UsersIcon, type LucideIcon } from 'lucide-react'
+import { type Currency, type CustomerProfile, type Settings as S, type SyncStatus, type User } from '@shared/types'
+import { Building2, Check, ChevronRight, Copy, Contrast, Database, Eye, EyeOff, LockKeyhole, Minus, Monitor, Moon, Pencil, Plus, RotateCcw, Save, Sun, Trash2, Users as UsersIcon, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { Confirm, Field, Modal } from '@/components/ui'
+import { emptyUser, UserEditorModal, type UserForm } from '@/components/UserEditor'
+import { CUSTOMERS_PENDING } from '@/pages/Customers'
 import { api, onEvent } from '@/lib/api'
-import { date, ROLE_HINT, ROLE_LABEL } from '@/lib/format'
+import { date } from '@/lib/format'
 import { useApp } from '@/store/app'
 import { brandAliasEntries, DEFAULT_BRAND_ALIASES, normalize } from '@shared/identity'
 import './settings.css'
@@ -16,7 +17,7 @@ const SECTIONS: { id: Tab; label: string; hint: string; icon: LucideIcon; admin?
   { id: 'profil', label: 'Firma bilgileri', hint: 'Firma ve iletişim bilgileri', icon: Building2, dealer: true },
   { id: 'firma', label: 'Firma & Fiyat', hint: 'Şirket ve fiyat ayarları', icon: Building2, admin: true },
   { id: 'marka', label: 'Marka eşleştirme', hint: 'Yazım farklılıklarını birleştirin', icon: Pencil, admin: true },
-  { id: 'kullanicilar', label: 'Kullanıcılar', hint: 'Hesaplar ve yetkiler', icon: UsersIcon, admin: true },
+  { id: 'kullanicilar', label: 'Yöneticiler', hint: 'Yönetici hesapları', icon: UsersIcon, admin: true },
   { id: 'veri', label: 'Bulut & Veri', hint: 'Eşitleme ve yerel kopya', icon: Database, admin: true },
   { id: 'sifre', label: 'Şifre', hint: 'Giriş güvenliği', icon: LockKeyhole }
 ]
@@ -76,7 +77,7 @@ export function SettingsPage(): ReactNode {
           {tab === 'profil' && <MyCompany />}
           {tab === 'firma' && settings && <Company s={settings} />}
           {tab === 'marka' && settings && <BrandAliases s={settings} />}
-          {tab === 'kullanicilar' && <section className="settings-group"><header><h3>Kullanıcılar</h3><p>Hesapları ve erişim yetkilerini yönetin.</p></header><Users /></section>}
+          {tab === 'kullanicilar' && <section className="settings-group"><header><h3>Yöneticiler</h3><p>Uygulamayı yöneten hesaplar. Bayi girişleri Bayiler ekranında.</p></header><Users /></section>}
           {tab === 'veri' && <Data />}
           {tab === 'sifre' && <Password />}
         </div>
@@ -251,16 +252,11 @@ function Company({ s }: { s: S }): ReactNode {
   )
 }
 
-type UserForm = { id?: string; username: string; display_name: string; role: UserRole; perms: Perm[]; customer_id: number | null; password?: string; active: number }
-
 function Users(): ReactNode {
-  const restrictShelf = useApp((s) => s.settings?.restrict_shelf ?? false)
-  const { toast, session } = useApp()
+  const { toast, session, go } = useApp()
   const [users, setUsers] = useState<User[]>([])
-  const [customers, setCustomers] = useState<Customer[]>([])
   const [editing, setEditing] = useState<UserForm | null>(null)
   const [revealed, setRevealed] = useState<Record<string, string | null>>({})
-  const [passwordCapsLock, setPasswordCapsLock] = useState(false)
   const hidePassword = (id: string): void => setRevealed(({ [id]: _, ...rest }) => rest)
   const reveal = async (u: User): Promise<void> => {
     if (u.id in revealed) return hidePassword(u.id)
@@ -279,39 +275,18 @@ function Users(): ReactNode {
   }
   useEffect(() => {
     load()
-    api('customers:list', {}).then(setCustomers).catch(() => undefined)
     return onEvent('users:changed', load)
   }, [])
 
-  const approve = async (u: User): Promise<void> => {
-    try {
-      await api('users:approve', u.id)
-      toast(`${u.username} onaylandı; artık giriş yapabilir.`, 'success')
-      load()
-    } catch (e) {
-      toast((e as Error).message, 'error')
-    }
-  }
-  const pending = users.filter((u) => !u.approved)
+  const admins = users.filter((u) => u.role === 'admin')
+  const dealerLogins = users.filter((u) => u.role !== 'admin' && u.approved).length
+  const pending = users.filter((u) => !u.approved && u.role !== 'admin').length
 
-  const save = async (): Promise<void> => {
-    if (!editing) return
-    if (!editing.username.trim()) return toast('Kullanıcı adı zorunludur.', 'error')
-    if (!editing.id && !editing.password) return toast('Yeni kullanıcı için şifre girin.', 'error')
-    try {
-      await api('users:save', editing)
-      toast('Kullanıcı kaydedildi.', 'success')
-      setEditing(null)
-      load()
-    } catch (e) {
-      toast((e as Error).message, 'error')
-    }
-  }
   const remove = async (): Promise<void> => {
     if (!del) return
     try {
       await api('users:delete', del.id)
-      toast('Kullanıcı silindi.', 'success')
+      toast('Yönetici silindi.', 'success')
       setEditing(null)
       setDel(null)
       load()
@@ -320,43 +295,24 @@ function Users(): ReactNode {
       toast((e as Error).message, 'error')
     }
   }
-  const customerDetails = (customerId: number | null): ReactNode => {
-    const customer = customers.find((item) => item.id === customerId)
-    if (!customer) return '—'
-    const detail = [customer.code, customer.city].filter(Boolean).join(' · ')
-    const contact = [customer.contact, customer.phone, customer.email].filter(Boolean).join(' · ')
-    return (
-      <span title={[customer.name, detail, contact].filter(Boolean).join(' · ')}>
-        {customer.name}
-        {detail && <small className="small muted" style={{ display: 'block' }}>{detail}</small>}
-        {contact && <small className="small" style={{ display: 'block' }}>{contact}</small>}
-      </span>
-    )
-  }
 
   return (
     <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
       <div className="toolbar">
         <p className="muted small" style={{ margin: 0 }}>
-          Kayıtlı herkes burada listelenir. Rol, kullanıcının yetkilerini belirler; "Kayıt ol" ile gelen hesaplar siz onaylayana kadar giriş yapamaz.
+          Yönetici hesapları her şeyi görür ve düzenler. Bayilerin giriş hesapları ve onay bekleyen kayıtlar <button type="button" className="link" onClick={() => go('customers', pending ? CUSTOMERS_PENDING : null)}>Bayiler</button> ekranında, her bayinin kartının altındadır
+          {dealerLogins > 0 || pending > 0 ? ` (${dealerLogins} bayi girişi${pending ? `, ${pending} onay bekleyen` : ''}).` : '.'}
         </p>
         <span className="spacer" />
-        <button ref={addUserButtonRef} className="btn primary" onClick={() => setEditing({ username: '', display_name: '', role: 'bayi', perms: [], customer_id: null, password: '', active: 1 })}>
-          <Plus size={16} aria-hidden /> Yeni kullanıcı
+        <button ref={addUserButtonRef} className="btn primary" onClick={() => setEditing(emptyUser({ role: 'admin' }))}>
+          <Plus size={16} aria-hidden /> Yeni yönetici
         </button>
       </div>
-      {pending.length > 0 && (
-        <div className="toolbar" style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }} role="status">
-          <UserCheck size={16} aria-hidden /> <strong>{pending.length}</strong> yeni kayıt onayınızı bekliyor.
-        </div>
-      )}
       <table className="table">
         <thead>
           <tr>
             <th>Kullanıcı</th>
             <th>Ad</th>
-            <th>Rol / Yetki</th>
-            <th>Bayi</th>
             <th>Kayıt</th>
             <th>Durum</th>
             <th>
@@ -365,10 +321,11 @@ function Users(): ReactNode {
           </tr>
         </thead>
         <tbody>
-          {users.map((u) => (
+          {admins.map((u) => (
             <tr key={u.id}>
               <td className="mono">
                 {u.username}
+                {u.id === session?.user.id && <span className="small muted"> · siz</span>}
                 {u.id in revealed && (
                   <div className="row small" style={{ gap: 4, marginTop: 4 }}>
                     {revealed[u.id] ? (
@@ -389,19 +346,10 @@ function Users(): ReactNode {
                 )}
               </td>
               <td>{u.display_name}</td>
-              <td title={ROLE_HINT[u.role]}>{ROLE_LABEL[u.role]}</td>
-              <td>{customerDetails(u.customer_id)}</td>
               <td className="small muted nowrap">{u.created_at ? date(u.created_at) : '-'}</td>
-              <td>
-                {!u.approved ? <span className="badge low">Onay bekliyor</span> : u.active ? <span className="badge ok">Aktif</span> : <span className="badge neutral">Pasif</span>}
-              </td>
+              <td>{u.active ? <span className="badge ok">Aktif</span> : <span className="badge neutral">Pasif</span>}</td>
               <td>
                 <div className="row" style={{ gap: 4, justifyContent: 'flex-end' }}>
-                  {!u.approved && (
-                    <button className="btn primary sm" onClick={() => approve(u)} aria-label={`${u.username} kaydını onayla`}>
-                      <UserCheck size={14} aria-hidden /> Onayla
-                    </button>
-                  )}
                   <button
                     className="btn ghost icon sm"
                     aria-label={u.id in revealed ? `${u.username} şifresini gizle` : `${u.username} şifresini göster`}
@@ -420,96 +368,19 @@ function Users(): ReactNode {
         </tbody>
       </table>
       {editing && (
-        <Modal
-          open
-          title={editing.id ? `Kullanıcı düzenle – ${editing.username}` : 'Yeni kullanıcı'}
+        <UserEditorModal
+          initial={editing}
+          scope="admin"
+          canDelete={!!editing.id && editing.id !== session?.user.id}
           onClose={() => setEditing(null)}
-          footer={
-            <>
-              {editing.id && editing.id !== session?.user.id && (
-                <button className="btn danger" style={{ marginRight: 'auto' }} onClick={() => setDel(users.find((u) => u.id === editing.id) ?? null)}>
-                  Sil
-                </button>
-              )}
-              <button className="btn" onClick={() => setEditing(null)}>
-                Vazgeç
-              </button>
-              <button className="btn primary" onClick={save}>
-                Kaydet
-              </button>
-            </>
-          }
-        >
-          <form
-            className="grid g2"
-            onSubmit={(e) => {
-              e.preventDefault()
-              save()
-            }}
-          >
-            <Field label="Kullanıcı adı *">{(id) => <input id={id} className="input" autoComplete="off" value={editing.username} onChange={(e) => setEditing({ ...editing, username: e.target.value })} />}</Field>
-            <Field label="Görünen ad">{(id) => <input id={id} className="input" value={editing.display_name} onChange={(e) => setEditing({ ...editing, display_name: e.target.value })} />}</Field>
-            <Field label="Rol">
-              {(id) => (
-                <select id={id} className="select" value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value as UserRole })}>
-                  <option value="admin">{ROLE_LABEL.admin}</option>
-                  <option value="ara">{ROLE_LABEL.ara}</option>
-                  <option value="bayi">{ROLE_LABEL.bayi}</option>
-                </select>
-              )}
-            </Field>
-            <p className="muted small" style={{ gridColumn: 'span 2', margin: 0 }}>
-              {ROLE_HINT[editing.role]}
-            </p>
-            {editing.role !== 'admin' && (
-              <fieldset className="perm-set" style={{ gridColumn: 'span 2' }}>
-                <legend>Ek özellikler</legend>
-                {PERMS.map((perm) => {
-                  const inherent = ROLE_PERMS[editing.role].includes(perm) && !(perm === 'shelf' && restrictShelf)
-                  const checked = inherent || editing.perms.includes(perm)
-                  return (
-                    <label key={perm} className="check perm-check" title={PERM_INFO[perm].hint}>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        disabled={inherent}
-                        onChange={(e) =>
-                          setEditing({ ...editing, perms: e.target.checked ? [...editing.perms, perm] : editing.perms.filter((p) => p !== perm) })
-                        }
-                      />
-                      <span>
-                        {PERM_INFO[perm].label}
-                        {inherent && <span className="muted small"> · rolle gelir</span>}
-                        <small className="muted">{PERM_INFO[perm].hint}</small>
-                      </span>
-                    </label>
-                  )
-                })}
-              </fieldset>
-            )}
-            <Field label={editing.role === 'ara' ? 'Bağlı cari kart' : 'Cari kart'} hint={editing.role !== 'admin' ? 'Boş bırakılırsa kullanıcı için yeni bir cari kart açılır.' : undefined}>
-              {(id) => (
-                <select id={id} className="select" value={editing.customer_id ?? ''} disabled={editing.role === 'admin'} onChange={(e) => setEditing({ ...editing, customer_id: e.target.value ? Number(e.target.value) : null })}>
-                  <option value="">Yeni cari kart oluştur</option>
-                  {customers.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} · {c.code}{c.city ? ` · ${c.city}` : ''}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </Field>
-            <Field label={editing.id ? 'Yeni şifre (boş: değişmez)' : 'Şifre *'}>
-              {(id) => <input id={id} type="password" className="input" autoComplete="new-password" value={editing.password ?? ''} onChange={(e) => setEditing({ ...editing, password: e.target.value })} onKeyUp={(e) => setPasswordCapsLock(e.getModifierState('CapsLock'))} onBlur={() => setPasswordCapsLock(false)} />}
-            </Field>
-            {passwordCapsLock && <p className="muted small" role="status">Caps Lock açık.</p>}
-            <label className="check" style={{ alignSelf: 'end' }}>
-              <input type="checkbox" checked={!!editing.active} onChange={(e) => setEditing({ ...editing, active: e.target.checked ? 1 : 0 })} /> Aktif
-            </label>
-          </form>
-        </Modal>
+          onSaved={() => {
+            setEditing(null)
+            load()
+          }}
+          onDelete={() => setDel(users.find((u) => u.id === editing.id) ?? null)}
+        />
       )}
-      <Confirm open={!!del} title="Kullanıcıyı sil" text={`${del?.username} silinecek.`} danger confirmLabel="Sil" onCancel={() => setDel(null)} onConfirm={remove} />
+      <Confirm open={!!del} title="Yöneticiyi sil" text={`${del?.username} silinecek.`} danger confirmLabel="Sil" onCancel={() => setDel(null)} onConfirm={remove} />
     </div>
   )
 }

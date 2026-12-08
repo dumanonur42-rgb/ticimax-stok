@@ -4,6 +4,12 @@ Her sürüm `## <sürüm>` başlığı altında, kullanıcıya yönelik Türkçe
 Bu bölüm CI tarafından GitHub Release açıklamasına kopyalanır; uygulama içinde gösterilmez. Yalnızca yöneticiyi ilgilendiren maddeler
 `[yönetici]` ile başlar; bayilere gösterilmez. Bayiyi ilgilendiren madde yoksa bölüm boş kalır.
 
+## 1.0.46
+
+- [yönetici] Kullanıcılar ve Bayiler tek ekranda birleşti: her bayinin giriş hesapları kendi satırında ve bayi panelinde; onay bekleyen kayıtlar en üstte telefon/e-postasıyla.
+- [yönetici] Onay bekleyen kayıt, tanıdığınız bir bayinin çalışanıysa "Bayiye bağla" ile o bayinin kartına bağlanır; kayıt sırasında açılan boş kart silinir.
+- [yönetici] Ayarlar → Yöneticiler yalnızca yönetici hesaplarını gösterir.
+
 ## 1.0.45
 
 - Kayıt formuna telefon (zorunlu) ve e-posta alanları eklendi.
