@@ -266,10 +266,14 @@ function validateCredentials(username: string, password: string): string {
 }
 
 /** Self-service sign-up: a dealer account with its own company card, locked until an administrator approves it. */
-export async function signUp(input: { username: string; companyName: string; displayName: string; password: string }): Promise<void> {
+export async function signUp(input: { username: string; companyName: string; displayName: string; phone: string; email: string; password: string }): Promise<void> {
   const username = validateCredentials(input.username, input.password)
   const company = input.companyName.trim()
   if (company.length < 2) throw new Error('İşletme adı en az 2 karakter olmalı.')
+  const phone = input.phone.trim().replace(/\s+/g, ' ')
+  if (phone.replace(/\D/g, '').length < 10) throw new Error('Geçerli bir telefon numarası girin (en az 10 rakam).')
+  const email = input.email.trim()
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('E-posta adresi geçersiz.')
   const client = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { fetch: authFetch },
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'yamansa-b2b-signup' }
@@ -278,7 +282,7 @@ export async function signUp(input: { username: string; companyName: string; dis
     const { error } = await withTimeout(client.auth.signUp({
       email: await loginEmail(username),
       password: input.password,
-      options: { data: { username, display_name: input.displayName.trim() || company, company_name: company } }
+      options: { data: { username, display_name: input.displayName.trim() || company, company_name: company, phone: phone.slice(0, 40), email: email.slice(0, 120) } }
     }), 15_000)
     if (error) throw error
   } catch (error) {
