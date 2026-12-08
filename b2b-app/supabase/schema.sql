@@ -365,7 +365,7 @@ begin
     delete from customers c where c.id = t.customer_id
       and not exists (select 1 from orders where customer_id = c.id)
       and not exists (select 1 from profiles where customer_id = c.id)
-      and c.tax_no = '' and c.phone = '' and c.address = '';
+      and (not t.approved or (c.tax_no = '' and c.phone = '' and c.address = ''));
   end if;
 end $$;
 
