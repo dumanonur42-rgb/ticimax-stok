@@ -15,6 +15,8 @@ export function Login({ sessionNotice }: { sessionNotice: string }): ReactNode {
   const [username, setUsername] = useState('')
   const [displayName, setDisplayName] = useState('')
   const [companyName, setCompanyName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
   const [error, setError] = useState('')
@@ -48,7 +50,7 @@ export function Login({ sessionNotice }: { sessionNotice: string }): ReactNode {
         if (password.length < 6) throw new Error('Şifre en az 6 karakter olmalıdır.')
         if (!password2) throw new Error('Şifre tekrarını girin.')
         if (password !== password2) throw new Error('Şifreler birbiriyle eşleşmiyor.')
-        await api('auth:register', { username, display_name: displayName, company_name: companyName, password })
+        await api('auth:register', { username, display_name: displayName, company_name: companyName, phone, email, password })
         switchMode('login')
         setNotice('Kaydınız alındı. Bir yönetici bayi hesabınızı onayladığında giriş yapabilirsiniz.')
       }
@@ -92,6 +94,14 @@ export function Login({ sessionNotice }: { sessionNotice: string }): ReactNode {
                   {(id) => <input id={id} className="input" autoComplete="organization" value={companyName} onChange={(e) => setCompanyName(e.target.value)} required minLength={2} />}
                 </Field>
                 <Field label="Ad Soyad">{(id) => <input id={id} className="input" autoComplete="name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />}</Field>
+                <Field label="Telefon">
+                  {(id) => (
+                    <input id={id} className="input" type="tel" autoComplete="tel" placeholder="05xx xxx xx xx" value={phone} onChange={(e) => setPhone(e.target.value)} required maxLength={40} />
+                  )}
+                </Field>
+                <Field label="E-posta (isteğe bağlı)">
+                  {(id) => <input id={id} className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} />}
+                </Field>
               </>
             )}
             <Field label="Şifre">

@@ -54,7 +54,7 @@ import type {
 export interface ApiMap {
   'auth:login': [{ username: string; password: string }, Session]
   'auth:logout': [void, void]
-  'auth:register': [{ username: string; display_name: string; company_name: string; password: string }, void]
+  'auth:register': [{ username: string; display_name: string; company_name: string; phone: string; email: string; password: string }, void]
   'auth:session': [void, { session: Session | null; notice: string | null }]
   'auth:changePassword': [{ current: string; next: string }, void]
   'activity:log': [ActivityEvent, void]

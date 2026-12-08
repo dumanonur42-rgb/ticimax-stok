@@ -208,7 +208,12 @@ begin
   dname := coalesce(nullif(trim(new.raw_user_meta_data->>'display_name'), ''), uname);
   cname := coalesce(nullif(trim(new.raw_user_meta_data->>'company_name'), ''), dname);
   is_first := not exists (select 1 from profiles);
-  insert into customers (code, name, contact) values (next_customer_code(), cname, case when cname = dname then '' else dname end) returning id into cid;
+  insert into customers (code, name, contact, phone, email)
+  values (
+    next_customer_code(), cname, case when cname = dname then '' else dname end,
+    left(coalesce(trim(new.raw_user_meta_data->>'phone'), ''), 40),
+    left(coalesce(trim(new.raw_user_meta_data->>'email'), ''), 120)
+  ) returning id into cid;
   insert into profiles (id, username, display_name, role, customer_id, approved)
   values (new.id, uname, dname, case when is_first then 'admin' else 'bayi' end, cid, is_first);
   return new;

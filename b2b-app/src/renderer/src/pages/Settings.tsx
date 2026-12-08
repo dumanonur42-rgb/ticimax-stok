@@ -324,10 +324,12 @@ function Users(): ReactNode {
     const customer = customers.find((item) => item.id === customerId)
     if (!customer) return '—'
     const detail = [customer.code, customer.city].filter(Boolean).join(' · ')
+    const contact = [customer.contact, customer.phone, customer.email].filter(Boolean).join(' · ')
     return (
-      <span title={[customer.name, detail].filter(Boolean).join(' · ')}>
+      <span title={[customer.name, detail, contact].filter(Boolean).join(' · ')}>
         {customer.name}
         {detail && <small className="small muted" style={{ display: 'block' }}>{detail}</small>}
+        {contact && <small className="small" style={{ display: 'block' }}>{contact}</small>}
       </span>
     )
   }

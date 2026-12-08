@@ -200,16 +200,39 @@ export async function changePassword(username: string, current: string, next: st
 }
 
 /** Self-service sign-up: a dealer account with its own company card, locked until an administrator approves it. */
-export async function registerUser(input: { username: string; display_name: string; company_name: string; password: string }): Promise<void> {
+export function validatePhone(phone: string): string {
+  const p = phone.trim().replace(/\s+/g, ' ')
+  if (p.replace(/\D/g, '').length < 10) throw new Error('Geçerli bir telefon numarası girin (en az 10 rakam).')
+  if (p.length > 40) throw new Error('Telefon numarası çok uzun.')
+  return p
+}
+
+export function validateEmail(email: string): string {
+  const e = email.trim()
+  if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) throw new Error('E-posta adresi geçersiz.')
+  if (e.length > 120) throw new Error('E-posta adresi çok uzun.')
+  return e
+}
+
+export async function registerUser(input: {
+  username: string
+  display_name: string
+  company_name: string
+  phone: string
+  email: string
+  password: string
+}): Promise<void> {
   const username = validateUsername(input.username)
   validatePassword(input.password)
   const company = input.company_name.trim()
   if (company.length < 2) throw new Error('İşletme adı girilmelidir.')
   const display = input.display_name.trim() || company
+  const phone = validatePhone(input.phone)
+  const email = validateEmail(input.email)
   const r = await ephemeralCloud().auth.signUp({
     email: loginEmail(username),
     password: input.password,
-    options: { data: { username, display_name: display, company_name: company } }
+    options: { data: { username, display_name: display, company_name: company, phone, email } }
   })
   if (r.error) throw cloudError(r.error)
 }
