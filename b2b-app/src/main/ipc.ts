@@ -1,14 +1,48 @@
 import type { ApiArgs, ApiChannel, ApiResult, AppEvent } from '@shared/api'
+import { brandOrigin } from '@shared/identity'
 import { hasPerm } from '@shared/perms'
-import type { ActivityEvent, ActivityKind, ActivityListQuery, ActivityRow, ActivitySummary, ActivityPerson, ActivityPlatform, StockLogQuery, StockLogRow, TrafficRecentQuery, TrafficSummaryQuery, TrafficSite, TrafficSource, TrafficSummary, Order, Perm, Session } from '@shared/types'
+import type {
+  ActivityEvent,
+  ActivityKind,
+  ActivityListQuery,
+  ActivityPerson,
+  ActivityPersonInfo,
+  ActivityPlatform,
+  ActivityProfile,
+  ActivityRange,
+  ActivityRow,
+  Order,
+  Perm,
+  ProfileEvent,
+  ProfileProduct,
+  ProfileSession,
+  Session,
+  SiteActivityRow,
+  StockLogQuery,
+  StockLogRow,
+  TrafficLostProductRow,
+  TrafficJourneyQuery,
+  TrafficPageRow,
+  TrafficRecentQuery,
+  TrafficReferrerRow,
+  TrafficVisitorPage,
+  TrafficVisitorQuery,
+  TrafficSite,
+  TrafficSource,
+  TrafficSummary,
+  TrafficSummaryQuery,
+  UserRole,
+  Product
+} from '@shared/types'
 import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeTheme, net, shell } from 'electron'
 import { dirname, join } from 'node:path'
 import { discardFailedOps, flush, outboxCounts, setOutboxUser } from './cloud/outbox'
 import { cloud, getStoredValue, isTransientCloudError, SESSION_CACHE_STORAGE_KEY, setStoredValue } from './cloud/client'
+import type { ActivityLogRow } from './cloud/database.types'
 import { toUser } from './cloud/map'
 import { flushActivity, logActivity, setActivitySession } from './activity'
 import { onSettingsSync, onSyncEvent, pullProducts, setStoragePolicy, startRealtime, stopRealtime, syncStatus } from './cloud/sync'
-import { dbPath, deleteLocalDatabase, wipeProducts } from './db'
+import { dbPath, deleteLocalDatabase, normalize, wipeProducts } from './db'
 import { setBackgroundMode, startAdminNotifications, stopAdminNotifications } from './notify'
 import { deleteCustomer, getCustomer, listCustomers, saveCustomer, updateMyCompany } from './repo/customers'
 import { dashboardStats } from './repo/dashboard'
@@ -29,6 +63,7 @@ import {
   purgeAllProducts,
   quickEntry,
   saveProduct,
+  setPriceSource,
   searchProducts,
   similarProducts
 } from './repo/products'
@@ -114,14 +149,95 @@ function dateBoundary(value: string, end = false): string {
   return date.toISOString()
 }
 
+function activityDateBoundary(value: string, end = false): { value: string; exclusive: boolean } {
+  if (value.includes('T')) {
+    const instant = new Date(value)
+    if (Number.isNaN(instant.getTime())) throw new Error('Tarih filtresi geçersiz.')
+    return { value: instant.toISOString(), exclusive: true }
+  }
+  return { value: dateBoundary(value, end), exclusive: false }
+}
+
 const trafficSources = new Set<TrafficSource>(['all', 'app', 'yamansarulman', 'rulmansitesi', 'teknikkesici'])
 const trafficSites = new Set<TrafficSite>(['yamansarulman', 'rulmansitesi', 'teknikkesici'])
 
-async function resolvePeople(ids: Array<string | null>): Promise<Map<string, ActivityPerson>> {
+type ResolvedPerson = ActivityPersonInfo & { role: UserRole }
+
+function validateActivityRange(range: ActivityRange): { from: string; to: string } {
+  const from = new Date(range?.from ?? '')
+  const to = new Date(range?.to ?? '')
+  if (!Number.isFinite(from.getTime()) || !Number.isFinite(to.getTime()) || from >= to || to.getTime() - from.getTime() > 92 * 86_400_000) {
+    throw new Error('Hareket tarih aralığı geçersiz.')
+  }
+  return { from: from.toISOString(), to: to.toISOString() }
+}
+
+function validateTrafficRange(query: TrafficSummaryQuery): { from: string; to: string } {
+  if (!query || !trafficSources.has(query.source)) throw new Error('Geçersiz trafik kaynağı.')
+  const { from, to } = validateActivityRange(query)
+  if (query.source === 'app') throw new Error('Web trafik kaynağı seçilmelidir.')
+  return { from, to }
+}
+
+function activityQueryKey(value: string): string {
+  return value.toLocaleLowerCase('tr-TR').replace(/[\s.\-/_]+/g, '')
+}
+
+function profileProduct(product: Product | null | undefined): ProfileProduct | null {
+  if (!product) return null
+  return { id: product.id, sku: product.sku, brand: product.brand, name: product.name, stock: product.stock }
+}
+
+function resolveActivityProducts(rows: Array<{ product_id?: number | null; sku?: string | null; brand?: string | null }>): Array<ProfileProduct | null> {
+  const byId = new Map<number, ProfileProduct | null>()
+  for (const id of new Set(rows.map((row) => row.product_id).filter((value): value is number => value !== null && value !== undefined))) {
+    byId.set(id, profileProduct(getProduct(id)))
+  }
+  const unresolved = rows.filter((row) => row.product_id === null || row.product_id === undefined)
+  const candidates = productsBySkus([...new Set(unresolved.map((row) => row.sku?.trim() ?? '').filter(Boolean))])
+  const bySku = new Map<string, Product[]>()
+  for (const product of candidates) {
+    const key = normalize(product.sku)
+    const list = bySku.get(key) ?? []
+    list.push(product)
+    bySku.set(key, list)
+  }
+  return rows.map((row) => {
+    const identified = row.product_id == null ? null : byId.get(row.product_id) ?? null
+    if (identified) return identified
+    if (row.product_id != null) return null
+    const options = bySku.get(normalize(row.sku ?? '')) ?? []
+    const brand = normalize(brandOrigin(row.brand ?? '').base)
+    const matches = options.filter((product) => normalize(brandOrigin(product.brand).base) === brand)
+    return matches.length === 1 ? profileProduct(matches[0]) : null
+  })
+}
+
+function activitySearchResults(query: string, cache: Map<string, number | null>): number | null {
+  const trimmed = query.trim()
+  if (!trimmed) return null
+  const key = activityQueryKey(trimmed)
+  if (!cache.has(key)) cache.set(key, searchProducts({ q: trimmed, limit: 1 }).total)
+  return cache.get(key) ?? null
+}
+
+async function attachTrafficLabels(rows: SiteActivityRow[]): Promise<SiteActivityRow[]> {
+  const visitors = [...new Set(rows.map((row) => row.visitor))]
+  if (!visitors.length) return rows
+  const result = await cloud().from('visitor_labels').select('site,visitor,label,note').in('visitor', visitors)
+  if (result.error) throw result.error
+  const labels = new Map(result.data.map((row) => [`${row.site}:${row.visitor}`, row]))
+  return rows.map((row) => {
+    const label = labels.get(`${row.site}:${row.visitor}`)
+    return { ...row, label: label?.label ?? '', label_note: label?.note ?? '' }
+  })
+}
+
+async function resolvePeople(ids: Array<string | null>): Promise<Map<string, ResolvedPerson>> {
   const unique = [...new Set(ids.filter((id): id is string => !!id))]
-  const people = new Map<string, ActivityPerson>()
+  const people = new Map<string, ResolvedPerson>()
   if (!unique.length) return people
-  const profiles = await cloud().from('profiles').select('id,username,display_name,customer_id').in('id', unique)
+  const profiles = await cloud().from('profiles').select('id,username,display_name,role,customer_id').in('id', unique)
   if (profiles.error) throw profiles.error
   const customerIds = [...new Set(profiles.data.map((profile) => profile.customer_id).filter((id): id is number => id !== null))]
   const customers = customerIds.length
@@ -133,7 +249,8 @@ async function resolvePeople(ids: Array<string | null>): Promise<Map<string, Act
     people.set(profile.id, {
       display_name: profile.display_name || profile.username,
       username: profile.username,
-      company: profile.customer_id === null ? '' : companies.get(profile.customer_id) ?? ''
+      company: profile.customer_id === null ? '' : companies.get(profile.customer_id) ?? '',
+      role: profile.role
     })
   }
   return people
@@ -158,15 +275,18 @@ function requirePerm(perm: Perm): Session {
 }
 
 /** Shelf location is internal warehouse data; only accounts with the shelf ability see it. Prices are also stripped when hidden. */
-function sanitizeProducts<T extends { shelf: string; locations: import('@shared/types').ProductLocation[]; price?: number | null; list_price?: number | null; card_price?: number | null }>(items: T[]): T[] {
+function sanitizeProducts<T extends { shelf: string; locations: import('@shared/types').ProductLocation[]; price?: number | null; auto_price?: number | null; list_price?: number | null; card_price?: number | null; description?: string }>(items: T[]): T[] {
   const s = requireRole()
+  const settings = getSettings()
   const canSeeShelf = hasPerm(s.user, 'shelf')
-  const canSeePrices = getSettings().show_prices_to_dealers || hasPerm(s.user, 'prices')
-  if (canSeeShelf && canSeePrices) return items
+  const canSeePrices = settings.show_prices_to_dealers || hasPerm(s.user, 'prices')
+  const canSeeDescription = !settings.restrict_description || hasPerm(s.user, 'description')
+  if (canSeeShelf && canSeePrices && canSeeDescription) return items
   return items.map((p) => ({
     ...p,
     ...(canSeeShelf ? {} : { shelf: '', locations: [] }),
-    ...(canSeePrices ? {} : { price: null, list_price: null, card_price: null })
+    ...(canSeePrices ? {} : { price: null, auto_price: null, list_price: null, card_price: null }),
+    ...(canSeeDescription || p.description === undefined ? {} : { description: '' })
   }))
 }
 
@@ -408,60 +528,273 @@ export function registerIpc(): void {
     let query = cloud().from('activity_log').select('*')
     if (filters.userId) query = query.eq('user_id', filters.userId)
     if (filters.kind) query = query.eq('kind', filters.kind)
+    else if (filters.hideLogin) query = query.neq('kind', 'login')
     if (filters.platform) query = query.eq('platform', filters.platform)
-    if (filters.from) query = query.gte('at', dateBoundary(filters.from))
-    if (filters.to) query = query.lte('at', dateBoundary(filters.to, true))
+    if (filters.from) query = query.gte('at', activityDateBoundary(filters.from).value)
+    if (filters.to) {
+      const boundary = activityDateBoundary(filters.to, true)
+      query = boundary.exclusive ? query.lt('at', boundary.value) : query.lte('at', boundary.value)
+    }
     const text = filters.text?.trim().replace(/[%_,()]/g, ' ').trim()
-    if (text) query = query.or(`sku.ilike.%${text}%,query.ilike.%${text}%`)
+    if (text) query = query.or(`sku.ilike.%${text}%,query.ilike.%${text}%,brand.ilike.%${text}%`)
     const result = await query.order('at', { ascending: false }).order('id', { ascending: false }).range(offset, offset + limit - 1)
     if (result.error) throw result.error
     const people = await resolvePeople(result.data.map((row) => row.user_id))
-    const rows: ActivityRow[] = result.data.map((row) => ({
+    const products = resolveActivityProducts(result.data)
+    const searchCache = new Map<string, number | null>()
+    const rows: ActivityRow[] = result.data.map((row, index) => ({
       ...row,
-      person: people.get(row.user_id) ?? { display_name: 'Silinmiş kullanıcı', username: '', company: '' }
+      person: people.get(row.user_id) ?? { display_name: 'Silinmiş kullanıcı', username: '', company: '', role: 'bayi' },
+      product: row.kind === 'product_view' || row.kind === 'cart_add' ? products[index] : null,
+      results: row.kind === 'search' ? activitySearchResults(row.query, searchCache) : null
     }))
     return { rows, hasMore: rows.length === limit }
   })
-  handle('activity:summary', async (userId: string): Promise<ActivitySummary> => {
+  handle('activity:people', async (range: ActivityRange): Promise<ActivityPerson[]> => {
     requireAdmin()
-    const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()
-    const result = await cloud()
-      .from('activity_log')
-      .select('at,kind,platform,product_id,sku,brand,query')
-      .eq('user_id', userId)
-      .gte('at', since)
-      .order('at', { ascending: false })
-      .limit(3000)
-    if (result.error) throw result.error
-    let lastLogin: string | null = null
-    const kindCounts: Record<ActivityKind, number> = { login: 0, search: 0, product_view: 0, cart_add: 0, order: 0 }
-    const usedPlatforms = new Set<ActivityPlatform>()
-    const products = new Map<string, { product_id: number | null; sku: string; brand: string; views: number }>()
-    const terms = new Map<string, { query: string; searches: number }>()
-    for (const row of result.data) {
-      kindCounts[row.kind]++
-      usedPlatforms.add(row.platform)
-      if (row.kind === 'login' && !lastLogin) lastLogin = row.at
-      if (row.kind === 'product_view') {
-        const key = row.product_id === null ? `${row.sku}|${row.brand}` : String(row.product_id)
-        const item = products.get(key) ?? { product_id: row.product_id, sku: row.sku, brand: row.brand, views: 0 }
-        item.views++
-        products.set(key, item)
+    const { from, to } = validateActivityRange(range)
+    const rows: { user_id: string; kind: ActivityKind; platform: ActivityPlatform; at: string }[] = []
+    for (let offset = 0; offset < 20_000; offset += 1000) {
+      const result = await cloud().from('activity_log').select('user_id,kind,platform,at')
+        .gte('at', from).lt('at', to)
+        .order('at', { ascending: false }).order('id', { ascending: false })
+        .range(offset, offset + 999)
+      if (result.error) throw result.error
+      rows.push(...result.data)
+      if (result.data.length < 1000) break
+    }
+    const totals = new Map<string, {
+      lastAt: string
+      platforms: Set<ActivityPlatform>
+      events: number
+      searches: number
+      productViews: number
+      cartAdds: number
+      orders: number
+    }>()
+    for (const row of rows) {
+      const value = totals.get(row.user_id) ?? {
+        lastAt: row.at,
+        platforms: new Set<ActivityPlatform>(),
+        events: 0,
+        searches: 0,
+        productViews: 0,
+        cartAdds: 0,
+        orders: 0
       }
-      if (row.kind === 'search' && row.query.trim()) {
-        const key = row.query.trim().toLocaleLowerCase('tr-TR')
-        const item = terms.get(key) ?? { query: row.query.trim(), searches: 0 }
-        item.searches++
-        terms.set(key, item)
+      if (row.at > value.lastAt) value.lastAt = row.at
+      value.platforms.add(row.platform)
+      value.events += 1
+      if (row.kind === 'search') value.searches += 1
+      if (row.kind === 'product_view') value.productViews += 1
+      if (row.kind === 'cart_add') value.cartAdds += 1
+      if (row.kind === 'order') value.orders += 1
+      totals.set(row.user_id, value)
+    }
+    const people = await resolvePeople([...totals.keys()])
+    return [...totals].flatMap(([userId, total]) => {
+      const person = people.get(userId)
+      return person ? [{
+        user_id: userId,
+        display_name: person.display_name,
+        username: person.username,
+        company: person.company,
+        role: person.role,
+        lastAt: total.lastAt,
+        platforms: [...total.platforms],
+        events: total.events,
+        searches: total.searches,
+        productViews: total.productViews,
+        cartAdds: total.cartAdds,
+        orders: total.orders
+      }] : []
+    }).sort((a, b) => b.lastAt.localeCompare(a.lastAt) || a.display_name.localeCompare(b.display_name, 'tr'))
+  })
+  handle('activity:profile', async ({ userId, ...range }: { userId: string } & ActivityRange): Promise<ActivityProfile> => {
+    requireAdmin()
+    if (typeof userId !== 'string' || !userId.trim()) throw new Error('Kullanıcı seçilmelidir.')
+    const { from, to } = validateActivityRange(range)
+    const resolved = (await resolvePeople([userId])).get(userId)
+    if (!resolved) throw new Error('Kullanıcı bulunamadı.')
+    const fetched: ActivityLogRow[] = []
+    let truncated = false
+    for (let offset = 0; offset <= 5000; offset += 1000) {
+      const pageSize = offset === 5000 ? 1 : 1000
+      const result = await cloud().from('activity_log').select('*')
+        .eq('user_id', userId).gte('at', from).lt('at', to)
+        .order('at', { ascending: false }).order('id', { ascending: false })
+        .range(offset, offset + pageSize - 1)
+      if (result.error) throw result.error
+      if (offset === 5000) {
+        truncated = result.data.length > 0
+        break
+      }
+      fetched.push(...result.data)
+      if (result.data.length < pageSize) break
+    }
+    const rows = fetched.slice(0, 5000).reverse()
+    let firstActivity = rows[0]?.at ?? null
+    let lastLogin = [...rows].reverse().find((row) => row.kind === 'login')?.at ?? null
+    if (truncated) {
+      const first = await cloud().from('activity_log').select('at')
+        .eq('user_id', userId).gte('at', from).lt('at', to)
+        .order('at', { ascending: true }).order('id', { ascending: true }).limit(1).maybeSingle()
+      if (first.error) throw first.error
+      firstActivity = first.data?.at ?? firstActivity
+      if (!lastLogin) {
+        const login = await cloud().from('activity_log').select('at')
+          .eq('user_id', userId).eq('kind', 'login').gte('at', from).lt('at', to)
+          .order('at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle()
+        if (login.error) throw login.error
+        lastLogin = login.data?.at ?? null
       }
     }
+    const productRows = rows.filter((row) => row.kind === 'product_view' || row.kind === 'cart_add')
+    const localProducts = resolveActivityProducts(productRows)
+    const productByEventId = new Map(productRows.map((row, index) => [row.id, localProducts[index]]))
+    const searchCache = new Map<string, number | null>()
+    const events: ProfileEvent[] = rows.map((row) => ({
+      id: row.id,
+      at: row.at,
+      kind: row.kind,
+      platform: row.platform,
+      sku: row.sku,
+      brand: row.brand,
+      query: row.query,
+      qty: row.qty,
+      order_id: row.order_id,
+      order_no: typeof row.detail?.order_no === 'string' || typeof row.detail?.order_no === 'number' ? String(row.detail.order_no) : null,
+      restored: row.detail?.restored === true,
+      product: productByEventId.get(row.id) ?? null,
+      results: row.kind === 'search' ? activitySearchResults(row.query, searchCache) : null
+    }))
+    const sessionsAscending: ProfileSession[] = []
+    for (const event of events) {
+      const previous = sessionsAscending.at(-1)
+      const gap = previous ? new Date(event.at).getTime() - new Date(previous.end).getTime() : Infinity
+      if (!previous || gap > 30 * 60_000 || previous.platform !== event.platform) {
+        sessionsAscending.push({ start: event.at, end: event.at, platform: event.platform, events: [event] })
+      } else {
+        previous.end = event.at
+        previous.events.push(event)
+      }
+    }
+    const searches = new Map<string, { query: string; count: number; results: number | null; lastAt: string; viewedAfter: boolean }>()
+    for (const event of events) {
+      if (event.kind !== 'search' || !event.query.trim()) continue
+      const key = activityQueryKey(event.query)
+      const item = searches.get(key) ?? { query: event.query.trim(), count: 0, results: event.results, lastAt: event.at, viewedAfter: false }
+      item.count += 1
+      if (event.at >= item.lastAt) {
+        item.query = event.query.trim()
+        item.results = event.results
+        item.lastAt = event.at
+      }
+      searches.set(key, item)
+    }
+    for (const session of sessionsAscending) {
+      let viewedAfter = false
+      for (let index = session.events.length - 1; index >= 0; index -= 1) {
+        const event = session.events[index]
+        if (event.kind === 'product_view') viewedAfter = true
+        else if (event.kind === 'search' && event.query.trim() && viewedAfter) {
+          const item = searches.get(activityQueryKey(event.query))
+          if (item) item.viewedAfter = true
+        }
+      }
+    }
+    const orderIds = [...new Set(events.filter((event) => event.kind === 'order' && event.order_id !== null).map((event) => event.order_id as number))]
+    const orderedIds = new Set<number>()
+    const orderedSkus = new Set<string>()
+    for (let offset = 0; offset < orderIds.length; offset += 500) {
+      const result = await cloud().from('order_items').select('product_id,sku').in('order_id', orderIds.slice(offset, offset + 500))
+      if (result.error) throw result.error
+      for (const item of result.data) {
+        if (item.product_id !== null) orderedIds.add(item.product_id)
+        else if (item.sku) orderedSkus.add(normalize(item.sku))
+      }
+    }
+    const productTotals = new Map<string, {
+      key: string
+      product: ProfileProduct | null
+      sku: string
+      brand: string
+      views: number
+      cartAdds: number
+      cartQty: number
+      ordered: boolean
+      lastAt: string
+      productId: number | null
+    }>()
+    for (const event of events) {
+      if (event.kind !== 'product_view' && event.kind !== 'cart_add') continue
+      const key = event.product ? `id:${event.product.id}` : `sku:${normalize(event.sku)}|${normalize(event.brand)}`
+      const item = productTotals.get(key) ?? {
+        key,
+        product: event.product,
+        sku: event.product?.sku || event.sku,
+        brand: event.product?.brand || event.brand,
+        views: 0,
+        cartAdds: 0,
+        cartQty: 0,
+        ordered: false,
+        lastAt: event.at,
+        productId: event.product?.id ?? null
+      }
+      if (event.kind === 'product_view') item.views += 1
+      else {
+        item.cartAdds += 1
+        item.cartQty += event.qty ?? 1
+      }
+      if (event.at > item.lastAt) item.lastAt = event.at
+      productTotals.set(key, item)
+    }
+    for (const item of productTotals.values()) {
+      item.ordered = (item.productId !== null && orderedIds.has(item.productId)) || (!!item.sku && orderedSkus.has(normalize(item.sku)))
+    }
+    const platformCounts = new Map<ActivityPlatform, number>()
+    for (const event of events) platformCounts.set(event.platform, (platformCounts.get(event.platform) ?? 0) + 1)
+    const activeDays = new Set(events.map((event) => new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Istanbul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date(event.at))))
+    const heat = Array.from({ length: 7 }, () => Array<number>(24).fill(0))
+    const weekdays = new Map([['Mon', 0], ['Tue', 1], ['Wed', 2], ['Thu', 3], ['Fri', 4], ['Sat', 5], ['Sun', 6]])
+    const istanbulTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', hourCycle: 'h23' })
+    for (const event of events) {
+      const parts = Object.fromEntries(istanbulTime.formatToParts(new Date(event.at)).map((part) => [part.type, part.value]))
+      const day = weekdays.get(parts.weekday)
+      const hour = Number(parts.hour)
+      if (day !== undefined && Number.isInteger(hour) && hour >= 0 && hour < 24) heat[day][hour] += 1
+    }
+    const orderCount = new Set(events.filter((event) => event.kind === 'order').map((event) => event.order_id === null ? `event:${event.id}` : `order:${event.order_id}`)).size
+    const viewedKeys = new Set(events.filter((event) => event.kind === 'product_view').map((event) =>
+      event.product ? `id:${event.product.id}` : `sku:${normalize(event.sku)}|${normalize(event.brand)}`
+    ))
     return {
+      person: { user_id: userId, display_name: resolved.display_name, username: resolved.username, company: resolved.company, role: resolved.role },
+      firstActivity,
+      lastActivity: rows.at(-1)?.at ?? null,
       lastLogin,
-      lastActivity: result.data[0]?.at ?? null,
-      kindCounts,
-      platforms: [...usedPlatforms],
-      topViewedProducts: [...products.values()].sort((a, b) => b.views - a.views).slice(0, 5),
-      topSearchTerms: [...terms.values()].sort((a, b) => b.searches - a.searches).slice(0, 5)
+      truncated,
+      totals: {
+        sessions: sessionsAscending.length,
+        activeDays: activeDays.size,
+        searches: events.filter((event) => event.kind === 'search').length,
+        zeroSearches: events.filter((event) => event.kind === 'search' && event.results === 0).length,
+        productViews: events.filter((event) => event.kind === 'product_view').length,
+        uniqueProducts: viewedKeys.size,
+        cartAdds: events.filter((event) => event.kind === 'cart_add').length,
+        cartQty: events.filter((event) => event.kind === 'cart_add').reduce((sum, event) => sum + (event.qty ?? 1), 0),
+        orders: orderCount
+      },
+      platforms: [...platformCounts].map(([platform, count]) => ({ platform, events: count })).sort((a, b) => b.events - a.events),
+      sessions: sessionsAscending.reverse(),
+      products: [...productTotals.values()].map(({ productId: _productId, ...item }) => item).sort((a, b) => b.lastAt.localeCompare(a.lastAt)),
+      searches: [...searches.values()].sort((a, b) => b.lastAt.localeCompare(a.lastAt)),
+      heat
     }
   })
   handle('traffic:summary', async (query: TrafficSummaryQuery): Promise<TrafficSummary> => {
@@ -480,6 +813,122 @@ export function registerIpc(): void {
     if (result.error) throw result.error
     return result.data as unknown as TrafficSummary
   })
+  handle('traffic:pages', async (query: TrafficSummaryQuery): Promise<TrafficPageRow[]> => {
+    requireAdmin()
+    const { from, to } = validateTrafficRange(query)
+    const result = await cloud().rpc('traffic_pages', {
+      p_source: query.source,
+      p_from: from,
+      p_to: to
+    })
+    if (result.error) throw result.error
+    return result.data ?? []
+  })
+  handle('traffic:visitors', async (query: TrafficVisitorQuery): Promise<TrafficVisitorPage> => {
+    requireAdmin()
+    const { from, to } = validateTrafficRange(query)
+    if (!['recent', 'hot', 'active', 'cart', 'abandoned'].includes(query.sort)) throw new Error('Ziyaretçi sıralaması geçersiz.')
+    const search = typeof query.search === 'string' ? query.search.trim().replace(/[%_\\]/g, '').slice(0, 60) : ''
+    const offset = Number.isSafeInteger(query.offset) ? Math.max(0, Math.min(1_000_000, query.offset ?? 0)) : 0
+    const result = await cloud().rpc('traffic_visitors', {
+      p_source: query.source,
+      p_from: from,
+      p_to: to,
+      p_sort: query.sort,
+      p_search: search,
+      p_offset: offset
+    })
+    if (result.error) throw result.error
+    const rows = result.data ?? []
+    return { rows, hasMore: rows.length === 100 }
+  })
+  handle('traffic:label', async (input: { site: TrafficSite; visitor: string; label: string; note: string }): Promise<void> => {
+    const admin = requireAdmin()
+    if (!input || !trafficSites.has(input.site) || typeof input.visitor !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(input.visitor)) {
+      throw new Error('Ziyaretçi bilgisi geçersiz.')
+    }
+    if (typeof input.label !== 'string' || typeof input.note !== 'string') throw new Error('Etiket bilgisi geçersiz.')
+    const label = input.label.trim()
+    const note = input.note.trim()
+    if (label.length > 80 || note.length > 500) throw new Error('Etiket veya not izin verilen uzunluğu aşıyor.')
+    if (!label && !note) {
+      const result = await cloud().from('visitor_labels').delete().eq('site', input.site).eq('visitor', input.visitor)
+      if (result.error) throw result.error
+      return
+    }
+    const result = await cloud().from('visitor_labels').upsert({
+      site: input.site,
+      visitor: input.visitor,
+      label,
+      note,
+      updated_at: new Date().toISOString(),
+      updated_by: admin.user.id
+    }, { onConflict: 'site,visitor' })
+    if (result.error) throw result.error
+  })
+  handle('traffic:referrers', async (query: TrafficSummaryQuery): Promise<TrafficReferrerRow[]> => {
+    requireAdmin()
+    const { from, to } = validateTrafficRange(query)
+    const result = await cloud().rpc('traffic_referrers', {
+      p_source: query.source,
+      p_from: from,
+      p_to: to
+    })
+    if (result.error) throw result.error
+    return result.data ?? []
+  })
+  handle('traffic:lostProducts', async (query: TrafficSummaryQuery): Promise<TrafficLostProductRow[]> => {
+    requireAdmin()
+    const { from, to } = validateTrafficRange(query)
+    const result = await cloud().rpc('traffic_lost_products', {
+      p_source: query.source,
+      p_from: from,
+      p_to: to
+    })
+    if (result.error) throw result.error
+    return result.data ?? []
+  })
+  handle('traffic:journey', async (query: TrafficJourneyQuery): Promise<{ rows: SiteActivityRow[]; truncated: boolean }> => {
+    requireAdmin()
+    if (!query || (query.site !== undefined && !trafficSites.has(query.site))) throw new Error('Geçersiz site.')
+    const visitor = query.visitor?.trim()
+    const org = query.org?.trim()
+    if (!visitor && !org) throw new Error('Ziyaretçi veya şirket seçilmelidir.')
+    if (visitor && !/^[A-Za-z0-9_-]{8,64}$/.test(visitor)) throw new Error('Ziyaretçi bilgisi geçersiz.')
+    if (org && org.length > 255) throw new Error('Şirket bilgisi geçersiz.')
+    const { from, to } = validateActivityRange(query)
+    const fetched: SiteActivityRow[] = []
+    let truncated = false
+    for (let offset = 0; offset <= 2000; offset += 1000) {
+      const pageSize = offset === 2000 ? 1 : 1000
+      let activityQuery = cloud().from('site_activity').select('*').gte('at', from).lt('at', to)
+      if (query.site) activityQuery = activityQuery.eq('site', query.site)
+      if (visitor) activityQuery = activityQuery.eq('visitor', visitor)
+      if (org) activityQuery = activityQuery.eq('org', org)
+      const result = await activityQuery
+        .order('at', { ascending: false }).order('id', { ascending: false })
+        .range(offset, offset + pageSize - 1)
+      if (result.error) throw result.error
+      if (offset === 2000) {
+        truncated = result.data.length > 0
+        break
+      }
+      fetched.push(...result.data)
+      if (result.data.length < pageSize) break
+    }
+    const ascending = fetched.slice(0, 2000).reverse()
+    const rows: SiteActivityRow[] = []
+    const previousByKey = new Map<string, number>()
+    for (const row of ascending) {
+      const key = [row.visitor, row.kind, row.path, row.sku, row.query].join('\u0000')
+      const at = new Date(row.at).getTime()
+      const previous = previousByKey.get(key)
+      if (previous !== undefined && at - previous <= 2000) continue
+      rows.push(row)
+      previousByKey.set(key, at)
+    }
+    return { rows: await attachTrafficLabels(rows), truncated }
+  })
   handle('traffic:recent', async (query: TrafficRecentQuery) => {
     requireAdmin()
     if (!query || (query.site !== undefined && !trafficSites.has(query.site))) throw new Error('Geçersiz site.')
@@ -488,10 +937,16 @@ export function registerIpc(): void {
     if (query.site) activityQuery = activityQuery.eq('site', query.site)
     if (query.city) activityQuery = activityQuery.eq('city', query.city)
     if (query.org) activityQuery = activityQuery.eq('org', query.org)
+    if (query.path?.trim()) activityQuery = activityQuery.eq('path', query.path.trim().slice(0, 300))
+    if (query.visitor?.trim()) {
+      const visitor = query.visitor.trim()
+      if (!/^[A-Za-z0-9_-]{8,64}$/.test(visitor)) throw new Error('Ziyaretçi bilgisi geçersiz.')
+      activityQuery = activityQuery.eq('visitor', visitor)
+    }
     const result = await activityQuery
       .order('at', { ascending: false }).order('id', { ascending: false }).range(offset, offset + 49)
     if (result.error) throw result.error
-    return { rows: result.data, hasMore: result.data.length === 50 }
+    return { rows: await attachTrafficLabels(result.data), hasMore: result.data.length === 50 }
   })
   handle('stock:log', async (filters: StockLogQuery) => {
     requireAdmin()
@@ -555,6 +1010,11 @@ export function registerIpc(): void {
     const r = await saveProduct(p)
     broadcast('products:changed')
     return r
+  })
+  handle('products:priceSource', async ({ id, source }) => {
+    requireRole('admin')
+    await setPriceSource(id, source)
+    broadcast('products:changed')
   })
   handle('products:delete', async (id) => {
     requireRole('admin')

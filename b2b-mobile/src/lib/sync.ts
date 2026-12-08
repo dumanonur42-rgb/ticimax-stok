@@ -1,6 +1,6 @@
 import type { Product } from '@shared/types'
 import type { ProductRow } from '@desktopDatabase'
-import { hasPerm } from '@shared/perms'
+import { configurePermRestrictions, hasPerm } from '@shared/perms'
 import { getState, putProducts, readProducts, removeProducts, replaceProducts, setState } from './idb'
 import { loadSettings, supabase } from './cloud'
 import { useApp } from '../store/app'
@@ -8,15 +8,17 @@ import { catalogRequest, CatalogSyncAbortedError } from './catalogRequest'
 import { catalogStorage } from './catalogStorage'
 
 const PAGE_SIZE = 1000
+const PRODUCT_CACHE_VERSION = '2'
 const PRODUCT_COLUMNS = [
   'id', 'sku', 'name', 'brand', 'category', 'type', 'seal', 'd_inner', 'd_outer', 'width',
-  'stock', 'unit', 'price', 'currency', 'list_price', 'card_price', 'min_order', 'shelf', 'locations',
+  'stock', 'unit', 'price', 'auto_price', 'auto_price_source', 'auto_price_at', 'price_source', 'currency', 'list_price', 'card_price', 'min_order', 'shelf', 'locations',
   'box', 'barcode', 'description', 'equivalents', 'active', 'deleted', 'updated_at'
 ].join(',')
 
 interface ProductStoragePolicy {
   canSeeShelf: boolean
   hidePrices: boolean
+  canSeeDescription: boolean
   signature: string
 }
 
@@ -28,16 +30,21 @@ let realtimeTimer: ReturnType<typeof setTimeout> | null = null
 function storagePolicy(): ProductStoragePolicy {
   const user = useApp.getState().session?.user
   const settings = useApp.getState().settings
-  const canSeeShelf = user?.role === 'admin' || user?.role === 'ara' || hasPerm(user, 'shelf')
+  configurePermRestrictions(settings)
+  const canSeeShelf = hasPerm(user, 'shelf')
   const canSeePrices = user?.role === 'admin' ||
     settings.show_prices_to_dealers !== false ||
     hasPerm(user, 'prices')
   return {
     canSeeShelf,
+    canSeeDescription: !settings.restrict_description || hasPerm(user, 'description'),
     hidePrices: !!user && user.role !== 'admin' && !canSeePrices,
     signature: JSON.stringify({
       role: user?.role ?? null,
       shelf: canSeeShelf,
+      description: !settings.restrict_description || hasPerm(user, 'description'),
+      restrictShelf: !!settings.restrict_shelf,
+      restrictDescription: !!settings.restrict_description,
       prices: hasPerm(user, 'prices'),
       showPricesToDealers: settings.show_prices_to_dealers !== false
     })
@@ -58,7 +65,11 @@ function toProduct(row: ProductRow, policy: ProductStoragePolicy): Product {
     width: row.width == null ? null : Number(row.width),
     stock: Number(row.stock),
     unit: row.unit,
-    price: policy.hidePrices ? null : Number(row.price),
+    price: policy.hidePrices || row.price == null ? null : Number(row.price),
+    auto_price: policy.hidePrices || row.auto_price == null ? null : Number(row.auto_price),
+    auto_price_source: row.auto_price_source ?? '',
+    auto_price_at: row.auto_price_at ?? '',
+    price_source: row.price_source ?? 'default',
     currency: row.currency,
     list_price: policy.hidePrices || row.list_price == null ? null : Number(row.list_price),
     card_price: policy.hidePrices || row.card_price == null ? null : Number(row.card_price),
@@ -68,7 +79,7 @@ function toProduct(row: ProductRow, policy: ProductStoragePolicy): Product {
     box: row.box,
     barcode: row.barcode,
     image: '',
-    description: row.description,
+    description: policy.canSeeDescription ? row.description : '',
     equivalents: row.equivalents,
     active: row.active ? 1 : 0,
     updated_at: row.updated_at
@@ -97,14 +108,15 @@ async function pull(signal: AbortSignal): Promise<{ products: Product[]; changed
   useApp.getState().setSettings(await catalogRequest(requestSignal => loadSettings(requestSignal), signal))
   const currentGeneration = await generation(signal)
   const policy = storagePolicy()
-  const [storedGeneration, storedTime, storedPolicy] = await catalogStorage(() => Promise.all([
+  const [storedGeneration, storedTime, storedPolicy, storedCacheVersion] = await catalogStorage(() => Promise.all([
     getState('catalog_generation'),
     getState('products_cursor_time'),
-    getState('product_storage_policy')
+    getState('product_storage_policy'),
+    getState('product_cache_version')
   ]))
   const policyChanged = storedPolicy !== policy.signature
   assertActive(signal)
-  const full = !storedTime || storedGeneration !== currentGeneration || policyChanged
+  const full = !storedTime || storedGeneration !== currentGeneration || policyChanged || storedCacheVersion !== PRODUCT_CACHE_VERSION
   let changed = 0
 
   if (full) {
@@ -133,7 +145,8 @@ async function pull(signal: AbortSignal): Promise<{ products: Product[]; changed
       setState('products_cursor_time', cursor.time),
       setState('products_cursor_id', String(cursor.id)),
       setState('catalog_generation', currentGeneration),
-      setState('product_storage_policy', policy.signature)
+      setState('product_storage_policy', policy.signature),
+      setState('product_cache_version', PRODUCT_CACHE_VERSION)
     ]))
     changed = Math.max(1, products.length)
   } else {

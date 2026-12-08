@@ -1,12 +1,12 @@
-import { parseSiteOrigin, type Site } from './origin.ts'
+import { normalizeReferrerSource, parseSiteOrigin, type Site } from './origin.ts'
 
-type Kind = 'visit' | 'search' | 'product_view' | 'cart_add' | 'order'
+type Kind = 'visit' | 'page' | 'search' | 'product_view' | 'cart_add' | 'order'
 type Device = '' | 'mobile' | 'tablet' | 'desktop'
 type EventInput = { k: unknown; t: unknown; s?: unknown; n?: unknown; p?: unknown; q?: unknown; c?: unknown; x?: unknown }
 type DenoRuntime = { env: { get(name: string): string | undefined }; serve(handler: (request: Request) => Response | Promise<Response>): void }
 
 const runtime = (globalThis as unknown as { Deno: DenoRuntime }).Deno
-const kinds = new Set<Kind>(['visit', 'search', 'product_view', 'cart_add', 'order'])
+const kinds = new Set<Kind>(['visit', 'page', 'search', 'product_view', 'cart_add', 'order'])
 const rate = new Map<string, { start: number; count: number }>()
 const windowMs = 600_000
 
@@ -84,7 +84,7 @@ runtime.serve(async (request) => {
     const input = JSON.parse(text) as { v?: unknown; d?: unknown; r?: unknown; e?: unknown }
     if (typeof input.v !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(input.v) || !Array.isArray(input.e)) return response(204, origin)
     const device: Device = input.d === 'mobile' || input.d === 'tablet' || input.d === 'desktop' ? input.d : ''
-    const referrer = parseSiteOrigin(clean(input.r, 255), true)?.site ?? ''
+    const referrer = normalizeReferrerSource(clean(input.r, 255))
     const now = Date.now()
     const visitorIp = request.headers.get('cf-connecting-ip') || (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim()
     const accepted = limit(visitorIp || 'unknown', Math.min(input.e.length, 25), now)

@@ -67,8 +67,13 @@ export async function checkAndroidUpdate(): Promise<AndroidUpdate | null> {
     throw new Error('Invalid Android update manifest')
   }
   localStorage.setItem(LAST_ANDROID_APK_URL, latest.apkUrl)
+  const native = await CapacitorApp.getInfo()
+  const nativeBuild = /^\d+$/.test(native.build) ? Number(native.build) : null
+  const updateAvailable = nativeBuild === null
+    ? compareVersions(latest.version, native.version || APP_VERSION) > 0
+    : latest.versionCode > nativeBuild
   localStorage.setItem(CHANNEL_CHECK_CACHE, String(Date.now()))
-  return compareVersions(latest.version, APP_VERSION) > 0
+  return updateAvailable
     ? { version: latest.version, url: latest.apkUrl, notes: '' }
     : null
 }

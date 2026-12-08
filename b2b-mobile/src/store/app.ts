@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import { boxIdentity, normalize } from '@shared/identity'
 import type { Customer, PaymentType, Product, Settings, Session } from '@shared/types'
 import { cachedShowPricesToDealers, DEFAULT_SETTINGS } from '../lib/defaults'
+import { applyPricePolicy } from '../lib/catalogPricing'
 import type { DimensionFilters } from '../lib/search'
 import { CART_STORAGE_KEY, secureStorage } from '../lib/secureStorage'
 import { dismissIOSKeyboard } from '../lib/iosKeyboard'
@@ -146,6 +147,7 @@ interface AppState {
   setSelectedOrderId: (id: number | null) => void
 }
 
+
 export const useApp = create<AppState>((set) => ({
   tab: 'home',
   themePreference: readThemePreference(),
@@ -169,9 +171,9 @@ export const useApp = create<AppState>((set) => ({
     set({ themePreference })
   },
   setSession: (session) => set({ session }),
-  setSettings: (settings) => set({ settings }),
+  setSettings: (settings) => set((state) => ({ settings, products: applyPricePolicy(state.products, settings) })),
   setCustomers: (customers) => set({ customers }),
-  setProducts: (products) => set({ products }),
+  setProducts: (products) => set((state) => ({ products: applyPricePolicy(products, state.settings) })),
   setCatalogFilters: (catalogBrands, catalogDimensions) => set({ catalogBrands, catalogDimensions }),
   setOnline: (online) => set({ online }),
   setSyncBusy: (syncBusy) => set({ syncBusy }),

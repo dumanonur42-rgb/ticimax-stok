@@ -10,11 +10,12 @@ const js = ts.transpileModule(source.replace(/^import .*\n/gm, ''), {
 }).outputText
 for (const platform of ['ios', 'web', 'android']) {
   let calls = 0
-  let manifest = { version: '1.0.9', versionCode: 10, apkUrl: 'https://github.com/dumanonur42-rgb/ticimax-stok/releases/download/test/app.apk', sha256: 'a'.repeat(64) }
+  let manifest = { version: '1.0.11', versionCode: 12, apkUrl: 'https://github.com/dumanonur42-rgb/ticimax-stok/releases/download/b2b-android-v1.0.11/app.apk', sha256: 'a'.repeat(64) }
   const api = {}
   const context = vm.createContext({
-    exports: api, __APP_VERSION__: '1.0.8', console, Date, AbortController, setTimeout, clearTimeout,
+    exports: api, __APP_VERSION__: '1.0.12', console, Date, AbortController, setTimeout, clearTimeout,
     Capacitor: { getPlatform: () => platform },
+    CapacitorApp: { getInfo: async () => ({ version: '1.0.10', build: '11' }) },
     localStorage: { getItem: () => null, setItem: () => {} },
     navigator: { onLine: true },
     fetch: async () => { calls++; return { ok: true, json: async () => manifest } },
@@ -25,8 +26,8 @@ for (const platform of ['ios', 'web', 'android']) {
   vm.runInContext(ts.transpileModule(network.replace(/^export /gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context)
   vm.runInContext(js, context)
   if (platform === 'android') {
-    assert.equal((await api.checkAndroidUpdate()).version, '1.0.9')
-    manifest = { ...manifest, version: '1.0.8' }
+    assert.equal((await api.checkAndroidUpdate()).version, '1.0.11', 'A newer native APK is offered despite a newer live web bundle')
+    manifest = { ...manifest, version: '1.0.10', versionCode: 11 }
     assert.equal(await api.checkAndroidUpdate(), null)
     manifest = {}
     await assert.rejects(api.checkAndroidUpdate(), /Invalid Android update manifest/)
