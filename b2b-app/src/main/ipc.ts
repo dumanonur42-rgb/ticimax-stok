@@ -39,7 +39,7 @@ import { dirname, join } from 'node:path'
 import { discardFailedOps, flush, outboxCounts, setOutboxUser } from './cloud/outbox'
 import { cloud, getStoredValue, isTransientCloudError, SESSION_CACHE_STORAGE_KEY, setStoredValue } from './cloud/client'
 import type { ActivityLogRow } from './cloud/database.types'
-import { toUser } from './cloud/map'
+import { toUser, toCustomer } from './cloud/map'
 import { flushActivity, logActivity, setActivitySession } from './activity'
 import { onSettingsSync, onSyncEvent, pullProducts, setStoragePolicy, startRealtime, stopRealtime, syncStatus } from './cloud/sync'
 import { dbPath, deleteLocalDatabase, normalize, wipeProducts } from './db'
@@ -318,7 +318,14 @@ async function refreshSessionProfile(userId: string): Promise<void> {
     previous.approved !== user.approved ||
     JSON.stringify(previous.perms) !== JSON.stringify(user.perms)
   if (!changed) return
-  const updated = { ...current, user }
+  let customer = current.customer
+  if (previous.customer_id !== user.customer_id) {
+    const card = user.customer_id == null ? null : await cloud().from('customers').select('*').eq('id', user.customer_id).maybeSingle()
+    if (card?.error) return
+    customer = card?.data ? toCustomer(card.data) : null
+    if (session !== current) return
+  }
+  const updated = { ...current, user, customer }
   session = updated
   setStoredValue(SESSION_CACHE_STORAGE_KEY, JSON.stringify(updated))
   const policyChanged = setStoragePolicy(user, getSettings().show_prices_to_dealers)
