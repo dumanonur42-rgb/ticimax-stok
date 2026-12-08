@@ -375,7 +375,7 @@ export function Customers(): ReactNode {
                     aria-label={`${c.name} ayrıntıları`}
                     onClick={() => setSelectedId(c.id)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
+                      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
                         e.preventDefault()
                         setSelectedId(c.id)
                       }
@@ -707,7 +707,7 @@ export function Customers(): ReactNode {
       <Confirm
         open={!!userDelete}
         title={userDelete?.approved ? 'Giriş hesabını sil' : 'Kaydı sil'}
-        text={userDelete?.approved ? `${userDelete.username} hesabı silinecek; bayi kartı ve siparişler kalır.` : `${userDelete?.username} kaydı ve kayıt sırasında açılan boş kart silinecek.`}
+        text={userDelete?.approved ? `${userDelete.username} hesabı silinecek; siparişler kalır. Bayi kartı, bilgisi girilmemiş boş bir kartsa onunla birlikte silinir.` : `${userDelete?.username} kaydı ve kayıt sırasında açılan boş kart silinecek.`}
         danger
         confirmLabel="Sil"
         onCancel={() => setUserDelete(null)}
