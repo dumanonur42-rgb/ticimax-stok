@@ -443,23 +443,39 @@ export function restoreSession(): Promise<Session | null> {
   return restoring
 }
 
-export function registerIpc(): void {
-  void refreshLiveExchangeRates()
-  if (exchangeRateTimer) clearInterval(exchangeRateTimer)
-  exchangeRateTimer = setInterval(() => void refreshLiveExchangeRates(), 30 * 60_000)
-  exchangeRateTimer.unref?.()
+export function registerIpc(onSetupError: (step: string, error: unknown) => void): void {
+  const setup = (step: string, run: () => void): void => {
+    try {
+      run()
+    } catch (error) {
+      onSetupError(`registerIpc.${step}`, error)
+    }
+  }
 
-  cloud().auth.onAuthStateChange((event) => {
-    if (event !== 'SIGNED_OUT') return
-    setTimeout(() => {
-      if (!session) return
-      void trySilentReauth().then((reauthedId) => {
-        if (!reauthedId && !rememberedSession(null)) expireSession()
-      }).catch(() => undefined)
-    }, 0)
+  setup('refreshLiveExchangeRates', () => {
+    void refreshLiveExchangeRates().catch((error) => onSetupError('registerIpc.refreshLiveExchangeRates', error))
+  })
+  setup('exchangeRateTimer', () => {
+    if (exchangeRateTimer) clearInterval(exchangeRateTimer)
+    exchangeRateTimer = setInterval(() => {
+      void refreshLiveExchangeRates().catch((error) => onSetupError('registerIpc.refreshLiveExchangeRates', error))
+    }, 30 * 60_000)
+    exchangeRateTimer.unref?.()
   })
 
-  onSettingsSync(() => {
+  setup('cloud().auth.onAuthStateChange', () => {
+    cloud().auth.onAuthStateChange((event) => {
+      if (event !== 'SIGNED_OUT') return
+      setTimeout(() => {
+        if (!session) return
+        void trySilentReauth().then((reauthedId) => {
+          if (!reauthedId && !rememberedSession(null)) expireSession()
+        }).catch(() => undefined)
+      }, 0)
+    })
+  })
+
+  setup('onSettingsSync', () => onSettingsSync(() => {
     if (!session) return
     const changed = setStoragePolicy(session.user, getSettings().show_prices_to_dealers)
     if (changed) {
@@ -467,9 +483,9 @@ export function registerIpc(): void {
         .then(() => broadcast('products:changed'))
         .catch(() => broadcast('products:changed'))
     }
-  })
+  }))
 
-  onSyncEvent((event, payload) => {
+  setup('onSyncEvent', () => onSyncEvent((event, payload) => {
     if (event === 'status') broadcast('sync:changed', payload)
     else if (event === 'products') broadcast('products:changed')
     else if (event === 'orders') broadcast('orders:changed')
@@ -482,7 +498,7 @@ export function registerIpc(): void {
     }
     else if (event === 'customers') broadcast('customers:changed')
     else if (event === 'settings') broadcast('settings:changed')
-  })
+  }))
 
   handle('auth:login', async ({ username, password }) => {
     const s = await login(username, password)

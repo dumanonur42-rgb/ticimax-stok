@@ -1,7 +1,7 @@
-import { app, BrowserWindow, Menu, nativeTheme, screen, session, shell } from 'electron'
-import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { app, BrowserWindow, dialog, Menu, nativeTheme, screen, session, shell } from 'electron'
+import { appendFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { getDb } from './db'
 import { isAllowedExternal, registerIpc, restoreSession } from './ipc'
 import { isBackgroundMode, isQuitting, registerMainWindow } from './notify'
@@ -21,6 +21,76 @@ let splashVisible: Promise<void> = Promise.resolve()
 let mainRevealed = false
 let mainWin: BrowserWindow | null = null
 let activeSplash: BrowserWindow | null = null
+let started = false
+let startupFinished = false
+let startupErrorDialogShown = false
+let startupFailure: { step: string; message: string } | null = null
+
+function mainLogPath(): string | null {
+  try {
+    return join(app.getPath('userData'), 'logs', 'main.log')
+  } catch {
+    return null
+  }
+}
+
+function logMain(message: string): void {
+  try {
+    const path = mainLogPath()
+    if (!path) return
+    mkdirSync(dirname(path), { recursive: true })
+    const timestamp = new Date().toISOString()
+    const lines = message.split(/\r?\n/).map((line) => `${timestamp} ${line}`).join('\n')
+    appendFileSync(path, `${lines}\n`, 'utf8')
+  } catch {
+    return
+  }
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+function errorDetails(error: unknown): string {
+  return error instanceof Error ? error.stack ?? error.message : String(error)
+}
+
+function showStartupError(): void {
+  if (!startupFinished || !startupFailure || startupErrorDialogShown) return
+  startupErrorDialogShown = true
+  const path = mainLogPath() ?? 'userData/logs/main.log'
+  try {
+    dialog.showErrorBox(
+      'Yamansa Rulman B2B başlatılamadı',
+      `${startupFailure.step}: ${startupFailure.message}\n\nKayıt: ${path}`
+    )
+  } catch (error) {
+    logMain(`dialog.showErrorBox failed: ${errorDetails(error)}`)
+  }
+}
+
+function reportStartupError(step: string, error: unknown): void {
+  logMain(`${step}: ${errorDetails(error)}`)
+  startupFailure ??= { step, message: errorMessage(error) }
+  showStartupError()
+}
+
+function runStartupStep(step: string, run: () => void): void {
+  try {
+    run()
+  } catch (error) {
+    reportStartupError(step, error)
+  }
+}
+
+process.on('uncaughtException', (error) => {
+  logMain(`uncaughtException: ${errorDetails(error)}`)
+  app.exit(1)
+})
+
+process.on('unhandledRejection', (reason) => {
+  logMain(`unhandledRejection: ${errorDetails(reason)}`)
+})
 
 interface WindowState {
   x: number
@@ -175,6 +245,7 @@ function showMainWindow(win: BrowserWindow): void {
 
 /** Brings the main window up on request; the first time since a hidden start it comes after the splash, like a normal start. */
 function revealMain(): void {
+  if (!started) return
   const win = mainWin
   if (!win || win.isDestroyed()) return createWindow(false)
   if (activeSplash && !activeSplash.isDestroyed()) return activeSplash.show()
@@ -284,20 +355,33 @@ if (process.argv.includes('--selfcheck')) {
   app.on('second-instance', revealMain)
 
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null)
-    hardenSession()
-    getDb()
-    const theme = getSettings().theme
-    nativeTheme.themeSource = theme === 'dark' || theme === 'contrast' ? 'dark' : theme === 'light' ? 'light' : 'system'
-    registerIpc()
-    registerMainWindow(revealMain)
-    const hidden = process.argv.includes('--hidden')
-    createWindow(!hidden, hidden)
-    setImmediate(warmUp)
-    startUpdater()
-    app.on('activate', () => {
-      if (BrowserWindow.getAllWindows().length === 0) createWindow(false)
+    let themeSource: 'system' | 'light' | 'dark' = 'system'
+    runStartupStep('Menu.setApplicationMenu', () => Menu.setApplicationMenu(null))
+    runStartupStep('hardenSession', hardenSession)
+    runStartupStep('getDb', () => {
+      getDb()
     })
+    runStartupStep('getSettings', () => {
+      const theme = getSettings().theme
+      themeSource = theme === 'dark' || theme === 'contrast' ? 'dark' : theme === 'light' ? 'light' : 'system'
+    })
+    runStartupStep('nativeTheme', () => {
+      nativeTheme.themeSource = themeSource
+    })
+    runStartupStep('registerIpc', () => registerIpc(reportStartupError))
+    runStartupStep('registerMainWindow', () => registerMainWindow(revealMain))
+    const hidden = process.argv.includes('--hidden')
+    runStartupStep('createWindow', () => createWindow(!hidden, hidden))
+    started = true
+    runStartupStep('warmUp', () => setImmediate(warmUp))
+    runStartupStep('startUpdater', startUpdater)
+    runStartupStep('activate listener', () => {
+      app.on('activate', () => {
+        if (BrowserWindow.getAllWindows().length === 0) createWindow(false)
+      })
+    })
+    startupFinished = true
+    showStartupError()
   })
 
   app.on('window-all-closed', () => {
