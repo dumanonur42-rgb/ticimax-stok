@@ -85,7 +85,7 @@ function runStartupStep(step: string, run: () => void): void {
 
 process.on('uncaughtException', (error) => {
   logMain(`uncaughtException: ${errorDetails(error)}`)
-  app.exit(1)
+  console.error(error)
 })
 
 process.on('unhandledRejection', (reason) => {

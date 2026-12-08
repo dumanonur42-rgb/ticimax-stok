@@ -453,12 +453,12 @@ export function registerIpc(onSetupError: (step: string, error: unknown) => void
   }
 
   setup('refreshLiveExchangeRates', () => {
-    void refreshLiveExchangeRates().catch((error) => onSetupError('registerIpc.refreshLiveExchangeRates', error))
+    void refreshLiveExchangeRates().catch((error) => console.warn('Döviz kuru alınamadı.', error))
   })
   setup('exchangeRateTimer', () => {
     if (exchangeRateTimer) clearInterval(exchangeRateTimer)
     exchangeRateTimer = setInterval(() => {
-      void refreshLiveExchangeRates().catch((error) => onSetupError('registerIpc.refreshLiveExchangeRates', error))
+      void refreshLiveExchangeRates().catch((error) => console.warn('Döviz kuru alınamadı.', error))
     }, 30 * 60_000)
     exchangeRateTimer.unref?.()
   })
