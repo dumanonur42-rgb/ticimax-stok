@@ -5,7 +5,7 @@ var C='#16203a',HAT='#9aa6bd';
 function low(s){return String(s==null?'':s).replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
 function num(ctx,v){if(ctx&&typeof ctx.num=='function')return ctx.num(v);var m=String(v==null?'':v).match(/-?\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(',','.')):NaN}
 function isMM(v){var s=low(v);return !/inc|inch|"|''|cm\b/.test(s)}
-var LAB={d:/^(ic cap|ic capi|mil capi|ic cap \(d\)|d)$/,D:/^(dis cap|dis capi|yuva capi|dis cap \(d\)|d)$/,B:/^(kalinlik|genislik|yukseklik|kalinlik \(b\)|genislik \(b\)|b|h)$/};
+var LAB={d:/^(ic cap|ic capi|mil capi|ic cap \(d\)|mil capi \(d\)|ic cap \(mil\)|d)$/,D:/^(dis cap|dis capi|yuva capi|dis cap \(d\)|yuva capi \(d\)|dis cap \(yuva\)|d)$/,B:/^(kalinlik|genislik|yukseklik|kalinlik \(b\)|genislik \(b\)|b|h)$/};
 function keyOf(l){var raw=String(l||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'').replace(/:$/,'');if(raw==='d')return 'd';if(raw==='D')return 'D';if(raw==='B'||raw==='b'||raw==='H')return 'B';var n=low(raw);if(n==='d'||n==='b'||n==='h')return null;
  if(LAB.d.test(n))return 'd';if(LAB.D.test(n))return 'D';if(LAB.B.test(n))return 'B';return null}
 function grab(ctx,list){var o={},bad=false;for(var i=0;i<(list||[]).length;i++){var it=list[i],k=keyOf(it&&it.l);if(!k)continue;if(!isMM(it.v)){bad=true;continue}var n=num(ctx,it.v);if(!(n>0))continue;if(o[k]!=null&&Math.abs(o[k]-n)>1e-6)bad=true;o[k]=n}return bad?null:o}

@@ -11,7 +11,13 @@ var PDG=/^(6[0-4]\d\d|6[0-4]\d\d\d|16\d\d\d|6[0-9]\d|6[0-4]\/\d+(\.\d+)?|61[89]\
 function toks(ctx){var a=[];(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(/^(rulman kodu|model|kod)/.test(nz(s.l)))a.push(s.v)});a.push(ctx.title||'');
  var t=[];a.forEach(function(x){String(x).toUpperCase().replace(/[İ]/g,'I').split(/[^A-Z0-9\/.]+/).forEach(function(y){y=y.replace(/^[.\/]+|[.\/]+$/g,'');if(y)t.push(y)})});return t}
 function first(tk,re){for(var i=0;i<tk.length;i++)if(re.test(tk[i]))return tk[i];return null}
-function sub(ctx){
+function sub(ctx){var r=sub0(ctx);if(r)return r;
+ var cr=nz((ctx.crumbs||[]).join(' > ')),ti=nz(ctx.title);
+ if(/eksenel|konik|igneli|makarali|yatak|lineer|tek yonlu|kombine|mafsal|rotil|manson|kece|segman|burc|zincir|disli|gres|kovan|\bpul\b|somun|cektirme|silindirik|masura|kafes rulman|flansli/.test(cr+' | '+ti))return null;
+ if(/minyatur rulman/.test(cr)&&/bilyali rulman/.test(ti))return 'miny';
+ if(/egik bilyali rulman/.test(cr)&&/(egik bilyali|spindle) rulman/.test(ti))return 'acisal';
+ return null}
+function sub0(ctx){
  var cr=nz((ctx.crumbs||[]).join(' > ')),ti=nz(ctx.title),all=cr+' | '+ti,tk=toks(ctx);
  if(!/rulman/.test(all))return null;
  if(/eksenel|konik|igneli|makarali|yatak|lineer|tek yonlu|kombine|mafsal|rotil|manson|kece|segman|burc|zincir|disli|gres|kovan|\bpul\b|somun|cektirme|silindirik|masura|kafes rulman/.test(all))return null;
