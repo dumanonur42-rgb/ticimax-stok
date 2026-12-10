@@ -8,7 +8,7 @@ function match(c){var t=N(c.title),cr=N((c.crumbs||[]).join(' | '));
  if(NEG.test(t)||/\bKONIK DELIK(?:LI)?\b/.test(t)||/OYNAK (MAKARALI|BILYALI)/.test(cr))return false;
  if(/KONIK MAKARALI/.test(t))return true;
  return /KONIK MAKARALI RULMAN/.test(cr)&&/RULMAN|^[A-Z]*[0-9]/.test(t)&&!NEG.test(cr.split('|').pop());}
-var LB={d:/^IC CAP/,D:/^DIS CAP/,B:/^(KALINLIK|IC BILEZIK GENISLIGI)/,E:/^(E OLCUSU|DIS BILEZIK GENISLIGI)/,F:/^(F OLCUSU|TOPLAM GENISLIK)/};
+var LB={d:/^IC CAP/,D:/^DIS CAP/,B:/^(KALINLIK|IC BILEZIK GENISLIGI)/,E:/^(E OLCUSU|DIS BILEZIK GENISLIGI)/,F:/^(F OLCUSU|TOPLAM GENISLIK|GENISLIK)/};
 function grab(c){var o={},num=c.num||function(v){var m=String(v).replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):NaN};
  [c.specs||[],c.onyazi||[]].forEach(function(arr){arr.forEach(function(s){for(var k in LB)if(!o[k]&&LB[k].test(N(s.l).trim())){var n=num(s.v);if(n>0)o[k]={n:n,l:String(s.l).trim(),v:String(s.v).trim()}}})});
  var dt=c.data||{};for(var k in LB)if(!o[k]&&dt[k]>0)o[k]={n:+dt[k],l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Kalınlık (B)',E:'E Ölçüsü',F:'F Ölçüsü'}[k],v:String(dt[k]).replace('.',',')+' mm'};
@@ -39,8 +39,8 @@ function geo(ri,ro,B,C,T,sh){
  }
  return g}
 function draw(c,opt){
- opt=opt||{};var o=grab(c);if(!o.d||!o.D||!o.B||!o.F)return null;
- var d=o.d.n,D=o.D.n,B=o.B.n,T=o.F.n,hasE=!!o.E,C=hasE?o.E.n:T*.8;
+ opt=opt||{};var o=grab(c);if(!o.d||!o.D||!o.F)return null;
+ var hasB=!!o.B,d=o.d.n,D=o.D.n,T=o.F.n,B=hasB?o.B.n:T*.93,hasE=!!o.E,C=hasE?o.E.n:T*.8;
  if(!(D>d&&T>=B&&C<=T&&C>0&&B>0&&T<D))return null;
  var se=series(c),sh=SH[se]||SH['302'],dim=opt.dim||'#0a2350',ln='#16203a',hat='#9aa6bd',id=opt.id||('kn'+Math.random().toString(36).slice(2,7));
  var ri=d/2,ro=D/2,H=ro-ri,G0=geo(ri,ro,B,C,T,sh);
@@ -102,7 +102,7 @@ function draw(c,opt){
  ds+=G('F',ex(xL,Yu(g.rrib)-4,xL,yF-5)+ex(xT,yUp-4,xT,yF-5)+dl(xL,yF,xT,yF)+htext(xL,xT,yF-6,f(T),'c'));
  if(hasE)ds+=G('E',ex(xC,yUp-4,xC,yE-5)+ex(xT,yUp-4,xT,yE-5)+dl(xC,yE,xT,yE)+htext(xC,xT,yE-6,f(C)));
  // kesit altı: B (iç bilezik genişliği), iç bilezik yüzlerinden uzatma
- var yB=Yl(ro)+16;ds+=G('B',ex(xL,Yl(g.rrib)+4,xL,yB+5)+ex(xB,Yl(g.rsm)+4,xB,yB+5)+dl(xL,yB,xB,yB)+txt((xL+xB)/2,yB+17,f(B)));
+ var yB=Yl(ro)+16;if(hasB)ds+=G('B',ex(xL,Yl(g.rrib)+4,xL,yB+5)+ex(xB,Yl(g.rsm)+4,xB,yB+5)+dl(xL,yB,xB,yB)+txt((xL+xB)/2,yB+17,f(B)));
  // sağda Ød (delik yüzü ↔ delik yüzü) ve ØD
  var xd=sx+w+26,xD=sx+w+54,vd=brk?vbrk:function(x,a,b){return dl(x,a,x,b)};
  ds+=G('d',ex(xB+4,Yu(ri),xd+5,Yu(ri))+ex(xB+4,Yl(ri),xd+5,Yl(ri))+vd(xd,Yu(ri),Yl(ri))+txt(xd-7,cy,ld,1));

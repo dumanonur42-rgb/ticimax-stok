@@ -24,7 +24,7 @@ function model(ctx){var t=up(ctx.title)+' '+up((ctx.path||'').replace(/[-\/]/g,'
 function subtype(ctx){
  var all=up((ctx.crumbs||[]).join(' / ')+' '+ctx.title),m=model(ctx);
  if(/KONIK|KAM MAKARA|KECE|ZINCIR|LINEER|YATAKLI|KAPLIN|TANE BILYA|BILYA\b|MANSON|SEGMAN|BURC|SOMUN|PUL\b/.test(all.replace(/\bKONIK DELIK(?:LI)?\b/g,'')))return null;
- if(/OYNAK MAKARALI/.test(all)){if(/\b(222|223|230|231|232|240|241)\d{2}\b/.test(m))return 'sf';return null}
+ if(/OYNAK MAKARALI/.test(all)){if(/\b(222|223|230|231|232|240|241)\d{2}\b/.test(m)||/\b(213|222|223|230|231|232|233|238|239|240|241|248|249)(\d{2}|\/\d{3,4})[A-Z][A-Z0-9]*\b/.test(m))return 'sf';return null}
  if(/SILINDIRIK MAKARALI/.test(all)){var s=m.match(/\b(NUP|NJ|NU|NN|N)\s?-?\d{3,5}/);return s?('cy_'+s[1].toLowerCase()):null}
  if(/IGNELI/.test(all)){
   if(/\bRAXP?Z?\s?-?\d{3}/.test(m)||/\bRAXPZ\b/.test(m))return 'rax';
