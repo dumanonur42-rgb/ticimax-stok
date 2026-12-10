@@ -111,7 +111,7 @@ var stock=(document.querySelector('.stokMiktari, [class*=Stok]')||{}).textConten
 var h='<div class="card" id="ygCard"><div class="photo" id="ygPhoto"><div class="lens" id="ygLens"></div>';
 photos.forEach(function(p,i){h+='<div class="view ph'+(i?' off':'')+'" data-i="'+i+'"><div class="floor"></div><img src="'+p.src+'"'+(i?'':' fetchpriority="high"')+' resize-banned alt="'+title.replace(/"/g,'')+'"></div>'});
 if(hasDraw)h+='<div class="view bigdraw off anim" id="ygBig"></div>';
-var sm=(document.body.innerText.match(/Stok Miktar[ıi]\s*:\s*(\d+)/)||[])[1];if(sm&&+sm>0)h+='<div class="tags"><span><i class="dot"></i>Stokta</span></div>';
+var sm=((document.body.innerText+' '+((document.querySelector('.RightDetail')||{}).textContent||'')).match(/Stok Miktar[ıi]\s*:\s*(\d+)/)||[])[1];if(sm&&+sm>0)h+='<div class="tags"><span><i class="dot"></i>Stokta</span></div>';
 h+='<div class="tools"><button title="Yakınlaştır" data-z>'+I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M11 8v6M8 11h6"/>')+'</button><button title="Tam ekran" data-z>'+I('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',18)+'</button></div>';
 if(multi){h+='<div class="thumbs">'+photos.map(function(p,i){return '<button data-i="'+i+'" class="'+(i?'':'on')+'" style="background-image:url(\''+p.src+'\')" title="Fotoğraf '+(i+1)+'"></button>'}).join('')+'</div><div class="count" id="ygCnt">1 / '+photos.length+'</div>';
  h+='<button class="nav p" data-nav="-1">'+I('<path d="m15 18-6-6 6-6"/>')+'</button><button class="nav n" data-nav="1">'+I('<path d="m9 18 6-6-6-6"/>')+'</button><div class="dots">'+photos.map(function(p,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div>';}
@@ -122,6 +122,7 @@ if(order.length){var extra=order.length-3;var kc=order.filter(function(s){return
  if(0)h+='<div class="mfoot">'+(hasDraw?'<span>'+I('<path d="M9 11V5a2 2 0 0 1 4 0v5l4.5 1a2 2 0 0 1 1.5 2.3L18 19a3 3 0 0 1-3 2h-3.5a3 3 0 0 1-2.4-1.2L5.5 15a1.6 1.6 0 0 1 2.4-2.1L9 14"/>',12)+'Ölçüye dokun, çizimde göster</span>':'<span></span>')+(extra>0?'<button class="more" id="ygMore">+'+extra+' özellik '+I('<path d="m6 9 6 6 6-6"/>',10)+'</button>':'')+'</div>';}
 h+='</div>';
 var box=document.createElement('div');box.className='ymg'+(ydrawResult?' ydmod':'');box.innerHTML=h;
+(function(){var g=L.querySelector('.ygs img'),n=box.querySelector('.view.ph img');if(g&&n&&g.src==n.src){g.alt=n.alt;g.setAttribute('resize-banned','');n.parentNode.replaceChild(g,n)}})();
 [].forEach.call(L.children,function(c){c.style.setProperty('display','none','important')});st.textContent+='.leftImage>:not(.ymg){display:none!important}';L.appendChild(box);L.style.width=L.style.width||'';
 Q2(box);var mk=document.createElement('div');mk.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><marker id="ygRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9z" fill="#d0101e"/></marker></defs></svg>';document.body.appendChild(mk.firstChild);
 // --- davranış
