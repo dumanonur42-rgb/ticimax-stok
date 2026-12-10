@@ -1,1678 +1,6235 @@
 [
- {
-  "path": "/m-16-bakir-pul-12-mm-16x20x120-50705",
-  "title": "M-16 Bakır Pul 1,2 mm (16x20x1,20)",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "BAKIR VE ALÜMİNYUM PULLAR",
-   "BAKIR PULLAR",
-   "M-16 Bakır Pul 1,2 mm (16x20x1,20)"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "16 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "20 mm"
-   },
-   {
-    "l": "Kalınlık",
-    "v": "1,20 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Bakır"
-   }
-  ]
- },
- {
-  "path": "/m-48-aluminyum-pul-12-mm-4820x54x120-50809",
-  "title": "M-48 Alüminyum Pul 1,2 mm (48,20x54x1,20)",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "BAKIR VE ALÜMİNYUM PULLAR",
-   "ALÜMİNYUM PULLAR",
-   "M-48 Alüminyum Pul 1,2 mm (48,20x54x1,20)"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "48,20 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "54 mm"
-   },
-   {
-    "l": "Kalınlık",
-    "v": "1,20 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Alüminyum"
-   }
-  ]
- },
- {
-  "path": "/xpz-1512-bando-tirtilli-dar-v-kayisi-97x80-mm-1512-mm-74672",
-  "title": "Bando XPZ 1512 Tırtıllı Dar V Kayışı 9,7x8x1512 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "DAR V KAYIŞI (SPZ-SPA-SPB-SPC)",
-   "Bando XPZ 1512 Tırtıllı Dar V Kayışı 9,7x8x1512 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "XPZ 1512"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Tırtıllı Dar V Kayışı"
-   },
-   {
-    "l": "Profil",
-    "v": "XPZ"
-   },
-   {
-    "l": "Üst Genişlik",
-    "v": "9,7 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "8 mm"
-   },
-   {
-    "l": "Referans Uzunluk",
-    "v": "1512 mm"
-   },
-   {
-    "l": "Profil Açısı",
-    "v": "38°"
-   },
-   {
-    "l": "Çekme Elemanı",
-    "v": "Polyester"
-   },
-   {
-    "l": "Gövde",
-    "v": "Kloropren kauçuk"
-   },
-   {
-    "l": "Çalışma Sıcaklığı",
-    "v": "−30 / +90 °C"
-   },
-   {
-    "l": "Standart",
-    "v": "DIN 7753 T1 / ISO 4184"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Üst Genişlik",
-    "v": "9,7 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "8 mm"
-   },
-   {
-    "l": "Referans Boy",
-    "v": "1512 mm"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Profil",
-    "v": "XPZ"
-   },
-   {
-    "l": "Profil Açısı",
-    "v": "38 °"
-   },
-   {
-    "l": "Sıcaklık",
-    "v": "−30 / +90 °C"
-   },
-   {
-    "l": "Çekme Elemanı",
-    "v": "Polyester"
-   }
-  ]
- },
- {
-  "path": "/xpb-1528-bando-tirtilli-dar-v-kayisi-163x130-mm-1528-mm-74538",
-  "title": "Bando XPB 1528 Tırtıllı Dar V Kayışı 16,3x13x1528 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "DAR V KAYIŞI (SPZ-SPA-SPB-SPC)",
-   "Bando XPB 1528 Tırtıllı Dar V Kayışı 16,3x13x1528 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "XPB 1528"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Tırtıllı Dar V Kayışı"
-   },
-   {
-    "l": "Profil",
-    "v": "XPB"
-   },
-   {
-    "l": "Üst Genişlik",
-    "v": "16,3 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "13 mm"
-   },
-   {
-    "l": "Referans Uzunluk",
-    "v": "1528 mm"
-   },
-   {
-    "l": "Profil Açısı",
-    "v": "38°"
-   },
-   {
-    "l": "Çekme Elemanı",
-    "v": "Polyester"
-   },
-   {
-    "l": "Gövde",
-    "v": "Kloropren kauçuk"
-   },
-   {
-    "l": "Çalışma Sıcaklığı",
-    "v": "−30 / +90 °C"
-   },
-   {
-    "l": "Standart",
-    "v": "DIN 7753 T1 / ISO 4184"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Üst Genişlik",
-    "v": "16,3 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "13 mm"
-   },
-   {
-    "l": "Referans Boy",
-    "v": "1528 mm"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Profil",
-    "v": "XPB"
-   },
-   {
-    "l": "Profil Açısı",
-    "v": "38 °"
-   },
-   {
-    "l": "Sıcaklık",
-    "v": "−30 / +90 °C"
-   },
-   {
-    "l": "Çekme Elemanı",
-    "v": "Polyester"
-   }
-  ]
- },
- {
-  "path": "/bando-22-x-3950-w-p-duz-v-kayisi-70192",
-  "title": "Bando 22x3950 (W/P) Düz V Kayışı 22x14x3950 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "DÜZ V KAYIŞI",
-   "Bando 22x3950 (W/P) Düz V Kayışı 22x14x3950 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "22x3950 (W/P)"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Düz V Kayışı"
-   },
-   {
-    "l": "Seri",
-    "v": "W/P"
-   },
-   {
-    "l": "Boy İşareti",
-    "v": "3950"
-   },
-   {
-    "l": "Güç Aktarımı",
-    "v": "Sürtünmeli"
-   },
-   {
-    "l": "Profil Üst Genişliği",
-    "v": "22 mm"
-   },
-   {
-    "l": "Profil Yüksekliği",
-    "v": "14 mm"
-   },
-   {
-    "l": "Profil Açısı",
-    "v": "40°"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Üst Genişlik",
-    "v": "22 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "14 mm"
-   },
-   {
-    "l": "Boy Kodu",
-    "v": "3950"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Kasnak",
-    "v": "V kanallı"
-   },
-   {
-    "l": "Aktarım",
-    "v": "Sürtünmeli"
-   }
-  ]
- },
- {
-  "path": "/bando-32-x-2325-w-p-duz-v-kayisi-70649",
-  "title": "Bando 32x2325 (W/P) Düz V Kayışı 32x20x2325 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "DÜZ V KAYIŞI",
-   "Bando 32x2325 (W/P) Düz V Kayışı 32x20x2325 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "32x2325 (W/P)"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Düz V Kayışı"
-   },
-   {
-    "l": "Seri",
-    "v": "W/P"
-   },
-   {
-    "l": "Boy İşareti",
-    "v": "2325"
-   },
-   {
-    "l": "Güç Aktarımı",
-    "v": "Sürtünmeli"
-   },
-   {
-    "l": "Profil Üst Genişliği",
-    "v": "32 mm"
-   },
-   {
-    "l": "Profil Yüksekliği",
-    "v": "20 mm"
-   },
-   {
-    "l": "Profil Açısı",
-    "v": "40°"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Üst Genişlik",
-    "v": "32 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "20 mm"
-   },
-   {
-    "l": "Boy Kodu",
-    "v": "2325"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Kasnak",
-    "v": "V kanallı"
-   },
-   {
-    "l": "Aktarım",
-    "v": "Sürtünmeli"
-   }
-  ]
- },
- {
-  "path": "/nmb-mj38c10-ptfe-duz-burc-38x45x10-mm-96760",
-  "title": "NMB MJ38C10 PTFE Düz Burç 38x45x10 mm",
-  "crumbs": [
-   "RULMAN",
-   "KAFES VE BURÇLAR",
-   "KAYMALI BURÇLAR",
-   "NMB MJ38C10 PTFE Düz Burç 38x45x10 mm"
-  ],
-  "specs": [
-   {
-    "l": "İç çap",
-    "v": "38,035 mm"
-   },
-   {
-    "l": "Dış çap",
-    "v": "45 mm"
-   },
-   {
-    "l": "Uzunluk",
-    "v": "10 mm"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "35,7 g"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Kovan: 410 paslanmaz çelik; liner: TFE"
-   },
-   {
-    "l": "Yapı / keçe",
-    "v": "PTFE linerlı / kendinden yağlamalı"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "İç çap",
-    "v": "38,035 mm"
-   },
-   {
-    "l": "Dış çap",
-    "v": "45 mm"
-   },
-   {
-    "l": "Uzunluk",
-    "v": "10 mm"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "35,7 g"
-   }
-  ]
- },
- {
-  "path": "/nmb-mj40a26-ptfe-duz-burc-40x48x26-mm-96831",
-  "title": "NMB MJ40A26 PTFE Düz Burç 40x48x26 mm",
-  "crumbs": [
-   "RULMAN",
-   "KAFES VE BURÇLAR",
-   "KAYMALI BURÇLAR",
-   "NMB MJ40A26 PTFE Düz Burç 40x48x26 mm"
-  ],
-  "specs": [
-   {
-    "l": "İç çap",
-    "v": "40,035 mm"
-   },
-   {
-    "l": "Dış çap",
-    "v": "48 mm"
-   },
-   {
-    "l": "Uzunluk",
-    "v": "26 mm"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "40,3 g"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Kovan: Alüminyum alaşım / anodize veya alodine; liner: TFE"
-   },
-   {
-    "l": "Yapı / keçe",
-    "v": "PTFE linerlı / kendinden yağlamalı"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "İç çap",
-    "v": "40,035 mm"
-   },
-   {
-    "l": "Dış çap",
-    "v": "48 mm"
-   },
-   {
-    "l": "Uzunluk",
-    "v": "26 mm"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "40,3 g"
-   }
-  ]
- },
- {
-  "path": "/bando-6-pk-1485-kanalli-v-kayisi-71549",
-  "title": "Bando 6PK1485 Kanallı V Kayışı 1485 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "KANALLI V KAYIŞI",
-   "Bando 6PK1485 Kanallı V Kayışı 1485 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "6PK1485"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Kanallı V Kayışı"
-   },
-   {
-    "l": "Profil",
-    "v": "PK"
-   },
-   {
-    "l": "Kanal Sayısı",
-    "v": "6"
-   },
-   {
-    "l": "Etkin Uzunluk",
-    "v": "1485 mm"
-   },
-   {
-    "l": "Kanal Adımı",
-    "v": "3,56 mm"
-   },
-   {
-    "l": "Güç Aktarımı",
-    "v": "Sürtünmeli"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Kanal Sayısı",
-    "v": "6"
-   },
-   {
-    "l": "Etkin Uzunluk",
-    "v": "1485 mm"
-   },
-   {
-    "l": "Profil",
-    "v": "PK"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Kanal Adımı",
-    "v": "3,56 mm"
-   },
-   {
-    "l": "Aktarım",
-    "v": "Sürtünmeli"
-   },
-   {
-    "l": "Yapı",
-    "v": "Boyuna kanallı"
-   },
-   {
-    "l": "Kesit",
-    "v": "V profilli"
-   }
-  ]
- },
- {
-  "path": "/7-pk-2285-bando-kanalli-v-kayisi-7-kanal-2285-mm-72079",
-  "title": "Bando 7PK2285 Kanallı V Kayışı 2285 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "KANALLI V KAYIŞI",
-   "Bando 7PK2285 Kanallı V Kayışı 2285 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "7PK2285"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Kanallı V Kayışı"
-   },
-   {
-    "l": "Profil",
-    "v": "PK"
-   },
-   {
-    "l": "Kanal Sayısı",
-    "v": "7"
-   },
-   {
-    "l": "Etkin Uzunluk",
-    "v": "2285 mm"
-   },
-   {
-    "l": "Kanal Adımı",
-    "v": "3,56 mm"
-   },
-   {
-    "l": "Güç Aktarımı",
-    "v": "Sürtünmeli"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Kanal Sayısı",
-    "v": "7"
-   },
-   {
-    "l": "Etkin Uzunluk",
-    "v": "2285 mm"
-   },
-   {
-    "l": "Profil",
-    "v": "PK"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Kanal Adımı",
-    "v": "3,56 mm"
-   },
-   {
-    "l": "Aktarım",
-    "v": "Sürtünmeli"
-   },
-   {
-    "l": "Yapı",
-    "v": "Boyuna kanallı"
-   },
-   {
-    "l": "Kesit",
-    "v": "V profilli"
-   }
-  ]
- },
- {
-  "path": "/bando-3-pk-0500-kanalli-v-kayisi-70434",
-  "title": "Bando 3PK0500 Kanallı V Kayışı 500 mm",
-  "crumbs": [
-   "KAYIŞ",
-   "KANALLI V KAYIŞI",
-   "Bando 3PK0500 Kanallı V Kayışı 500 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "3PK0500"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Tip",
-    "v": "Kanallı V Kayışı"
-   },
-   {
-    "l": "Profil",
-    "v": "PK"
-   },
-   {
-    "l": "Kanal Sayısı",
-    "v": "3"
-   },
-   {
-    "l": "Etkin Uzunluk",
-    "v": "500 mm"
-   },
-   {
-    "l": "Kanal Adımı",
-    "v": "3,56 mm"
-   },
-   {
-    "l": "Güç Aktarımı",
-    "v": "Sürtünmeli"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "Kanal Sayısı",
-    "v": "3"
-   },
-   {
-    "l": "Etkin Uzunluk",
-    "v": "500 mm"
-   },
-   {
-    "l": "Profil",
-    "v": "PK"
-   },
-   {
-    "l": "Marka",
-    "v": "Bando"
-   },
-   {
-    "l": "Kanal Adımı",
-    "v": "3,56 mm"
-   },
-   {
-    "l": "Aktarım",
-    "v": "Sürtünmeli"
-   },
-   {
-    "l": "Yapı",
-    "v": "Boyuna kanallı"
-   },
-   {
-    "l": "Kesit",
-    "v": "V profilli"
-   }
-  ]
- },
- {
-  "path": "/135x145x190-o-ring-ptfe-back-up-31828",
-  "title": "135x145x1,90 O-Ring PTFE Back-Up",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG DESTEĞİ TEFLON",
-   "135x145x1,90 O-Ring PTFE Back-Up"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "135 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "145 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "1,90 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "PTFE (Teflon)"
-   }
-  ]
- },
- {
-  "path": "/170x180x190-o-ring-ptfe-back-up-31843",
-  "title": "170x180x1,90 O-Ring PTFE Back-Up",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG DESTEĞİ TEFLON",
-   "170x180x1,90 O-Ring PTFE Back-Up"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "170 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "180 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "1,90 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "PTFE (Teflon)"
-   }
-  ]
- },
- {
-  "path": "/325x3-o-ring-nbr-70-siyah-30322",
-  "title": "325x3 O-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG NBR 70",
-   "325x3 O-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "325 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "3 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/360x6-o-ring-nbr-70-siyah-30378",
-  "title": "360x6 O-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG NBR 70",
-   "360x6 O-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "360 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "6 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/46860x570-o-ring-nbr-70-siyah-33431",
-  "title": "468,60x5,70 O-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG NBR 70",
-   "468,60x5,70 O-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "468,60 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "5,70 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/64x350-o-ring-nbr-90-siyah-31168",
-  "title": "64x3,50 O-Ring NBR 90 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG NBR 90",
-   "64x3,50 O-Ring NBR 90 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "64 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "3,50 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "90 Shore A"
-   }
-  ]
- },
- {
-  "path": "/16x3-o-ring-nbr-90-siyah-30701",
-  "title": "16x3 O-Ring NBR 90 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG NBR 90",
-   "16x3 O-Ring NBR 90 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "16 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "3 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "90 Shore A"
-   }
-  ]
- },
- {
-  "path": "/25x250-o-ring-nbr-90-siyah-30804",
-  "title": "25x2,50 O-Ring NBR 90 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG NBR 90",
-   "25x2,50 O-Ring NBR 90 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "25 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "2,50 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "90 Shore A"
-   }
-  ]
- },
- {
-  "path": "/57x2-o-ring-silikon-70-sari-35422",
-  "title": "57x2 O-Ring Silikon 70 Sarı",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG SİLİKON 70",
-   "57x2 O-Ring Silikon 70 Sarı"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "57 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "2 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Silikon"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/83x250-o-ring-silikon-70-sari-37261",
-  "title": "83x2,50 O-Ring Silikon 70 Sarı",
-  "crumbs": [
-   "O-RİNGLER",
-   "O-RİNG SİLİKON 70",
-   "83x2,50 O-Ring Silikon 70 Sarı"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "83 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "2,50 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Silikon"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/114x120x3-n4w-ring-39291",
-  "title": "114x120x3 N4W Ring",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "PİSTON KEÇELERİ",
-   "PİSTON DESTEKLERİ N4W",
-   "114x120x3 N4W Ring"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "114 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "120 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "3 mm"
-   }
-  ]
- },
- {
-  "path": "/20x127x32-gsd-piston-buffer-kece-kece-39581",
-  "title": "20x12,7x3,2 GSD Piston Buffer Keçe Keçe",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "PİSTON KEÇELERİ",
-   "PİSTON BUFFER KEÇE (GSD)",
-   "20x12,7x3,2 GSD Piston Buffer Keçe Keçe"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "12,7 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "20 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "3,2 mm"
-   }
-  ]
- },
- {
-  "path": "/40x50x6-m21-pu-u-cup-rod-kecesi-41265",
-  "title": "40x50x6 M21 PU U-Cup Rod Keçesi",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "ROD KEÇELERİ",
-   "M21 NUTRİNG",
-   "40x50x6 M21 PU U-Cup Rod Keçesi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "40 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "50 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "6 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "PU (Poliüretan)"
-   }
-  ]
- },
- {
-  "path": "/70x80x6-nok-isi-u-cup-rod-kecesi-40307",
-  "title": "70x80x6 NOK ISI U-Cup Rod Keçesi",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "ROD KEÇELERİ",
-   "NOK NUTRİNG",
-   "70x80x6 NOK ISI U-Cup Rod Keçesi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "70 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "80 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "6 mm"
-   }
-  ]
- },
- {
-  "path": "/7x10x21-pnomatik-rod-kecesi-nbr-mya-42134",
-  "title": "7x10x2,1 Pnömatik ROD Keçesi NBR (MYA)",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "ROD KEÇELERİ",
-   "M130 PNÖMATİK BOĞAZ KEÇESİ",
-   "7x10x2,1 Pnömatik ROD Keçesi NBR (MYA)"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "7 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "10 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "2,1 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   }
-  ]
- },
- {
-  "path": "/381x476x47-dwi-toz-kecesi-42413",
-  "title": "38,1x47,6x4,7 DWI TOZ Keçesi",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "TOZ KEÇELERİ",
-   "DWI TOZ KEÇELERİ",
-   "38,1x47,6x4,7 DWI TOZ Keçesi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "38,1 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "47,6 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "4,7 mm"
-   }
-  ]
- },
- {
-  "path": "/110x125x7-dli-toz-kecesi-42733",
-  "title": "110x125x7 DLI TOZ Keçesi",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "TOZ KEÇELERİ",
-   "DLI TOZ KEÇELERİ",
-   "110x125x7 DLI TOZ Keçesi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "110 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "125 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "7 mm"
-   }
-  ]
- },
- {
-  "path": "/5730x570-o-ring-fkm-75-kahverengi-34166",
-  "title": "57,30x5,70 O-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "VİTON (FKM) 75",
-   "57,30x5,70 O-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "57,30 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "5,70 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/278x6-o-ring-fkm-75-kahverengi-34400",
-  "title": "278x6 O-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "VİTON (FKM) 75",
-   "278x6 O-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "278 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "6 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/45x4-o-ring-fkm-75-kahverengi-32368",
-  "title": "45x4 O-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "VİTON (FKM) 75",
-   "45x4 O-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "45 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "4 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/4417x178-x-ring-nbr-70-siyah-34527",
-  "title": "44,17x1,78 X-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG NBR 70",
-   "44,17x1,78 X-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "44,17 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "1,78 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/53221x533-x-ring-nbr-70-siyah-34759",
-  "title": "532,21x5,33 X-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG NBR 70",
-   "532,21x5,33 X-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "532,21 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "5,33 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/6004x178-x-ring-fkm-75-kahverengi-37884",
-  "title": "60,04x1,78 X-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG VİTON (FKM)",
-   "60,04x1,78 X-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "60,04 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "1,78 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/35497x533-x-ring-fkm-75-kahverengi-38116",
-  "title": "354,97x5,33 X-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG VİTON (FKM)",
-   "354,97x5,33 X-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "354,97 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "5,33 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/130x124x35-wear-ring-48123",
-  "title": "130x124x35 Wear Ring",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "YATAKLAMA HALKALARI",
-   "WR FİBER YATAKLAMA",
-   "130x124x35 Wear Ring"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "124 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "130 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "35 mm"
-   }
-  ]
- },
- {
-  "path": "/95x90x560-wear-ring-mavi-47475",
-  "title": "95x90x5,60 Wear Ring-Mavi",
-  "crumbs": [
-   "HİDROLİK VE PNÖMATİK KEÇELER",
-   "YATAKLAMA HALKALARI",
-   "WR MAVİ FİBER YATAKLAMA",
-   "95x90x5,60 Wear Ring-Mavi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "90 mm"
-   },
-   {
-    "l": "Dış Çap",
-    "v": "95 mm"
-   },
-   {
-    "l": "Yükseklik",
-    "v": "5,60 mm"
-   },
-   {
-    "l": "Renk",
-    "v": "Mavi"
-   }
-  ]
- },
- {
-  "path": "/ir65x72x45-egs-ina-ic-bilezik-65x72x45-65315",
-  "title": "INA IR65X72X45-EGS İğneli Rulman İç Bileziği 65x72x45 mm",
-  "crumbs": [
-   "RULMAN",
-   "İĞNELİ RULMANLAR",
-   "INA IR65X72X45-EGS İğneli Rulman İç Bileziği 65x72x45 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "IR65X72X45-EGS"
-   },
-   {
-    "l": "Marka",
-    "v": "INA (Schaeffler)"
-   },
-   {
-    "l": "Ürün Tipi",
-    "v": "İğneli Rulman İç Bileziği"
-   },
-   {
-    "l": "İç Çap (d)",
-    "v": "65 mm"
-   },
-   {
-    "l": "Yuvarlanma Yolu Çapı (F)",
-    "v": "72 mm"
-   },
-   {
-    "l": "Genişlik (B)",
-    "v": "45 mm"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "0,259 kg"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "65 mm"
-   },
-   {
-    "l": "Yuvarlanma Yolu Çapı",
-    "v": "72 mm"
-   },
-   {
-    "l": "Genişlik",
-    "v": "45 mm"
-   },
-   {
-    "l": "Marka",
-    "v": "INA"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "0,259 kg"
-   }
-  ]
- },
- {
-  "path": "/ir30x35x205-xl-ina-ic-bilezik-30x35x205-65211",
-  "title": "INA IR30X35X20,5-XL İğneli Rulman İç Bileziği 30x35x20,5 mm",
-  "crumbs": [
-   "RULMAN",
-   "İĞNELİ RULMANLAR",
-   "INA IR30X35X20,5-XL İğneli Rulman İç Bileziği 30x35x20,5 mm"
-  ],
-  "specs": [
-   {
-    "l": "Ürün Kodu",
-    "v": "IR30X35X20,5-XL"
-   },
-   {
-    "l": "Marka",
-    "v": "INA (Schaeffler)"
-   },
-   {
-    "l": "Ürün Tipi",
-    "v": "İğneli Rulman İç Bileziği"
-   },
-   {
-    "l": "İç Çap (d)",
-    "v": "30 mm"
-   },
-   {
-    "l": "Yuvarlanma Yolu Çapı (F)",
-    "v": "35 mm"
-   },
-   {
-    "l": "Genişlik (B)",
-    "v": "20,5 mm"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "0,04 kg"
-   }
-  ],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "30 mm"
-   },
-   {
-    "l": "Yuvarlanma Yolu Çapı",
-    "v": "35 mm"
-   },
-   {
-    "l": "Genişlik",
-    "v": "20,5 mm"
-   },
-   {
-    "l": "Marka",
-    "v": "INA"
-   },
-   {
-    "l": "Ağırlık",
-    "v": "0,04 kg"
-   }
-  ]
- },
- {
-  "path": "/11390x353-x-ring-fkm-75-kahverengi-37925",
-  "title": "113,90x3,53 X-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG VİTON (FKM)",
-   "113,90x3,53 X-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "113,90 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "3,53 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/925x178-x-ring-fkm-75-kahverengi-37803",
-  "title": "9,25x1,78 X-Ring FKM 75 Kahverengi",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG VİTON (FKM)",
-   "9,25x1,78 X-Ring FKM 75 Kahverengi"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "9,25 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "1,78 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "Viton (FKM)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "75 Shore A"
-   }
-  ]
- },
- {
-  "path": "/594x353-x-ring-nbr-70-siyah-34442",
-  "title": "5,94x3,53 X-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG NBR 70",
-   "5,94x3,53 X-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "5,94 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "3,53 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- },
- {
-  "path": "/13589x533-x-ring-nbr-70-siyah-34637",
-  "title": "135,89x5,33 X-Ring NBR 70 Siyah",
-  "crumbs": [
-   "O-RİNGLER",
-   "X-RİNG NBR 70",
-   "135,89x5,33 X-Ring NBR 70 Siyah"
-  ],
-  "specs": [],
-  "onyazi": [
-   {
-    "l": "İç Çap",
-    "v": "135,89 mm"
-   },
-   {
-    "l": "Kesit",
-    "v": "5,33 mm"
-   },
-   {
-    "l": "Malzeme",
-    "v": "NBR (Nitril kauçuk)"
-   },
-   {
-    "l": "Sertlik",
-    "v": "70 Shore A"
-   }
-  ]
- }
+{
+"path": "/m-16-bakir-pul-12-mm-16x20x120-50705",
+"title": "M-16 Bakır Pul 1,2 mm (16x20x1,20)",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"BAKIR VE ALÜMİNYUM PULLAR",
+"BAKIR PULLAR",
+"M-16 Bakır Pul 1,2 mm (16x20x1,20)"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "16 mm"
+},
+{
+"l": "Dış Çap",
+"v": "20 mm"
+},
+{
+"l": "Kalınlık",
+"v": "1,20 mm"
+},
+{
+"l": "Malzeme",
+"v": "Bakır"
+}
+]
+},
+{
+"path": "/m-48-aluminyum-pul-12-mm-4820x54x120-50809",
+"title": "M-48 Alüminyum Pul 1,2 mm (48,20x54x1,20)",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"BAKIR VE ALÜMİNYUM PULLAR",
+"ALÜMİNYUM PULLAR",
+"M-48 Alüminyum Pul 1,2 mm (48,20x54x1,20)"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "48,20 mm"
+},
+{
+"l": "Dış Çap",
+"v": "54 mm"
+},
+{
+"l": "Kalınlık",
+"v": "1,20 mm"
+},
+{
+"l": "Malzeme",
+"v": "Alüminyum"
+}
+]
+},
+{
+"path": "/xpz-1512-bando-tirtilli-dar-v-kayisi-97x80-mm-1512-mm-74672",
+"title": "Bando XPZ 1512 Tırtıllı Dar V Kayışı 9,7x8x1512 mm",
+"crumbs": [
+"KAYIŞ",
+"DAR V KAYIŞI (SPZ-SPA-SPB-SPC)",
+"Bando XPZ 1512 Tırtıllı Dar V Kayışı 9,7x8x1512 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "XPZ 1512"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Tırtıllı Dar V Kayışı"
+},
+{
+"l": "Profil",
+"v": "XPZ"
+},
+{
+"l": "Üst Genişlik",
+"v": "9,7 mm"
+},
+{
+"l": "Yükseklik",
+"v": "8 mm"
+},
+{
+"l": "Referans Uzunluk",
+"v": "1512 mm"
+},
+{
+"l": "Profil Açısı",
+"v": "38°"
+},
+{
+"l": "Çekme Elemanı",
+"v": "Polyester"
+},
+{
+"l": "Gövde",
+"v": "Kloropren kauçuk"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "−30 / +90 °C"
+},
+{
+"l": "Standart",
+"v": "DIN 7753 T1 / ISO 4184"
+}
+],
+"onyazi": [
+{
+"l": "Üst Genişlik",
+"v": "9,7 mm"
+},
+{
+"l": "Yükseklik",
+"v": "8 mm"
+},
+{
+"l": "Referans Boy",
+"v": "1512 mm"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Profil",
+"v": "XPZ"
+},
+{
+"l": "Profil Açısı",
+"v": "38 °"
+},
+{
+"l": "Sıcaklık",
+"v": "−30 / +90 °C"
+},
+{
+"l": "Çekme Elemanı",
+"v": "Polyester"
+}
+]
+},
+{
+"path": "/xpb-1528-bando-tirtilli-dar-v-kayisi-163x130-mm-1528-mm-74538",
+"title": "Bando XPB 1528 Tırtıllı Dar V Kayışı 16,3x13x1528 mm",
+"crumbs": [
+"KAYIŞ",
+"DAR V KAYIŞI (SPZ-SPA-SPB-SPC)",
+"Bando XPB 1528 Tırtıllı Dar V Kayışı 16,3x13x1528 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "XPB 1528"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Tırtıllı Dar V Kayışı"
+},
+{
+"l": "Profil",
+"v": "XPB"
+},
+{
+"l": "Üst Genişlik",
+"v": "16,3 mm"
+},
+{
+"l": "Yükseklik",
+"v": "13 mm"
+},
+{
+"l": "Referans Uzunluk",
+"v": "1528 mm"
+},
+{
+"l": "Profil Açısı",
+"v": "38°"
+},
+{
+"l": "Çekme Elemanı",
+"v": "Polyester"
+},
+{
+"l": "Gövde",
+"v": "Kloropren kauçuk"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "−30 / +90 °C"
+},
+{
+"l": "Standart",
+"v": "DIN 7753 T1 / ISO 4184"
+}
+],
+"onyazi": [
+{
+"l": "Üst Genişlik",
+"v": "16,3 mm"
+},
+{
+"l": "Yükseklik",
+"v": "13 mm"
+},
+{
+"l": "Referans Boy",
+"v": "1528 mm"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Profil",
+"v": "XPB"
+},
+{
+"l": "Profil Açısı",
+"v": "38 °"
+},
+{
+"l": "Sıcaklık",
+"v": "−30 / +90 °C"
+},
+{
+"l": "Çekme Elemanı",
+"v": "Polyester"
+}
+]
+},
+{
+"path": "/bando-22-x-3950-w-p-duz-v-kayisi-70192",
+"title": "Bando 22x3950 (W/P) Düz V Kayışı 22x14x3950 mm",
+"crumbs": [
+"KAYIŞ",
+"DÜZ V KAYIŞI",
+"Bando 22x3950 (W/P) Düz V Kayışı 22x14x3950 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "22x3950 (W/P)"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Düz V Kayışı"
+},
+{
+"l": "Seri",
+"v": "W/P"
+},
+{
+"l": "Boy İşareti",
+"v": "3950"
+},
+{
+"l": "Güç Aktarımı",
+"v": "Sürtünmeli"
+},
+{
+"l": "Profil Üst Genişliği",
+"v": "22 mm"
+},
+{
+"l": "Profil Yüksekliği",
+"v": "14 mm"
+},
+{
+"l": "Profil Açısı",
+"v": "40°"
+}
+],
+"onyazi": [
+{
+"l": "Üst Genişlik",
+"v": "22 mm"
+},
+{
+"l": "Yükseklik",
+"v": "14 mm"
+},
+{
+"l": "Boy Kodu",
+"v": "3950"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Kasnak",
+"v": "V kanallı"
+},
+{
+"l": "Aktarım",
+"v": "Sürtünmeli"
+}
+]
+},
+{
+"path": "/bando-32-x-2325-w-p-duz-v-kayisi-70649",
+"title": "Bando 32x2325 (W/P) Düz V Kayışı 32x20x2325 mm",
+"crumbs": [
+"KAYIŞ",
+"DÜZ V KAYIŞI",
+"Bando 32x2325 (W/P) Düz V Kayışı 32x20x2325 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "32x2325 (W/P)"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Düz V Kayışı"
+},
+{
+"l": "Seri",
+"v": "W/P"
+},
+{
+"l": "Boy İşareti",
+"v": "2325"
+},
+{
+"l": "Güç Aktarımı",
+"v": "Sürtünmeli"
+},
+{
+"l": "Profil Üst Genişliği",
+"v": "32 mm"
+},
+{
+"l": "Profil Yüksekliği",
+"v": "20 mm"
+},
+{
+"l": "Profil Açısı",
+"v": "40°"
+}
+],
+"onyazi": [
+{
+"l": "Üst Genişlik",
+"v": "32 mm"
+},
+{
+"l": "Yükseklik",
+"v": "20 mm"
+},
+{
+"l": "Boy Kodu",
+"v": "2325"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Kasnak",
+"v": "V kanallı"
+},
+{
+"l": "Aktarım",
+"v": "Sürtünmeli"
+}
+]
+},
+{
+"path": "/nmb-mj38c10-ptfe-duz-burc-38x45x10-mm-96760",
+"title": "NMB MJ38C10 PTFE Düz Burç 38x45x10 mm",
+"crumbs": [
+"RULMAN",
+"KAFES VE BURÇLAR",
+"KAYMALI BURÇLAR",
+"NMB MJ38C10 PTFE Düz Burç 38x45x10 mm"
+],
+"specs": [
+{
+"l": "İç çap",
+"v": "38,035 mm"
+},
+{
+"l": "Dış çap",
+"v": "45 mm"
+},
+{
+"l": "Uzunluk",
+"v": "10 mm"
+},
+{
+"l": "Ağırlık",
+"v": "35,7 g"
+},
+{
+"l": "Malzeme",
+"v": "Kovan: 410 paslanmaz çelik; liner: TFE"
+},
+{
+"l": "Yapı / keçe",
+"v": "PTFE linerlı / kendinden yağlamalı"
+}
+],
+"onyazi": [
+{
+"l": "İç çap",
+"v": "38,035 mm"
+},
+{
+"l": "Dış çap",
+"v": "45 mm"
+},
+{
+"l": "Uzunluk",
+"v": "10 mm"
+},
+{
+"l": "Ağırlık",
+"v": "35,7 g"
+}
+]
+},
+{
+"path": "/nmb-mj40a26-ptfe-duz-burc-40x48x26-mm-96831",
+"title": "NMB MJ40A26 PTFE Düz Burç 40x48x26 mm",
+"crumbs": [
+"RULMAN",
+"KAFES VE BURÇLAR",
+"KAYMALI BURÇLAR",
+"NMB MJ40A26 PTFE Düz Burç 40x48x26 mm"
+],
+"specs": [
+{
+"l": "İç çap",
+"v": "40,035 mm"
+},
+{
+"l": "Dış çap",
+"v": "48 mm"
+},
+{
+"l": "Uzunluk",
+"v": "26 mm"
+},
+{
+"l": "Ağırlık",
+"v": "40,3 g"
+},
+{
+"l": "Malzeme",
+"v": "Kovan: Alüminyum alaşım / anodize veya alodine; liner: TFE"
+},
+{
+"l": "Yapı / keçe",
+"v": "PTFE linerlı / kendinden yağlamalı"
+}
+],
+"onyazi": [
+{
+"l": "İç çap",
+"v": "40,035 mm"
+},
+{
+"l": "Dış çap",
+"v": "48 mm"
+},
+{
+"l": "Uzunluk",
+"v": "26 mm"
+},
+{
+"l": "Ağırlık",
+"v": "40,3 g"
+}
+]
+},
+{
+"path": "/bando-6-pk-1485-kanalli-v-kayisi-71549",
+"title": "Bando 6PK1485 Kanallı V Kayışı 1485 mm",
+"crumbs": [
+"KAYIŞ",
+"KANALLI V KAYIŞI",
+"Bando 6PK1485 Kanallı V Kayışı 1485 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "6PK1485"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Kanallı V Kayışı"
+},
+{
+"l": "Profil",
+"v": "PK"
+},
+{
+"l": "Kanal Sayısı",
+"v": "6"
+},
+{
+"l": "Etkin Uzunluk",
+"v": "1485 mm"
+},
+{
+"l": "Kanal Adımı",
+"v": "3,56 mm"
+},
+{
+"l": "Güç Aktarımı",
+"v": "Sürtünmeli"
+}
+],
+"onyazi": [
+{
+"l": "Kanal Sayısı",
+"v": "6"
+},
+{
+"l": "Etkin Uzunluk",
+"v": "1485 mm"
+},
+{
+"l": "Profil",
+"v": "PK"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Kanal Adımı",
+"v": "3,56 mm"
+},
+{
+"l": "Aktarım",
+"v": "Sürtünmeli"
+},
+{
+"l": "Yapı",
+"v": "Boyuna kanallı"
+},
+{
+"l": "Kesit",
+"v": "V profilli"
+}
+]
+},
+{
+"path": "/7-pk-2285-bando-kanalli-v-kayisi-7-kanal-2285-mm-72079",
+"title": "Bando 7PK2285 Kanallı V Kayışı 2285 mm",
+"crumbs": [
+"KAYIŞ",
+"KANALLI V KAYIŞI",
+"Bando 7PK2285 Kanallı V Kayışı 2285 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "7PK2285"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Kanallı V Kayışı"
+},
+{
+"l": "Profil",
+"v": "PK"
+},
+{
+"l": "Kanal Sayısı",
+"v": "7"
+},
+{
+"l": "Etkin Uzunluk",
+"v": "2285 mm"
+},
+{
+"l": "Kanal Adımı",
+"v": "3,56 mm"
+},
+{
+"l": "Güç Aktarımı",
+"v": "Sürtünmeli"
+}
+],
+"onyazi": [
+{
+"l": "Kanal Sayısı",
+"v": "7"
+},
+{
+"l": "Etkin Uzunluk",
+"v": "2285 mm"
+},
+{
+"l": "Profil",
+"v": "PK"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Kanal Adımı",
+"v": "3,56 mm"
+},
+{
+"l": "Aktarım",
+"v": "Sürtünmeli"
+},
+{
+"l": "Yapı",
+"v": "Boyuna kanallı"
+},
+{
+"l": "Kesit",
+"v": "V profilli"
+}
+]
+},
+{
+"path": "/bando-3-pk-0500-kanalli-v-kayisi-70434",
+"title": "Bando 3PK0500 Kanallı V Kayışı 500 mm",
+"crumbs": [
+"KAYIŞ",
+"KANALLI V KAYIŞI",
+"Bando 3PK0500 Kanallı V Kayışı 500 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "3PK0500"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Kanallı V Kayışı"
+},
+{
+"l": "Profil",
+"v": "PK"
+},
+{
+"l": "Kanal Sayısı",
+"v": "3"
+},
+{
+"l": "Etkin Uzunluk",
+"v": "500 mm"
+},
+{
+"l": "Kanal Adımı",
+"v": "3,56 mm"
+},
+{
+"l": "Güç Aktarımı",
+"v": "Sürtünmeli"
+}
+],
+"onyazi": [
+{
+"l": "Kanal Sayısı",
+"v": "3"
+},
+{
+"l": "Etkin Uzunluk",
+"v": "500 mm"
+},
+{
+"l": "Profil",
+"v": "PK"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Kanal Adımı",
+"v": "3,56 mm"
+},
+{
+"l": "Aktarım",
+"v": "Sürtünmeli"
+},
+{
+"l": "Yapı",
+"v": "Boyuna kanallı"
+},
+{
+"l": "Kesit",
+"v": "V profilli"
+}
+]
+},
+{
+"path": "/135x145x190-o-ring-ptfe-back-up-31828",
+"title": "135x145x1,90 O-Ring PTFE Back-Up",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG DESTEĞİ TEFLON",
+"135x145x1,90 O-Ring PTFE Back-Up"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "135 mm"
+},
+{
+"l": "Dış Çap",
+"v": "145 mm"
+},
+{
+"l": "Yükseklik",
+"v": "1,90 mm"
+},
+{
+"l": "Malzeme",
+"v": "PTFE (Teflon)"
+}
+]
+},
+{
+"path": "/170x180x190-o-ring-ptfe-back-up-31843",
+"title": "170x180x1,90 O-Ring PTFE Back-Up",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG DESTEĞİ TEFLON",
+"170x180x1,90 O-Ring PTFE Back-Up"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "170 mm"
+},
+{
+"l": "Dış Çap",
+"v": "180 mm"
+},
+{
+"l": "Yükseklik",
+"v": "1,90 mm"
+},
+{
+"l": "Malzeme",
+"v": "PTFE (Teflon)"
+}
+]
+},
+{
+"path": "/325x3-o-ring-nbr-70-siyah-30322",
+"title": "325x3 O-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG NBR 70",
+"325x3 O-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "325 mm"
+},
+{
+"l": "Kesit",
+"v": "3 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/360x6-o-ring-nbr-70-siyah-30378",
+"title": "360x6 O-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG NBR 70",
+"360x6 O-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "360 mm"
+},
+{
+"l": "Kesit",
+"v": "6 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/46860x570-o-ring-nbr-70-siyah-33431",
+"title": "468,60x5,70 O-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG NBR 70",
+"468,60x5,70 O-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "468,60 mm"
+},
+{
+"l": "Kesit",
+"v": "5,70 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/64x350-o-ring-nbr-90-siyah-31168",
+"title": "64x3,50 O-Ring NBR 90 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG NBR 90",
+"64x3,50 O-Ring NBR 90 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "64 mm"
+},
+{
+"l": "Kesit",
+"v": "3,50 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "90 Shore A"
+}
+]
+},
+{
+"path": "/16x3-o-ring-nbr-90-siyah-30701",
+"title": "16x3 O-Ring NBR 90 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG NBR 90",
+"16x3 O-Ring NBR 90 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "16 mm"
+},
+{
+"l": "Kesit",
+"v": "3 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "90 Shore A"
+}
+]
+},
+{
+"path": "/25x250-o-ring-nbr-90-siyah-30804",
+"title": "25x2,50 O-Ring NBR 90 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG NBR 90",
+"25x2,50 O-Ring NBR 90 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "25 mm"
+},
+{
+"l": "Kesit",
+"v": "2,50 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "90 Shore A"
+}
+]
+},
+{
+"path": "/57x2-o-ring-silikon-70-sari-35422",
+"title": "57x2 O-Ring Silikon 70 Sarı",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG SİLİKON 70",
+"57x2 O-Ring Silikon 70 Sarı"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "57 mm"
+},
+{
+"l": "Kesit",
+"v": "2 mm"
+},
+{
+"l": "Malzeme",
+"v": "Silikon"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/83x250-o-ring-silikon-70-sari-37261",
+"title": "83x2,50 O-Ring Silikon 70 Sarı",
+"crumbs": [
+"O-RİNGLER",
+"O-RİNG SİLİKON 70",
+"83x2,50 O-Ring Silikon 70 Sarı"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "83 mm"
+},
+{
+"l": "Kesit",
+"v": "2,50 mm"
+},
+{
+"l": "Malzeme",
+"v": "Silikon"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/114x120x3-n4w-ring-39291",
+"title": "114x120x3 N4W Ring",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"PİSTON KEÇELERİ",
+"PİSTON DESTEKLERİ N4W",
+"114x120x3 N4W Ring"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "114 mm"
+},
+{
+"l": "Dış Çap",
+"v": "120 mm"
+},
+{
+"l": "Yükseklik",
+"v": "3 mm"
+}
+]
+},
+{
+"path": "/20x127x32-gsd-piston-buffer-kece-kece-39581",
+"title": "20x12,7x3,2 GSD Piston Buffer Keçe Keçe",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"PİSTON KEÇELERİ",
+"PİSTON BUFFER KEÇE (GSD)",
+"20x12,7x3,2 GSD Piston Buffer Keçe Keçe"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "12,7 mm"
+},
+{
+"l": "Dış Çap",
+"v": "20 mm"
+},
+{
+"l": "Yükseklik",
+"v": "3,2 mm"
+}
+]
+},
+{
+"path": "/40x50x6-m21-pu-u-cup-rod-kecesi-41265",
+"title": "40x50x6 M21 PU U-Cup Rod Keçesi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"ROD KEÇELERİ",
+"M21 NUTRİNG",
+"40x50x6 M21 PU U-Cup Rod Keçesi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "40 mm"
+},
+{
+"l": "Dış Çap",
+"v": "50 mm"
+},
+{
+"l": "Yükseklik",
+"v": "6 mm"
+},
+{
+"l": "Malzeme",
+"v": "PU (Poliüretan)"
+}
+]
+},
+{
+"path": "/70x80x6-nok-isi-u-cup-rod-kecesi-40307",
+"title": "70x80x6 NOK ISI U-Cup Rod Keçesi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"ROD KEÇELERİ",
+"NOK NUTRİNG",
+"70x80x6 NOK ISI U-Cup Rod Keçesi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "70 mm"
+},
+{
+"l": "Dış Çap",
+"v": "80 mm"
+},
+{
+"l": "Yükseklik",
+"v": "6 mm"
+}
+]
+},
+{
+"path": "/7x10x21-pnomatik-rod-kecesi-nbr-mya-42134",
+"title": "7x10x2,1 Pnömatik ROD Keçesi NBR (MYA)",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"ROD KEÇELERİ",
+"M130 PNÖMATİK BOĞAZ KEÇESİ",
+"7x10x2,1 Pnömatik ROD Keçesi NBR (MYA)"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "7 mm"
+},
+{
+"l": "Dış Çap",
+"v": "10 mm"
+},
+{
+"l": "Yükseklik",
+"v": "2,1 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+}
+]
+},
+{
+"path": "/381x476x47-dwi-toz-kecesi-42413",
+"title": "38,1x47,6x4,7 DWI TOZ Keçesi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"TOZ KEÇELERİ",
+"DWI TOZ KEÇELERİ",
+"38,1x47,6x4,7 DWI TOZ Keçesi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "38,1 mm"
+},
+{
+"l": "Dış Çap",
+"v": "47,6 mm"
+},
+{
+"l": "Yükseklik",
+"v": "4,7 mm"
+}
+]
+},
+{
+"path": "/110x125x7-dli-toz-kecesi-42733",
+"title": "110x125x7 DLI TOZ Keçesi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"TOZ KEÇELERİ",
+"DLI TOZ KEÇELERİ",
+"110x125x7 DLI TOZ Keçesi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "110 mm"
+},
+{
+"l": "Dış Çap",
+"v": "125 mm"
+},
+{
+"l": "Yükseklik",
+"v": "7 mm"
+}
+]
+},
+{
+"path": "/5730x570-o-ring-fkm-75-kahverengi-34166",
+"title": "57,30x5,70 O-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"VİTON (FKM) 75",
+"57,30x5,70 O-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "57,30 mm"
+},
+{
+"l": "Kesit",
+"v": "5,70 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/278x6-o-ring-fkm-75-kahverengi-34400",
+"title": "278x6 O-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"VİTON (FKM) 75",
+"278x6 O-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "278 mm"
+},
+{
+"l": "Kesit",
+"v": "6 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/45x4-o-ring-fkm-75-kahverengi-32368",
+"title": "45x4 O-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"VİTON (FKM) 75",
+"45x4 O-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "45 mm"
+},
+{
+"l": "Kesit",
+"v": "4 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/4417x178-x-ring-nbr-70-siyah-34527",
+"title": "44,17x1,78 X-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG NBR 70",
+"44,17x1,78 X-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "44,17 mm"
+},
+{
+"l": "Kesit",
+"v": "1,78 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/53221x533-x-ring-nbr-70-siyah-34759",
+"title": "532,21x5,33 X-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG NBR 70",
+"532,21x5,33 X-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "532,21 mm"
+},
+{
+"l": "Kesit",
+"v": "5,33 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/6004x178-x-ring-fkm-75-kahverengi-37884",
+"title": "60,04x1,78 X-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG VİTON (FKM)",
+"60,04x1,78 X-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "60,04 mm"
+},
+{
+"l": "Kesit",
+"v": "1,78 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/35497x533-x-ring-fkm-75-kahverengi-38116",
+"title": "354,97x5,33 X-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG VİTON (FKM)",
+"354,97x5,33 X-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "354,97 mm"
+},
+{
+"l": "Kesit",
+"v": "5,33 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/130x124x35-wear-ring-48123",
+"title": "130x124x35 Wear Ring",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"YATAKLAMA HALKALARI",
+"WR FİBER YATAKLAMA",
+"130x124x35 Wear Ring"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "124 mm"
+},
+{
+"l": "Dış Çap",
+"v": "130 mm"
+},
+{
+"l": "Yükseklik",
+"v": "35 mm"
+}
+]
+},
+{
+"path": "/95x90x560-wear-ring-mavi-47475",
+"title": "95x90x5,60 Wear Ring-Mavi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"YATAKLAMA HALKALARI",
+"WR MAVİ FİBER YATAKLAMA",
+"95x90x5,60 Wear Ring-Mavi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "90 mm"
+},
+{
+"l": "Dış Çap",
+"v": "95 mm"
+},
+{
+"l": "Yükseklik",
+"v": "5,60 mm"
+},
+{
+"l": "Renk",
+"v": "Mavi"
+}
+]
+},
+{
+"path": "/ir65x72x45-egs-ina-ic-bilezik-65x72x45-65315",
+"title": "INA IR65X72X45-EGS İğneli Rulman İç Bileziği 65x72x45 mm",
+"crumbs": [
+"RULMAN",
+"İĞNELİ RULMANLAR",
+"INA IR65X72X45-EGS İğneli Rulman İç Bileziği 65x72x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "IR65X72X45-EGS"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "İğneli Rulman İç Bileziği"
+},
+{
+"l": "İç Çap (d)",
+"v": "65 mm"
+},
+{
+"l": "Yuvarlanma Yolu Çapı (F)",
+"v": "72 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "45 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,259 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "65 mm"
+},
+{
+"l": "Yuvarlanma Yolu Çapı",
+"v": "72 mm"
+},
+{
+"l": "Genişlik",
+"v": "45 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Ağırlık",
+"v": "0,259 kg"
+}
+]
+},
+{
+"path": "/ir30x35x205-xl-ina-ic-bilezik-30x35x205-65211",
+"title": "INA IR30X35X20,5-XL İğneli Rulman İç Bileziği 30x35x20,5 mm",
+"crumbs": [
+"RULMAN",
+"İĞNELİ RULMANLAR",
+"INA IR30X35X20,5-XL İğneli Rulman İç Bileziği 30x35x20,5 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "IR30X35X20,5-XL"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "İğneli Rulman İç Bileziği"
+},
+{
+"l": "İç Çap (d)",
+"v": "30 mm"
+},
+{
+"l": "Yuvarlanma Yolu Çapı (F)",
+"v": "35 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "20,5 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,04 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "30 mm"
+},
+{
+"l": "Yuvarlanma Yolu Çapı",
+"v": "35 mm"
+},
+{
+"l": "Genişlik",
+"v": "20,5 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Ağırlık",
+"v": "0,04 kg"
+}
+]
+},
+{
+"path": "/11390x353-x-ring-fkm-75-kahverengi-37925",
+"title": "113,90x3,53 X-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG VİTON (FKM)",
+"113,90x3,53 X-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "113,90 mm"
+},
+{
+"l": "Kesit",
+"v": "3,53 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/925x178-x-ring-fkm-75-kahverengi-37803",
+"title": "9,25x1,78 X-Ring FKM 75 Kahverengi",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG VİTON (FKM)",
+"9,25x1,78 X-Ring FKM 75 Kahverengi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "9,25 mm"
+},
+{
+"l": "Kesit",
+"v": "1,78 mm"
+},
+{
+"l": "Malzeme",
+"v": "Viton (FKM)"
+},
+{
+"l": "Sertlik",
+"v": "75 Shore A"
+}
+]
+},
+{
+"path": "/594x353-x-ring-nbr-70-siyah-34442",
+"title": "5,94x3,53 X-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG NBR 70",
+"5,94x3,53 X-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "5,94 mm"
+},
+{
+"l": "Kesit",
+"v": "3,53 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/13589x533-x-ring-nbr-70-siyah-34637",
+"title": "135,89x5,33 X-Ring NBR 70 Siyah",
+"crumbs": [
+"O-RİNGLER",
+"X-RİNG NBR 70",
+"135,89x5,33 X-Ring NBR 70 Siyah"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "135,89 mm"
+},
+{
+"l": "Kesit",
+"v": "5,33 mm"
+},
+{
+"l": "Malzeme",
+"v": "NBR (Nitril kauçuk)"
+},
+{
+"l": "Sertlik",
+"v": "70 Shore A"
+}
+]
+},
+{
+"path": "/csk-20-m-2rs-stieber-tek-yonlu-rulman-20-x-47-x-19-13908",
+"title": "CSK 20 M 2RS Stieber Tek Yönlü Rulman (20 X 47 X 19)",
+"crumbs": [
+"RULMAN",
+"TEK YÖNLÜ RULMANLAR",
+"CSK 20 M 2RS Stieber Tek Yönlü Rulman (20 X 47 X 19)"
+],
+"specs": [
+{
+"l": "Ürün Tipi",
+"v": "Kamasız Keçeli Tek Yönlü Rulman"
+},
+{
+"l": "Ölçü (İç x Dış x En)",
+"v": "20 X 47 X 19 mm"
+},
+{
+"l": "Marka",
+"v": "Stieber"
+}
+],
+"onyazi": [
+{
+"l": "Model",
+"v": "CSK 20 M 2RS"
+},
+{
+"l": "Ölçü",
+"v": "20 X 47 X 19 mm"
+},
+{
+"l": "Marka",
+"v": "Stieber"
+}
+]
+},
+{
+"path": "/csk-35-pp-stieber-tek-yonlu-rulman-35-x-72-x-17-13925",
+"title": "CSK 35 PP Stieber Tek Yönlü Rulman (35 X 72 X 17)",
+"crumbs": [
+"RULMAN",
+"TEK YÖNLÜ RULMANLAR",
+"CSK 35 PP Stieber Tek Yönlü Rulman (35 X 72 X 17)"
+],
+"specs": [
+{
+"l": "Ürün Tipi",
+"v": "İç ve Dış Kamalı Tek Yönlü Rulman"
+},
+{
+"l": "Ölçü (İç x Dış x En)",
+"v": "35 X 72 X 17 mm"
+},
+{
+"l": "Marka",
+"v": "Stieber"
+}
+],
+"onyazi": [
+{
+"l": "Model",
+"v": "CSK 35 PP"
+},
+{
+"l": "Ölçü",
+"v": "35 X 72 X 17 mm"
+},
+{
+"l": "Marka",
+"v": "Stieber"
+}
+]
+},
+{
+"path": "/25-mm-uzun-matkap-ucu-hss-din340-gt100-eric-20078",
+"title": "2,5 MM Uzun Matkap Ucu HSS DIN340 GT100 ERİC",
+"crumbs": [
+"MATKAP VE FREZE",
+"MATKAP UÇLARI",
+"HSS Matkap Uçları",
+"2,5 MM Uzun Matkap Ucu HSS DIN340 GT100 ERİC"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Çap",
+"v": "2,5 mm"
+},
+{
+"l": "Malzeme",
+"v": "HSS"
+},
+{
+"l": "Boy",
+"v": "95 mm"
+},
+{
+"l": "Helis Boyu",
+"v": "62 mm"
+},
+{
+"l": "Marka",
+"v": "ERİC"
+}
+]
+},
+{
+"path": "/92-mm-altin-seri-matkap-ucu-hss-din338-eric-20241",
+"title": "9,2 MM Altın Seri Matkap Ucu HSS DİN338 ERİC",
+"crumbs": [
+"MATKAP VE FREZE",
+"MATKAP UÇLARI",
+"HSS Matkap Uçları",
+"9,2 MM Altın Seri Matkap Ucu HSS DİN338 ERİC"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Çap",
+"v": "9,2 mm"
+},
+{
+"l": "Malzeme",
+"v": "HSS-E / TiN Kaplı"
+},
+{
+"l": "Boy",
+"v": "125 mm"
+},
+{
+"l": "Helis Boyu",
+"v": "81 mm"
+},
+{
+"l": "Marka",
+"v": "ERİC"
+}
+]
+},
+{
+"path": "/165-mm-konik-matkap-ucu-hss-din345-eric-20353",
+"title": "16,5 MM Konik Matkap Ucu HSS DIN345 ERİC",
+"crumbs": [
+"MATKAP VE FREZE",
+"MATKAP UÇLARI",
+"Konik Saplı Matkap Uçları",
+"16,5 MM Konik Matkap Ucu HSS DIN345 ERİC"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Çap",
+"v": "16,5 mm"
+},
+{
+"l": "Malzeme",
+"v": "HSS"
+},
+{
+"l": "Boy",
+"v": "223 mm"
+},
+{
+"l": "Helis Boyu",
+"v": "125 mm"
+},
+{
+"l": "Mors Konik",
+"v": "MK2"
+},
+{
+"l": "Marka",
+"v": "ERİC"
+}
+]
+},
+{
+"path": "/4-mm-tek-agiz-aluminyum-karbur-freze-kesme-boy22mm-eric-20631",
+"title": "4 MM Tek Ağız Alüminyum Karbür Freze Kesme BOY:22MM ERİC",
+"crumbs": [
+"MATKAP VE FREZE",
+"FREZELER",
+"Alüminyum Frezeler",
+"4 MM Tek Ağız Alüminyum Karbür Freze Kesme BOY:22MM ERİC"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Çap",
+"v": "4 mm"
+},
+{
+"l": "Malzeme",
+"v": "Karbür"
+},
+{
+"l": "Boy",
+"v": "45 mm"
+},
+{
+"l": "Helis Boyu",
+"v": "22 mm"
+},
+{
+"l": "Marka",
+"v": "ERİC"
+}
+]
+},
+{
+"path": "/9-mm-kabatalas-freze-hss-din844-eric-20770",
+"title": "9 MM Kabatalaş Freze HSS DIN844 ERİC",
+"crumbs": [
+"MATKAP VE FREZE",
+"FREZELER",
+"HSS Parmak Frezeler",
+"9 MM Kabatalaş Freze HSS DIN844 ERİC"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Çap",
+"v": "9 mm"
+},
+{
+"l": "Malzeme",
+"v": "HSS"
+},
+{
+"l": "Boy",
+"v": "59 mm"
+},
+{
+"l": "Helis Boyu",
+"v": "19 mm"
+},
+{
+"l": "Marka",
+"v": "ERİC"
+}
+]
+},
+{
+"path": "/83-mm-tialn-hss-g-din335-90-havsa-freze-bohrcraft-20814",
+"title": "8,3 MM TIALN HSS-G DIN335 90° Havşa Freze BOHRCRAFT",
+"crumbs": [
+"MATKAP VE FREZE",
+"FREZELER",
+"Havşa Frezeleri",
+"8,3 MM TIALN HSS-G DIN335 90° Havşa Freze BOHRCRAFT"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Çap",
+"v": "8,3 mm"
+},
+{
+"l": "Malzeme",
+"v": "HSS / TiN Kaplı"
+},
+{
+"l": "Boy",
+"v": "50 mm"
+},
+{
+"l": "Marka",
+"v": "BOHRCRAFT"
+}
+]
+},
+{
+"path": "/110x101x44-piston-l-segman-is-makinasi-kecesi-28483",
+"title": "110x101x4,4 Piston L Segman İş Makinası Keçesi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"İŞ MAKİNASI KEÇELERİ",
+"PİSTON L SEGMAN",
+"110x101x4,4 Piston L Segman İş Makinası Keçesi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "101 mm"
+},
+{
+"l": "Dış Çap",
+"v": "110 mm"
+},
+{
+"l": "Yükseklik",
+"v": "4,4 mm"
+}
+]
+},
+{
+"path": "/180x170x4-piston-l-segman-is-makinasi-kecesi-28497",
+"title": "180x170x4 Piston L Segman İş Makinası Keçesi",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"İŞ MAKİNASI KEÇELERİ",
+"PİSTON L SEGMAN",
+"180x170x4 Piston L Segman İş Makinası Keçesi"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "170 mm"
+},
+{
+"l": "Dış Çap",
+"v": "180 mm"
+},
+{
+"l": "Yükseklik",
+"v": "4 mm"
+}
+]
+},
+{
+"path": "/60x65x50-fb-92-burc-38300",
+"title": "60x65x50 FB 92 Burç",
+"crumbs": [
+"RULMAN",
+"KAFES VE BURÇLAR",
+"KAYMALI BURÇLAR",
+"FB 92",
+"60x65x50 FB 92 Burç"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "60 mm"
+},
+{
+"l": "Dış Çap",
+"v": "65 mm"
+},
+{
+"l": "Uzunluk",
+"v": "50 mm"
+}
+]
+},
+{
+"path": "/7x9x10-sf-1-pap10-burc-38399",
+"title": "SF-1 (PAP10) Kaymalı Burç 7x9x10 mm",
+"crumbs": [
+"RULMAN",
+"KAFES VE BURÇLAR",
+"KAYMALI BURÇLAR",
+"SF-1 - (PAP10)",
+"SF-1 (PAP10) Kaymalı Burç 7x9x10 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "7 mm"
+},
+{
+"l": "Dış Çap",
+"v": "9 mm"
+},
+{
+"l": "Uzunluk",
+"v": "10 mm"
+}
+]
+},
+{
+"path": "/32x54x15-sf-1-w-burc-38881",
+"title": "32x54x1,5 SF-1 W Burç",
+"crumbs": [
+"RULMAN",
+"KAFES VE BURÇLAR",
+"KAYMALI BURÇLAR",
+"SF-1 W",
+"32x54x1,5 SF-1 W Burç"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "32 mm"
+},
+{
+"l": "Dış Çap",
+"v": "54 mm"
+},
+{
+"l": "Uzunluk",
+"v": "1,5 mm"
+}
+]
+},
+{
+"path": "/32x24x155-kompakt-set-das-mavi-39890",
+"title": "32x24x15,5 Kompakt Set (DAS) (Mavi)",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"PİSTON KEÇELERİ",
+"M18 KOMPAKT SET (MAVİ)",
+"32x24x15,5 Kompakt Set (DAS) (Mavi)"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "24 mm"
+},
+{
+"l": "Dış Çap",
+"v": "32 mm"
+},
+{
+"l": "Yükseklik",
+"v": "15,5 mm"
+},
+{
+"l": "Renk",
+"v": "Mavi"
+}
+]
+},
+{
+"path": "/140x118x265-kompakt-set-turuncu-40143",
+"title": "140x118x26,5 Kompakt Set (Turuncu)",
+"crumbs": [
+"HİDROLİK VE PNÖMATİK KEÇELER",
+"PİSTON KEÇELERİ",
+"M18 KOMPAKT SET (TURUNCU)",
+"140x118x26,5 Kompakt Set (Turuncu)"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "118 mm"
+},
+{
+"l": "Dış Çap",
+"v": "140 mm"
+},
+{
+"l": "Yükseklik",
+"v": "26,5 mm"
+},
+{
+"l": "Renk",
+"v": "Turuncu"
+}
+]
+},
+{
+"path": "/6-x-8-mm-x-100m-ptfe-hortum-natural-44647",
+"title": "6 x 8 mm x 100M PTFE Hortum Natural",
+"crumbs": [
+"PNÖMATİK",
+"PNÖMATİK HORTUMLAR",
+"PTFE HORTUM",
+"6 x 8 mm x 100M PTFE Hortum Natural"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Dış Çap",
+"v": "8 mm"
+},
+{
+"l": "İç Çap",
+"v": "6 mm"
+},
+{
+"l": "Malzeme",
+"v": "PTFE (Teflon)"
+}
+]
+},
+{
+"path": "/14-x-16mm-x-50m-ptfe-hortum-natural-44740",
+"title": "14 x 16mm x 50M PTFE Hortum Natural",
+"crumbs": [
+"PNÖMATİK",
+"PNÖMATİK HORTUMLAR",
+"PTFE HORTUM",
+"14 x 16mm x 50M PTFE Hortum Natural"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Dış Çap",
+"v": "16 mm"
+},
+{
+"l": "İç Çap",
+"v": "14 mm"
+},
+{
+"l": "Malzeme",
+"v": "PTFE (Teflon)"
+}
+]
+},
+{
+"path": "/40x20-adn-short-stroke-manyetik-silindir-48408",
+"title": "40x20 ADN Short Stroke Manyetik Silindir",
+"crumbs": [
+"PNÖMATİK",
+"PNÖMATİK SİLİNDİRLER",
+"SİLİNDİRLER",
+"ADN SERİSİ MANYETİK",
+"40x20 ADN Short Stroke Manyetik Silindir"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Piston Çapı",
+"v": "40 mm"
+},
+{
+"l": "Strok",
+"v": "20 mm"
+}
+]
+},
+{
+"path": "/50x150-mac-manyetik-yastikli-mini-kalem-silindir-49784",
+"title": "50x150 MAC Manyetik Yastıklı Mini Kalem Silindir",
+"crumbs": [
+"PNÖMATİK",
+"PNÖMATİK SİLİNDİRLER",
+"SİLİNDİRLER",
+"MAC SERİSİ MANYETİK",
+"50x150 MAC Manyetik Yastıklı Mini Kalem Silindir"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Piston Çapı",
+"v": "50 mm"
+},
+{
+"l": "Strok",
+"v": "150 mm"
+}
+]
+},
+{
+"path": "/50x50-sdaf-cift-milli-donmez-manyetik-short-piston-pnomatik-silindir-49811",
+"title": "50x50 Sdaf Çift Milli Dönmez Manyetik Short Piston Pnömatik Silindir",
+"crumbs": [
+"PNÖMATİK",
+"PNÖMATİK SİLİNDİRLER",
+"SİLİNDİRLER",
+"ÇİFT MİLLİ DÖNMEZ MANYETİK SERİSİ",
+"50x50 Sdaf Çift Milli Dönmez Manyetik Short Piston Pnömatik Silindir"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Piston Çapı",
+"v": "50 mm"
+},
+{
+"l": "Strok",
+"v": "50 mm"
+}
+]
+},
+{
+"path": "/em02-bkb-80x30-inox-emes-sabit-masali-isiya-dayanikli-tekerlek-80x30-mm-51510",
+"title": "EMES EM 02 BKB 80 İnox Sabit Maşalı Yüksek Isıya Dayanıklı Tekerlek 80x30 mm",
+"crumbs": [
+"TEKERLEKLER",
+"HAFİF SANAYİ TİPİ TEKERLEKLER",
+"EMES EM 02 BKB 80 İnox Sabit Maşalı Yüksek Isıya Dayanıklı Tekerlek 80x30 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EM 02 BKB 80"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EM"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Maşalı"
+},
+{
+"l": "Ürün Tipi",
+"v": "İnox Sabit Maşalı Yüksek Isıya Dayanıklı Tekerlek"
+},
+{
+"l": "Teker Çapı",
+"v": "80 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "30 mm"
+},
+{
+"l": "Teker Gövdesi",
+"v": "Yüksek ısıya dayanıklı gövde"
+},
+{
+"l": "Yuvarlanma Yüzeyi",
+"v": "yüksek ısıya dayanıklı teker"
+},
+{
+"l": "Aks Yatağı",
+"v": "kendinden burçlu"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "80 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "30 mm"
+},
+{
+"l": "Marka",
+"v": "EMES"
+}
+]
+},
+{
+"path": "/ek01-zbz-100x35f-emes-doner-tablali-frenli-poliamid-tekerlek-100-mm-52923",
+"title": "EMES EK 01 ZBZ 100 F Döner Tablalı Frenli Poliamid Tekerlek 100x35 mm",
+"crumbs": [
+"TEKERLEKLER",
+"HAFİF SANAYİ TİPİ TEKERLEKLER",
+"EMES EK 01 ZBZ 100 F Döner Tablalı Frenli Poliamid Tekerlek 100x35 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EK 01 ZBZ 100 F"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EK (Hafif Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "35 mm"
+},
+{
+"l": "Kasnak",
+"v": "Poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "150 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "138 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "110x105 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "80x80 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "1,26 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +80 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "35 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "150 kg"
+},
+{
+"l": "Yükseklik",
+"v": "138 mm"
+},
+{
+"l": "Ağırlık",
+"v": "1,26 kg"
+},
+{
+"l": "Tabla",
+"v": "110x105 mm"
+}
+]
+},
+{
+"path": "/ek05-spr-125x40-m16-emes-civata-baglantili-kaucuk-tekerlek-125-mm-53172",
+"title": "EMES EK 05 SPR 125 M16 Civata Bağlantılı Kauçuk Tekerlek 125x40 mm",
+"crumbs": [
+"TEKERLEKLER",
+"HAFİF SANAYİ TİPİ TEKERLEKLER",
+"EMES EK 05 SPR 125 M16 Civata Bağlantılı Kauçuk Tekerlek 125x40 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EK 05 SPR 125 M16"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EK (Hafif Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Civata Bağlantılı"
+},
+{
+"l": "Teker Çapı",
+"v": "125 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "40 mm"
+},
+{
+"l": "Kasnak",
+"v": "Preslenmiş çelik sac"
+},
+{
+"l": "Kaplama",
+"v": "Kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Plastik burçlu"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "130 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "161 mm"
+},
+{
+"l": "Pim / Civata Çapı",
+"v": "M16-5/8 mm"
+},
+{
+"l": "Pim / Civata Boyu",
+"v": "30 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "1,51 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "125 mm"
+},
+{
+"l": "Genişlik",
+"v": "40 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Civata Bağlantılı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "130 kg"
+},
+{
+"l": "Yükseklik",
+"v": "161 mm"
+},
+{
+"l": "Ağırlık",
+"v": "1,51 kg"
+},
+{
+"l": "Pim/Civata",
+"v": "M16-5/8"
+}
+]
+},
+{
+"path": "/ed01-zmp-100x35f-emes-doner-tablali-frenli-poliuretan-tekerlek-100-mm-53308",
+"title": "EMES ED 01 ZMP 100 F Döner Tablalı Frenli Poliüretan Tekerlek 100x35 mm",
+"crumbs": [
+"TEKERLEKLER",
+"AĞIR SANAYİ TİPİ TEKERLEKLER",
+"EMES ED 01 ZMP 100 F Döner Tablalı Frenli Poliüretan Tekerlek 100x35 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ED 01 ZMP 100 F"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ED (Ağır Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "35 mm"
+},
+{
+"l": "Kasnak",
+"v": "Poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Masura rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "200 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "140 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "115x140 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "81x105 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "2,43 kg"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "35 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "200 kg"
+},
+{
+"l": "Yükseklik",
+"v": "140 mm"
+},
+{
+"l": "Ağırlık",
+"v": "2,43 kg"
+},
+{
+"l": "Tabla",
+"v": "115x140 mm"
+}
+]
+},
+{
+"path": "/ed01-hkz-100x35f-emes-doner-tablali-frenli-poliamid-tekerlek-100-mm-53494",
+"title": "EMES ED 01 HKZ 100 F Döner Tablalı Frenli Poliamid Tekerlek 100x35 mm",
+"crumbs": [
+"TEKERLEKLER",
+"AĞIR SANAYİ TİPİ TEKERLEKLER",
+"EMES ED 01 HKZ 100 F Döner Tablalı Frenli Poliamid Tekerlek 100x35 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ED 01 HKZ 100 F"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ED (Ağır Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "35 mm"
+},
+{
+"l": "Kasnak",
+"v": "Ağır tip poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "350 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "140 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "110x140 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "81x105 mm"
+},
+{
+"l": "Jant Kapağı",
+"v": "Var"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "2,46 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +80 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "35 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "350 kg"
+},
+{
+"l": "Yükseklik",
+"v": "140 mm"
+},
+{
+"l": "Ağırlık",
+"v": "2,46 kg"
+},
+{
+"l": "Tabla",
+"v": "110x140 mm"
+}
+]
+},
+{
+"path": "/ed02-hkz-55x25t-emes-sabit-masali-tekerlek-55-mm-53649",
+"title": "EMES ED 02 HKZ 55 T Sabit Tablalı Poliamid Tekerlek 55x25 mm",
+"crumbs": [
+"TEKERLEKLER",
+"AĞIR SANAYİ TİPİ TEKERLEKLER",
+"EMES ED 02 HKZ 55 T Sabit Tablalı Poliamid Tekerlek 55x25 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ED 02 HKZ 55 T"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ED (Ağır Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "55 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "25 mm"
+},
+{
+"l": "Kasnak",
+"v": "Ağır tip poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +80 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "55 mm"
+},
+{
+"l": "Genişlik",
+"v": "25 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+}
+]
+},
+{
+"path": "/ec05-mbt-100x32f-m12-emes-civata-baglantili-frenli-kaucuk-tekerlek-100-mm-53716",
+"title": "EMES EC 05 MBT 100 F M12 Civata Bağlantılı Frenli Termoplastik Kauçuk Tekerlek 100x32 mm",
+"crumbs": [
+"TEKERLEKLER",
+"DÖNER TEKERLEKLER",
+"EMES EC 05 MBT 100 F M12 Civata Bağlantılı Frenli Termoplastik Kauçuk Tekerlek 100x32 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EC 05 MBT 100 F M12"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EC (Hastane ve Servis Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Civata Bağlantılı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "32 mm"
+},
+{
+"l": "Kasnak",
+"v": "Polipropilen"
+},
+{
+"l": "Kaplama",
+"v": "Termoplastik kauçuk (tpr)"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "32 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Civata Bağlantılı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Termoplastik Kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Bilya"
+},
+{
+"l": "Fren",
+"v": "Var"
+}
+]
+},
+{
+"path": "/ep01-zkz-100x25t-emes-doner-tablali-tekerlek-100-mm-53809",
+"title": "EMES EP 01 ZKZ 100 T Döner Tablalı Poliamid Tekerlek 100x25 mm",
+"crumbs": [
+"TEKERLEKLER",
+"SERVİS VE MOBİLYA TEKERLEKLERİ",
+"EMES EP 01 ZKZ 100 T Döner Tablalı Poliamid Tekerlek 100x25 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EP 01 ZKZ 100 T"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EP (Servis ve Mobilya Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "25 mm"
+},
+{
+"l": "Kasnak",
+"v": "Poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +80 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "25 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+}
+]
+},
+{
+"path": "/er01-zbp-100x32-emes-doner-tablali-poliuretan-tekerlek-100-mm-53833",
+"title": "EMES ER 01 ZBP 100 Döner Tablalı Poliüretan Tekerlek 100x32 mm",
+"crumbs": [
+"TEKERLEKLER",
+"DÖNER TEKERLEKLER",
+"EMES ER 01 ZBP 100 Döner Tablalı Poliüretan Tekerlek 100x32 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ER 01 ZBP 100"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ER (Hastane ve Servis Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "32 mm"
+},
+{
+"l": "Kasnak",
+"v": "Poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "120 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "136 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "78x68 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "56x46 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "0,71 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +70 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "32 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "120 kg"
+},
+{
+"l": "Yükseklik",
+"v": "136 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,71 kg"
+},
+{
+"l": "Tabla",
+"v": "78x68 mm"
+}
+]
+},
+{
+"path": "/er02-sprg-125x30-emes-sabit-masali-kaucuk-tekerlek-125-mm-53915",
+"title": "EMES ER 02 SPRg 125 Sabit Tablalı Gri Kauçuk Tekerlek 125x30 mm",
+"crumbs": [
+"TEKERLEKLER",
+"SABİT TEKERLEKLER",
+"EMES ER 02 SPRg 125 Sabit Tablalı Gri Kauçuk Tekerlek 125x30 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ER 02 SPRg 125"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ER (Hastane ve Servis Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "125 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "30 mm"
+},
+{
+"l": "Kasnak",
+"v": "Preslenmiş çelik sac"
+},
+{
+"l": "Kaplama",
+"v": "Iz bırakmayan gri kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Plastik burçlu"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "90 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "157 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "78x68 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "56x46 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "0,84 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "125 mm"
+},
+{
+"l": "Genişlik",
+"v": "30 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "90 kg"
+},
+{
+"l": "Yükseklik",
+"v": "157 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,84 kg"
+},
+{
+"l": "Tabla",
+"v": "78x68 mm"
+}
+]
+},
+{
+"path": "/er02-mbt-125x32-emes-sabit-masali-termoplastik-kaucuk-tekerlek-125-mm-53958",
+"title": "EMES ER 02 MBT 125 Sabit Tablalı Termoplastik Kauçuk Tekerlek 125x32 mm",
+"crumbs": [
+"TEKERLEKLER",
+"SABİT TEKERLEKLER",
+"EMES ER 02 MBT 125 Sabit Tablalı Termoplastik Kauçuk Tekerlek 125x32 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ER 02 MBT 125"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ER (Hastane ve Servis Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "125 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "32 mm"
+},
+{
+"l": "Kasnak",
+"v": "Polipropilen"
+},
+{
+"l": "Kaplama",
+"v": "Termoplastik kauçuk (tpr)"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "90 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "157 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "78x68 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "56x46 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "0,61 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "125 mm"
+},
+{
+"l": "Genişlik",
+"v": "32 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "90 kg"
+},
+{
+"l": "Yükseklik",
+"v": "157 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,61 kg"
+},
+{
+"l": "Tabla",
+"v": "78x68 mm"
+}
+]
+},
+{
+"path": "/er07-mbr-100x28-20-25-kare-soket-emes-soket-baglantili-kaucuk-tekerlek-100-mm-54450",
+"title": "EMES ER 07 MBR 100 20-25 KARE SOKET Soket Bağlantılı Kauçuk Tekerlek 100x28 mm",
+"crumbs": [
+"TEKERLEKLER",
+"DÖNER TEKERLEKLER",
+"EMES ER 07 MBR 100 20-25 KARE SOKET Soket Bağlantılı Kauçuk Tekerlek 100x28 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ER 07 MBR 100 20-25 KARE SOKET"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "ER (Hastane ve Servis Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Soket Bağlantılı"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "28 mm"
+},
+{
+"l": "Kasnak",
+"v": "Polipropilen"
+},
+{
+"l": "Kaplama",
+"v": "Kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+},
+{
+"l": "Varyant",
+"v": "20-25 kare soket bağlantısı"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "28 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Soket Bağlantılı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Bilya"
+}
+]
+},
+{
+"path": "/eu01-mkt-100x25f-emes-doner-tablali-frenli-termoplastik-kaucuk-tekerlek-100-mm-54844",
+"title": "EMES EU 01 MKT 100 F Döner Tablalı Frenli Termoplastik Kauçuk Tekerlek 100x25 mm",
+"crumbs": [
+"TEKERLEKLER",
+"SERVİS VE MOBİLYA TEKERLEKLERİ",
+"EMES EU 01 MKT 100 F Döner Tablalı Frenli Termoplastik Kauçuk Tekerlek 100x25 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EU 01 MKT 100 F"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EU (Servis ve Mobilya Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "25 mm"
+},
+{
+"l": "Kasnak",
+"v": "Polipropilen"
+},
+{
+"l": "Kaplama",
+"v": "Termoplastik kauçuk (tpr)"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "60 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "121 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "60x60 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "46x46 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "0,42 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "25 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "60 kg"
+},
+{
+"l": "Yükseklik",
+"v": "121 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,42 kg"
+},
+{
+"l": "Tabla",
+"v": "60x60 mm"
+}
+]
+},
+{
+"path": "/eu05-mkt-100x25-m16-emes-civata-baglantili-termoplastik-kaucuk-tekerlek-100-mm-54936",
+"title": "EMES EU 05 MKT 100 M16 Civata Bağlantılı Termoplastik Kauçuk Tekerlek 100x25 mm",
+"crumbs": [
+"TEKERLEKLER",
+"SERVİS VE MOBİLYA TEKERLEKLERİ",
+"EMES EU 05 MKT 100 M16 Civata Bağlantılı Termoplastik Kauçuk Tekerlek 100x25 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EU 05 MKT 100 M16"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EU (Servis ve Mobilya Ekipmanları Tekerlekleri)"
+},
+{
+"l": "Bağlantı",
+"v": "Civata Bağlantılı"
+},
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "25 mm"
+},
+{
+"l": "Kasnak",
+"v": "Polipropilen"
+},
+{
+"l": "Kaplama",
+"v": "Termoplastik kauçuk (tpr)"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "60 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "127 mm"
+},
+{
+"l": "Pim / Civata Çapı",
+"v": "M16-5/8 mm"
+},
+{
+"l": "Pim / Civata Boyu",
+"v": "28 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "0,43 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "100 mm"
+},
+{
+"l": "Genişlik",
+"v": "25 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Civata Bağlantılı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "60 kg"
+},
+{
+"l": "Yükseklik",
+"v": "127 mm"
+},
+{
+"l": "Ağırlık",
+"v": "0,43 kg"
+},
+{
+"l": "Pim/Civata",
+"v": "M16-5/8"
+}
+]
+},
+{
+"path": "/ez-01-zbp-150-inox-emes-doner-tablali-teker-150x45-mm-55186",
+"title": "EMES EZ 01 ZBP 150 INOX Döner Tablalı Poliüretan Tekerlek 150x45 mm",
+"crumbs": [
+"TEKERLEKLER",
+"ORTA SANAYİ TİPİ TEKERLEKLER",
+"EMES EZ 01 ZBP 150 INOX Döner Tablalı Poliüretan Tekerlek 150x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EZ 01 ZBP 150 INOX"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EZ (Orta Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "45 mm"
+},
+{
+"l": "Kasnak",
+"v": "Poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +70 °C"
+},
+{
+"l": "Varyant",
+"v": "paslanmaz (INOX) versiyon"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Genişlik",
+"v": "45 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya"
+}
+]
+},
+{
+"path": "/ez-01-hmz-150-emes-doner-tablali-teker-150x45-mm-55276",
+"title": "EMES EZ 01 HMZ 150 Döner Tablalı Poliamid Tekerlek 150x45 mm",
+"crumbs": [
+"TEKERLEKLER",
+"ORTA SANAYİ TİPİ TEKERLEKLER",
+"EMES EZ 01 HMZ 150 Döner Tablalı Poliamid Tekerlek 150x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EZ 01 HMZ 150"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EZ (Orta Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "45 mm"
+},
+{
+"l": "Kasnak",
+"v": "Ağır tip poliamid"
+},
+{
+"l": "Kaplama",
+"v": "Poliamid"
+},
+{
+"l": "Yataklama",
+"v": "Masura rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "186 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "115x141 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "80x105 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "1,70 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +80 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Genişlik",
+"v": "45 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "kg kg"
+},
+{
+"l": "Yükseklik",
+"v": "186 mm"
+},
+{
+"l": "Ağırlık",
+"v": "1,70 kg"
+},
+{
+"l": "Tabla",
+"v": "115x141 mm"
+}
+]
+},
+{
+"path": "/ev-02-vbp-150-emes-sabit-masali-teker-150x45-mm-55677",
+"title": "EMES EV 02 VBP 150 Sabit Tablalı Poliüretan Tekerlek 150x45 mm",
+"crumbs": [
+"TEKERLEKLER",
+"EKSTRA AĞIR SANAYİ TİPİ TEKERLEKLER",
+"EMES EV 02 VBP 150 Sabit Tablalı Poliüretan Tekerlek 150x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EV 02 VBP 150"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EV (Ekstra Ağır Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "45 mm"
+},
+{
+"l": "Kasnak",
+"v": "Döküm"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "550 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "220 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "140x175 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "105x140 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "6,19 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +70 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Genişlik",
+"v": "45 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Sabit Tablalı"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "550 kg"
+},
+{
+"l": "Yükseklik",
+"v": "220 mm"
+},
+{
+"l": "Ağırlık",
+"v": "6,19 kg"
+},
+{
+"l": "Tabla",
+"v": "140x175 mm"
+}
+]
+},
+{
+"path": "/ea-01-vbr-150-f-emes-doner-tablali-frenli-teker-150x45-mm-55787",
+"title": "EMES EA 01 VBR 150 F Döner Tablalı Frenli Kauçuk Tekerlek 150x45 mm",
+"crumbs": [
+"TEKERLEKLER",
+"EKSTRA AĞIR SANAYİ TİPİ TEKERLEKLER",
+"EMES EA 01 VBR 150 F Döner Tablalı Frenli Kauçuk Tekerlek 150x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EA 01 VBR 150 F"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EA (Ekstra Ağır Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "45 mm"
+},
+{
+"l": "Kasnak",
+"v": "Döküm"
+},
+{
+"l": "Kaplama",
+"v": "Kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "250 kg"
+},
+{
+"l": "Tüm Yükseklik",
+"v": "220 mm"
+},
+{
+"l": "Tabla Ebatları",
+"v": "115x140 mm"
+},
+{
+"l": "Delik Mesafesi",
+"v": "81x105 mm"
+},
+{
+"l": "Toplam Ağırlık",
+"v": "1,00 kg"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +60 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Genişlik",
+"v": "45 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "250 kg"
+},
+{
+"l": "Yükseklik",
+"v": "220 mm"
+},
+{
+"l": "Ağırlık",
+"v": "1,00 kg"
+},
+{
+"l": "Tabla",
+"v": "115x140 mm"
+}
+]
+},
+{
+"path": "/smrg-200-em-emes-yedek-teker-200x50-mm-56061",
+"title": "EMES SMRg 200 (EM) Yedek Teker 200x50 mm",
+"crumbs": [
+"TEKERLEKLER",
+"YEDEK TEKERLER",
+"EMES SMRg 200 (EM) Yedek Teker 200x50 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "SMRg 200 (EM)"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Tip",
+"v": "Yedek teker (maşasız)"
+},
+{
+"l": "Teker Çapı",
+"v": "200 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "50 mm"
+},
+{
+"l": "Kasnak",
+"v": "Preslenmiş çelik sac"
+},
+{
+"l": "Kaplama",
+"v": "Iz bırakmayan gri kauçuk"
+},
+{
+"l": "Yataklama",
+"v": "Masura rulmanlı"
+},
+{
+"l": "Taşıma Kapasitesi",
+"v": "180 kg"
+},
+{
+"l": "Porya Delik Çapı",
+"v": "20 mm"
+},
+{
+"l": "Porya Uzunluğu",
+"v": "58 mm"
+},
+{
+"l": "Teker Ağırlığı",
+"v": "1,63 kg"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "200 mm"
+},
+{
+"l": "Genişlik",
+"v": "50 mm"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Taşıma",
+"v": "180 kg"
+},
+{
+"l": "Porya Boyu",
+"v": "58 mm"
+},
+{
+"l": "Ağırlık",
+"v": "1,63 kg"
+}
+]
+},
+{
+"path": "/29436-e1-xl-fag-eksenel-oynak-makarali-rulman-180x360x109-58006",
+"title": "FAG 29436-E1-XL Eksenel Oynak Makaralı Rulman 180x360x109 mm",
+"crumbs": [
+"RULMAN",
+"EKSENEL MAKARALI VE İĞNELİ RULMANLAR",
+"FAG 29436-E1-XL Eksenel Oynak Makaralı Rulman 180x360x109 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "29436-E1-XL"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Tip",
+"v": "Eksenel Oynak Makaralı Rulman"
+},
+{
+"l": "İç Çap (d)",
+"v": "180 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "360 mm"
+},
+{
+"l": "Yükseklik (T)",
+"v": "109 mm"
+},
+{
+"l": "Dinamik Yük (eksenel)",
+"v": "2850 kN"
+},
+{
+"l": "Statik Yük (eksenel)",
+"v": "7700 kN"
+},
+{
+"l": "Ağırlık",
+"v": "45,2 kg"
+},
+{
+"l": "Yorulma Sınır Yükü (eksenel)",
+"v": "770000 N"
+},
+{
+"l": "En Küçük Pah Ölçüsü",
+"v": "5 mm"
+},
+{
+"l": "Mil Omzu En Küçük Çapı",
+"v": "265 mm"
+},
+{
+"l": "Yuva Omzu En Büyük Çapı",
+"v": "305 mm"
+},
+{
+"l": "Sınır Devir",
+"v": "1860 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "940 d/dk"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-30 / 200 °C"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "180 mm"
+},
+{
+"l": "Dış Çap",
+"v": "360 mm"
+},
+{
+"l": "Yükseklik",
+"v": "109 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "2850 kN"
+},
+{
+"l": "Statik Yük",
+"v": "7700 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "1860 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "45,2 kg"
+}
+]
+},
+{
+"path": "/hcs71908-c-t-p4s-ul-fag-yuksek-devir-acisal-temasli-is-mili-rulmani-40x62x12-61159",
+"title": "HCS71908-C-T-P4S-UL FAG Yüksek Devir Açısal Temaslı İş Mili Rulmanı 40x62x12",
+"crumbs": [
+"RULMAN",
+"AÇISAL TEMASLI RULMANLAR",
+"HCS71908-C-T-P4S-UL FAG Yüksek Devir Açısal Temaslı İş Mili Rulmanı 40x62x12"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Rulman No",
+"v": "HCS71908-C-T-P4S-UL"
+},
+{
+"l": "İç Çap (d)",
+"v": "40 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "62 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "12 mm"
+},
+{
+"l": "Stok Kodu",
+"v": "FAG HCS71908-C-T-P4S-UL"
+},
+{
+"l": "Marka",
+"v": "FAG"
+}
+]
+},
+{
+"path": "/nnu4920-s-k-m-sp-fag-silindirik-makarali-rulman-100x140x40-62073",
+"title": "FAG NNU4920-S-K-M-SP Süper Hassas Silindirik Makaralı Rulman 100x140x40 mm",
+"crumbs": [
+"RULMAN",
+"SİLİNDİRİK MAKARALI RULMANLAR",
+"FAG NNU4920-S-K-M-SP Süper Hassas Silindirik Makaralı Rulman 100x140x40 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "FAG NNU4920-S-K-M-SP"
+},
+{
+"l": "Marka",
+"v": "FAG (Schaeffler)"
+},
+{
+"l": "Tip",
+"v": "Süper Hassas Silindirik Makaralı Rulman"
+},
+{
+"l": "Delik Çapı",
+"v": "100 mm"
+},
+{
+"l": "Dış Çap",
+"v": "140 mm"
+},
+{
+"l": "Genişlik",
+"v": "40 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "128 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "255 kN"
+},
+{
+"l": "Kafes",
+"v": "Pirinç kafes"
+},
+{
+"l": "Delik",
+"v": "Konik delik, 1:12 koniklik (K)"
+},
+{
+"l": "İç Boşluk",
+"v": "C2’den küçük radyal iç boşluk (C1)"
+},
+{
+"l": "Tolerans",
+"v": "SP hassasiyet sınıfı"
+},
+{
+"l": "Sıcaklık",
+"v": "-30 / +150 °C"
+},
+{
+"l": "Ağırlık",
+"v": "1,855 kg"
+}
+],
+"onyazi": [
+{
+"l": "Delik Çapı",
+"v": "100 mm"
+},
+{
+"l": "Dış Çap",
+"v": "140 mm"
+},
+{
+"l": "Genişlik",
+"v": "40 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "128 kN"
+},
+{
+"l": "Statik Yük",
+"v": "255 kN"
+},
+{
+"l": "Ağırlık",
+"v": "1,855 kg"
+}
+]
+},
+{
+"path": "/nnu4926-s-k-m-sp-fag-silindirik-makarali-rulman-130x180x50-62077",
+"title": "FAG NNU4926-S-K-M-SP Süper Hassas Silindirik Makaralı Rulman 130x180x50 mm",
+"crumbs": [
+"RULMAN",
+"SİLİNDİRİK MAKARALI RULMANLAR",
+"FAG NNU4926-S-K-M-SP Süper Hassas Silindirik Makaralı Rulman 130x180x50 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "FAG NNU4926-S-K-M-SP"
+},
+{
+"l": "Marka",
+"v": "FAG (Schaeffler)"
+},
+{
+"l": "Tip",
+"v": "Süper Hassas Silindirik Makaralı Rulman"
+},
+{
+"l": "Delik Çapı",
+"v": "130 mm"
+},
+{
+"l": "Dış Çap",
+"v": "180 mm"
+},
+{
+"l": "Genişlik",
+"v": "50 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "188 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "385 kN"
+},
+{
+"l": "Kafes",
+"v": "Pirinç kafes"
+},
+{
+"l": "Delik",
+"v": "Konik delik, 1:12 koniklik (K)"
+},
+{
+"l": "İç Boşluk",
+"v": "C2’den küçük radyal iç boşluk (C1)"
+},
+{
+"l": "Tolerans",
+"v": "SP hassasiyet sınıfı"
+},
+{
+"l": "Sıcaklık",
+"v": "-30 / +150 °C"
+},
+{
+"l": "Ağırlık",
+"v": "3,743 kg"
+}
+],
+"onyazi": [
+{
+"l": "Delik Çapı",
+"v": "130 mm"
+},
+{
+"l": "Dış Çap",
+"v": "180 mm"
+},
+{
+"l": "Genişlik",
+"v": "50 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "188 kN"
+},
+{
+"l": "Statik Yük",
+"v": "385 kN"
+},
+{
+"l": "Ağırlık",
+"v": "3,743 kg"
+}
+]
+},
+{
+"path": "/t7fc070-xl-fag-konik-makarali-rulman-70x140x39-63197",
+"title": "FAG T7FC070-XL Konik Makaralı Rulman 70x140x39 mm",
+"crumbs": [
+"RULMAN",
+"KONİK MAKARALI RULMANLAR",
+"FAG T7FC070-XL Konik Makaralı Rulman 70x140x39 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "FAG T7FC070-XL"
+},
+{
+"l": "Marka",
+"v": "FAG (Schaeffler)"
+},
+{
+"l": "Tip",
+"v": "Konik Makaralı Rulman"
+},
+{
+"l": "İç Çap",
+"v": "70 mm"
+},
+{
+"l": "Dış Çap",
+"v": "140 mm"
+},
+{
+"l": "Yükseklik",
+"v": "39 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "219 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "237 kN"
+},
+{
+"l": "Limit Devir",
+"v": "5800 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "4150 d/dk"
+},
+{
+"l": "Kafes",
+"v": "Makara kılavuzlu çelik sac pencere kafes"
+},
+{
+"l": "Tolerans",
+"v": "Normal (ISO 492:2023)"
+},
+{
+"l": "Sıcaklık",
+"v": "-30 / +120 °C"
+},
+{
+"l": "Ağırlık",
+"v": "2,606 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "70 mm"
+},
+{
+"l": "Dış Çap",
+"v": "140 mm"
+},
+{
+"l": "Yükseklik",
+"v": "39 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "219 kN"
+},
+{
+"l": "Statik Yük",
+"v": "237 kN"
+},
+{
+"l": "Limit Devir",
+"v": "5800 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "2,606 kg"
+}
+]
+},
+{
+"path": "/t7fc080-xl-fag-konik-makarali-rulman-80x160x45-63201",
+"title": "FAG T7FC080-XL Konik Makaralı Rulman 80x160x45 mm",
+"crumbs": [
+"RULMAN",
+"KONİK MAKARALI RULMANLAR",
+"FAG T7FC080-XL Konik Makaralı Rulman 80x160x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "FAG T7FC080-XL"
+},
+{
+"l": "Marka",
+"v": "FAG (Schaeffler)"
+},
+{
+"l": "Tip",
+"v": "Konik Makaralı Rulman"
+},
+{
+"l": "İç Çap",
+"v": "80 mm"
+},
+{
+"l": "Dış Çap",
+"v": "160 mm"
+},
+{
+"l": "Yükseklik",
+"v": "45 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "285 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "315 kN"
+},
+{
+"l": "Limit Devir",
+"v": "5100 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "3750 d/dk"
+},
+{
+"l": "Kafes",
+"v": "Makara kılavuzlu çelik sac pencere kafes"
+},
+{
+"l": "Tolerans",
+"v": "Normal (ISO 492:2023)"
+},
+{
+"l": "Sıcaklık",
+"v": "-30 / +120 °C"
+},
+{
+"l": "Ağırlık",
+"v": "3,924 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "80 mm"
+},
+{
+"l": "Dış Çap",
+"v": "160 mm"
+},
+{
+"l": "Yükseklik",
+"v": "45 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "285 kN"
+},
+{
+"l": "Statik Yük",
+"v": "315 kN"
+},
+{
+"l": "Limit Devir",
+"v": "5100 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "3,924 kg"
+}
+]
+},
+{
+"path": "/ws22210-e1-xl-k-2rsr-fag-oynak-makarali-rulman-50x90x28-63429",
+"title": "FAG WS22210-E1-XL-K-2RSR Oynak Makaralı Rulman 50x90x28 mm",
+"crumbs": [
+"RULMAN",
+"OYNAK MAKARALI RULMANLAR",
+"FAG WS22210-E1-XL-K-2RSR Oynak Makaralı Rulman 50x90x28 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "FAG WS22210-E1-XL-K-2RSR"
+},
+{
+"l": "Marka",
+"v": "FAG (Schaeffler)"
+},
+{
+"l": "Tip",
+"v": "Oynak Makaralı Rulman"
+},
+{
+"l": "Delik Çapı",
+"v": "50 mm"
+},
+{
+"l": "Dış Çap",
+"v": "90 mm"
+},
+{
+"l": "Genişlik",
+"v": "28 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "109 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "107 kN"
+},
+{
+"l": "Limit Devir",
+"v": "2440 d/dk"
+},
+{
+"l": "Kafes",
+"v": "Sac kafes"
+},
+{
+"l": "Sızdırmazlık",
+"v": "İki tarafta conta, normal sıcaklık (2RSR)"
+},
+{
+"l": "Delik",
+"v": "Konik delik, 1:12 koniklik (K)"
+},
+{
+"l": "İç Boşluk",
+"v": "normal radyal iç boşluk (CN)"
+},
+{
+"l": "Sıcaklık",
+"v": "-30 / +100 °C"
+},
+{
+"l": "Ağırlık",
+"v": "0,67 kg"
+}
+],
+"onyazi": [
+{
+"l": "Delik Çapı",
+"v": "50 mm"
+},
+{
+"l": "Dış Çap",
+"v": "90 mm"
+},
+{
+"l": "Genişlik",
+"v": "28 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "109 kN"
+},
+{
+"l": "Statik Yük",
+"v": "107 kN"
+},
+{
+"l": "Limit Devir",
+"v": "2440 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,67 kg"
+}
+]
+},
+{
+"path": "/ws22308-e1-xl-2rsr-fag-oynak-makarali-rulman-40x90x38-63446",
+"title": "FAG WS22308-E1-XL-2RSR Oynak Makaralı Rulman 40x90x38 mm",
+"crumbs": [
+"RULMAN",
+"OYNAK MAKARALI RULMANLAR",
+"FAG WS22308-E1-XL-2RSR Oynak Makaralı Rulman 40x90x38 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "FAG WS22308-E1-XL-2RSR"
+},
+{
+"l": "Marka",
+"v": "FAG (Schaeffler)"
+},
+{
+"l": "Tip",
+"v": "Oynak Makaralı Rulman"
+},
+{
+"l": "Delik Çapı",
+"v": "40 mm"
+},
+{
+"l": "Dış Çap",
+"v": "90 mm"
+},
+{
+"l": "Genişlik",
+"v": "38 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "156 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "149 kN"
+},
+{
+"l": "Limit Devir",
+"v": "1890 d/dk"
+},
+{
+"l": "Kafes",
+"v": "Sac kafes"
+},
+{
+"l": "Sızdırmazlık",
+"v": "İki tarafta conta, normal sıcaklık (2RSR)"
+},
+{
+"l": "Delik",
+"v": "Silindirik delik"
+},
+{
+"l": "İç Boşluk",
+"v": "normal radyal iç boşluk (CN)"
+},
+{
+"l": "Sıcaklık",
+"v": "-30 / +100 °C"
+},
+{
+"l": "Ağırlık",
+"v": "1,16 kg"
+}
+],
+"onyazi": [
+{
+"l": "Delik Çapı",
+"v": "40 mm"
+},
+{
+"l": "Dış Çap",
+"v": "90 mm"
+},
+{
+"l": "Genişlik",
+"v": "38 mm"
+},
+{
+"l": "Marka",
+"v": "FAG"
+},
+{
+"l": "Dinamik Yük",
+"v": "156 kN"
+},
+{
+"l": "Statik Yük",
+"v": "149 kN"
+},
+{
+"l": "Limit Devir",
+"v": "1890 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "1,16 kg"
+}
+]
+},
+{
+"path": "/81111-tv-ina-eksenel-silindirik-makarali-rulman-55x78x16-63545",
+"title": "INA 81111-TV Eksenel Silindirik Makaralı Rulman 55x78x16 mm",
+"crumbs": [
+"RULMAN",
+"EKSENEL MAKARALI VE İĞNELİ RULMANLAR",
+"INA 81111-TV Eksenel Silindirik Makaralı Rulman 55x78x16 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "81111-TV"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "Eksenel Silindirik Makaralı Rulman"
+},
+{
+"l": "İç Çap (d)",
+"v": "55 mm"
+},
+{
+"l": "Gövde Pulu Dış Çapı (D)",
+"v": "78 mm"
+},
+{
+"l": "Yükseklik (T)",
+"v": "16 mm"
+},
+{
+"l": "Eksenel Dinamik Yük (Ca)",
+"v": "90 kN"
+},
+{
+"l": "Eksenel Statik Yük (C0a)",
+"v": "300 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "4.350 d/dk"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-30 / +120 °C"
+},
+{
+"l": "Ağırlık",
+"v": "0,23 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "55 mm"
+},
+{
+"l": "Gövde Pulu Dış Çapı",
+"v": "78 mm"
+},
+{
+"l": "Yükseklik",
+"v": "16 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Eksenel Dinamik Yük",
+"v": "90 kN"
+},
+{
+"l": "Eksenel Statik Yük",
+"v": "300 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "4.350 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,23 kg"
+}
+]
+},
+{
+"path": "/nk42-30-xl-ina-igneli-rulman-66569",
+"title": "INA NK42/30-XL İğneli Rulman 42x52x30 mm",
+"crumbs": [
+"RULMAN",
+"İĞNELİ RULMANLAR",
+"INA NK42/30-XL İğneli Rulman 42x52x30 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "NK42/30-XL"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "İğneli Rulman"
+},
+{
+"l": "İğne Altı Çapı (Fw)",
+"v": "42 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "52 mm"
+},
+{
+"l": "Dış Bilezik Genişliği (C)",
+"v": "30 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "44,5 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "82 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "10.900 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "6.400 d/dk"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-30 / +120 °C"
+},
+{
+"l": "Ağırlık",
+"v": "0,128 kg"
+}
+],
+"onyazi": [
+{
+"l": "İğne Altı Çapı",
+"v": "42 mm"
+},
+{
+"l": "Dış Çap",
+"v": "52 mm"
+},
+{
+"l": "Dış Bilezik Genişliği",
+"v": "30 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Dinamik Yük",
+"v": "44,5 kN"
+},
+{
+"l": "Statik Yük",
+"v": "82 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "10.900 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "6.400 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,128 kg"
+}
+]
+},
+{
+"path": "/rnao50x62x20-ina-igneli-rulman-67666",
+"title": "INA RNAO50X62X20 İğneli Rulman 50x62x20 mm",
+"crumbs": [
+"RULMAN",
+"İĞNELİ RULMANLAR",
+"INA RNAO50X62X20 İğneli Rulman 50x62x20 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "RNAO50X62X20"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "İğneli Rulman"
+},
+{
+"l": "İğne Altı Çapı (Fw)",
+"v": "50 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "62 mm"
+},
+{
+"l": "Dış Bilezik Genişliği (C)",
+"v": "20 mm"
+},
+{
+"l": "Genişlik",
+"v": "20 mm"
+},
+{
+"l": "Dinamik Yük (Cr)",
+"v": "26,5 kN"
+},
+{
+"l": "Statik Yük (C0r)",
+"v": "60 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "9.300 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "5.800 d/dk"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-30 / +120 °C"
+},
+{
+"l": "Ağırlık",
+"v": "0,14 kg"
+}
+],
+"onyazi": [
+{
+"l": "İğne Altı Çapı",
+"v": "50 mm"
+},
+{
+"l": "Dış Çap",
+"v": "62 mm"
+},
+{
+"l": "Genişlik",
+"v": "20 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Dinamik Yük",
+"v": "26,5 kN"
+},
+{
+"l": "Statik Yük",
+"v": "60 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "9.300 d/dk"
+},
+{
+"l": "Referans Devir",
+"v": "5.800 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,14 kg"
+}
+]
+},
+{
+"path": "/sto12-ina-kam-makarasi-saplamasiz-tip-12x32x118-68577",
+"title": "INA STO12 Saplamasız Kam Makarası 12x32x11,8 mm",
+"crumbs": [
+"RULMAN",
+"KAM MAKARALARI VE RULMANLARI",
+"INA STO12 Saplamasız Kam Makarası 12x32x11,8 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "STO12"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "Saplamasız Kam Makarası"
+},
+{
+"l": "İç Çap (d)",
+"v": "12 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "32 mm"
+},
+{
+"l": "Dış Bilezik Genişliği (C)",
+"v": "11,8 mm"
+},
+{
+"l": "Dinamik Yük (Cr w)",
+"v": "9 kN"
+},
+{
+"l": "Statik Yük (C0r w)",
+"v": "10,4 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "4.500 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,056 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "12 mm"
+},
+{
+"l": "Dış Çap",
+"v": "32 mm"
+},
+{
+"l": "Dış Bilezik Genişliği",
+"v": "11,8 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Dinamik Yük",
+"v": "9 kN"
+},
+{
+"l": "Statik Yük",
+"v": "10,4 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "4.500 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,056 kg"
+}
+]
+},
+{
+"path": "/sto8-tv-ina-kam-makarasi-saplamasiz-tip-8x24x98-68596",
+"title": "INA STO8-TV Saplamasız Kam Makarası 8x24x9,8 mm",
+"crumbs": [
+"RULMAN",
+"KAM MAKARALARI VE RULMANLARI",
+"INA STO8-TV Saplamasız Kam Makarası 8x24x9,8 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "STO8-TV"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "Saplamasız Kam Makarası"
+},
+{
+"l": "İç Çap (d)",
+"v": "8 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "24 mm"
+},
+{
+"l": "Dış Bilezik Genişliği (C)",
+"v": "9,8 mm"
+},
+{
+"l": "Dinamik Yük (Cr w)",
+"v": "4,2 kN"
+},
+{
+"l": "Statik Yük (C0r w)",
+"v": "5,6 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "8.000 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,027 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "8 mm"
+},
+{
+"l": "Dış Çap",
+"v": "24 mm"
+},
+{
+"l": "Dış Bilezik Genişliği",
+"v": "9,8 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Dinamik Yük",
+"v": "4,2 kN"
+},
+{
+"l": "Statik Yük",
+"v": "5,6 kN"
+},
+{
+"l": "Sınır Devir",
+"v": "8.000 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,027 kg"
+}
+]
+},
+{
+"path": "/zklf40115-2rs-pe-ina-eksenel-acisal-bilyali-rulman-40x115x46-68780",
+"title": "INA ZKLF40115-2RS-PE Eksenel Eğik Bilyalı Rulman 40x115x46 mm",
+"crumbs": [
+"RULMAN",
+"AÇISAL TEMASLI RULMANLAR",
+"INA ZKLF40115-2RS-PE Eksenel Eğik Bilyalı Rulman 40x115x46 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "ZKLF40115-2RS-PE"
+},
+{
+"l": "Marka",
+"v": "INA (Schaeffler)"
+},
+{
+"l": "Ürün Tipi",
+"v": "Eksenel Eğik Bilyalı Rulman"
+},
+{
+"l": "İç Çap (d)",
+"v": "40 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "115 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "46 mm"
+},
+{
+"l": "Eksenel Dinamik Yük (Ca)",
+"v": "72 kN"
+},
+{
+"l": "Eksenel Statik Yük (C0a)",
+"v": "149 kN"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-30 / +120 °C"
+},
+{
+"l": "Ağırlık",
+"v": "2,54 kg"
+}
+],
+"onyazi": [
+{
+"l": "İç Çap",
+"v": "40 mm"
+},
+{
+"l": "Dış Çap",
+"v": "115 mm"
+},
+{
+"l": "Genişlik",
+"v": "46 mm"
+},
+{
+"l": "Marka",
+"v": "INA"
+},
+{
+"l": "Eksenel Dinamik Yük",
+"v": "72 kN"
+},
+{
+"l": "Eksenel Statik Yük",
+"v": "149 kN"
+},
+{
+"l": "Ağırlık",
+"v": "2,54 kg"
+}
+]
+},
+{
+"path": "/bando-164-xl-400-mm-zaman-triger-kayisi-69645",
+"title": "Bando 164 XL 400 MM Zaman (Triger) Kayışı 416,56 mm",
+"crumbs": [
+"KAYIŞ",
+"ZAMAN KAYIŞLARI",
+"Bando 164 XL 400 MM Zaman (Triger) Kayışı 416,56 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "164 XL 400 MM"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Zaman (Triger) Kayışı"
+},
+{
+"l": "Profil",
+"v": "XL"
+},
+{
+"l": "Diş Adımı",
+"v": "5,08 mm"
+},
+{
+"l": "Dişli Yüz",
+"v": "Tek"
+},
+{
+"l": "Diş Sayısı",
+"v": "82"
+},
+{
+"l": "Adım Uzunluğu",
+"v": "416,56 mm"
+},
+{
+"l": "Toplam Kalınlık",
+"v": "2,25 mm"
+},
+{
+"l": "Diş Yüksekliği",
+"v": "1,25 mm"
+},
+{
+"l": "Gövde",
+"v": "Kloropren kauçuk"
+}
+],
+"onyazi": [
+{
+"l": "Diş Adımı",
+"v": "5,08 mm"
+},
+{
+"l": "Adım Uzunluğu",
+"v": "416,56 mm"
+},
+{
+"l": "Diş Sayısı",
+"v": "82"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Dişli Yüz",
+"v": "Tek"
+},
+{
+"l": "Toplam Kalınlık",
+"v": "2,25 mm"
+},
+{
+"l": "Diş Yüksekliği",
+"v": "1,25 mm"
+},
+{
+"l": "Gövde",
+"v": "Kloropren kauçuk"
+}
+]
+},
+{
+"path": "/t10-0690-ug-200-mm-bando-poliuretan-zaman-kayisi-t10-690-mm-74201",
+"title": "Bando T10 0690 UG 200 MM Poliüretan Zaman (Triger) Kayışı 690 mm",
+"crumbs": [
+"KAYIŞ",
+"ZAMAN KAYIŞLARI",
+"Bando T10 0690 UG 200 MM Poliüretan Zaman (Triger) Kayışı 690 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "T10 0690 UG 200 MM"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Tip",
+"v": "Poliüretan Zaman (Triger) Kayışı"
+},
+{
+"l": "Profil",
+"v": "T10"
+},
+{
+"l": "Diş Adımı",
+"v": "10 mm"
+},
+{
+"l": "Dişli Yüz",
+"v": "Tek"
+},
+{
+"l": "Diş Sayısı",
+"v": "69"
+},
+{
+"l": "Adım Uzunluğu",
+"v": "690 mm"
+},
+{
+"l": "Toplam Kalınlık",
+"v": "4,5 mm"
+},
+{
+"l": "Diş Yüksekliği",
+"v": "2,5 mm"
+},
+{
+"l": "Gövde",
+"v": "Poliüretan"
+}
+],
+"onyazi": [
+{
+"l": "Diş Adımı",
+"v": "10 mm"
+},
+{
+"l": "Adım Uzunluğu",
+"v": "690 mm"
+},
+{
+"l": "Diş Sayısı",
+"v": "69"
+},
+{
+"l": "Marka",
+"v": "Bando"
+},
+{
+"l": "Dişli Yüz",
+"v": "Tek"
+},
+{
+"l": "Toplam Kalınlık",
+"v": "4,5 mm"
+},
+{
+"l": "Diş Yüksekliği",
+"v": "2,5 mm"
+},
+{
+"l": "Gövde",
+"v": "Poliüretan"
+}
+]
+},
+{
+"path": "/mg35a1-65-wanda-forklift-direk-mast-makara-rulmani-81959",
+"title": "WANDA MG35A1-65 Forklift Rulmanı",
+"crumbs": [
+"RULMAN",
+"FORKLİFT RULMANLARI",
+"WANDA MG35A1-65 Forklift Rulmanı"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Ürün Kodu",
+"v": "MG35A1-65"
+},
+{
+"l": "İç Çap (d)",
+"v": "35 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "95 mm"
+},
+{
+"l": "Genişlik (C/B)",
+"v": "28,5/21 mm"
+},
+{
+"l": "Marka",
+"v": "WANDA"
+}
+]
+},
+{
+"path": "/mg60r1-6-wanda-forklift-direk-mast-makara-rulmani-82318",
+"title": "WANDA MG60R1-6 Forklift Rulmanı",
+"crumbs": [
+"RULMAN",
+"FORKLİFT RULMANLARI",
+"WANDA MG60R1-6 Forklift Rulmanı"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "Ürün Kodu",
+"v": "MG60R1-6"
+},
+{
+"l": "İç Çap (d)",
+"v": "60 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "107,5 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "38,1 mm"
+},
+{
+"l": "Marka",
+"v": "WANDA"
+}
+]
+},
+{
+"path": "/ez-01-vkv-150-f-id-emes-doner-tablali-frenli-teker-150x45-mm-84072",
+"title": "EMES EZ 01 VKV 150 F I.D. Döner Tablalı Frenli Döküm Tekerlek 150x45 mm",
+"crumbs": [
+"TEKERLEKLER",
+"ORTA SANAYİ TİPİ TEKERLEKLER",
+"EMES EZ 01 VKV 150 F I.D. Döner Tablalı Frenli Döküm Tekerlek 150x45 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EZ 01 VKV 150 F I.D."
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EZ (Orta Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "45 mm"
+},
+{
+"l": "Kasnak",
+"v": "Döküm"
+},
+{
+"l": "Kaplama",
+"v": "Döküm"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-40 °C / +600 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "150 mm"
+},
+{
+"l": "Genişlik",
+"v": "45 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Döküm"
+},
+{
+"l": "Yataklama",
+"v": "Kendinden burçlu"
+},
+{
+"l": "Fren",
+"v": "Var"
+}
+]
+},
+{
+"path": "/evy-01-vbp-300-f-s-emes-doner-tablali-frenli-teker-300x70-mm-84197",
+"title": "EMES EVY 01 VBP 300 F S Döner Tablalı Frenli Poliüretan Tekerlek 300x70 mm",
+"crumbs": [
+"TEKERLEKLER",
+"EKSTRA AĞIR SANAYİ TİPİ TEKERLEKLER",
+"EMES EVY 01 VBP 300 F S Döner Tablalı Frenli Poliüretan Tekerlek 300x70 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "EVY 01 VBP 300 F S"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Seri",
+"v": "EVY (Ekstra Ağır Sanayi Tipi Tekerlekler)"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı / Frenli"
+},
+{
+"l": "Teker Çapı",
+"v": "300 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "70 mm"
+},
+{
+"l": "Kasnak",
+"v": "Döküm"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Çalışma Sıcaklığı",
+"v": "-20 °C / +70 °C"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "300 mm"
+},
+{
+"l": "Genişlik",
+"v": "70 mm"
+},
+{
+"l": "Bağlantı",
+"v": "Döner Tablalı Frenli"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya"
+},
+{
+"l": "Fren",
+"v": "Var"
+}
+]
+},
+{
+"path": "/vbp-85-6203-17-rulmansiz-emes-yedek-teker-85x60-mm-84233",
+"title": "EMES VBP 85 (6203-Ø17) RULMANSIZ Yedek Teker 85x60 mm",
+"crumbs": [
+"TEKERLEKLER",
+"YEDEK TEKERLER",
+"EMES VBP 85 (6203-Ø17) RULMANSIZ Yedek Teker 85x60 mm"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "VBP 85 (6203-Ø17) RULMANSIZ"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Tip",
+"v": "Yedek teker (maşasız)"
+},
+{
+"l": "Teker Çapı",
+"v": "85 mm"
+},
+{
+"l": "Teker Genişliği",
+"v": "60 mm"
+},
+{
+"l": "Kasnak",
+"v": "Döküm"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya rulmanlı"
+},
+{
+"l": "Rulman / Aks",
+"v": "6203-Ø17"
+}
+],
+"onyazi": [
+{
+"l": "Teker Çapı",
+"v": "85 mm"
+},
+{
+"l": "Genişlik",
+"v": "60 mm"
+},
+{
+"l": "Aks Çapı",
+"v": "17 mm"
+},
+{
+"l": "Marka",
+"v": "EMES"
+},
+{
+"l": "Kaplama",
+"v": "Poliüretan"
+},
+{
+"l": "Yataklama",
+"v": "Bilya"
+}
+]
+},
+{
+"path": "/hk3016v3-ntn-igneli-rulman-30x37x16-90161",
+"title": "NTN HK3016V3 İğneli Rulman",
+"crumbs": [
+"RULMAN",
+"İĞNELİ RULMANLAR",
+"NTN HK3016V3 İğneli Rulman"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "HK3016V3"
+},
+{
+"l": "Marka",
+"v": "NTN"
+},
+{
+"l": "Tip",
+"v": "İğneli Rulman"
+},
+{
+"l": "Dış Çap",
+"v": "37 mm"
+},
+{
+"l": "Dış Bilezik Genişliği (C)",
+"v": "16 mm"
+},
+{
+"l": "Dinamik Yük",
+"v": "18,1 kN"
+},
+{
+"l": "Statik Yük",
+"v": "30 kN"
+},
+{
+"l": "Devir (gres)",
+"v": "5500 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,03 kg"
+},
+{
+"l": "Kafes",
+"v": "Çelik"
+},
+{
+"l": "Kafes Malzemesi",
+"v": "Çelik"
+},
+{
+"l": "Kapak / Conta",
+"v": "Açık tip"
+},
+{
+"l": "Radyal İç Boşluk",
+"v": "Normal"
+},
+{
+"l": "En Düşük Sıcaklık",
+"v": "-40 °C"
+},
+{
+"l": "En Yüksek Sıcaklık",
+"v": "120 °C"
+},
+{
+"l": "İğne İç Çember Çapı Fw",
+"v": "30 mm"
+}
+],
+"onyazi": [
+{
+"l": "Dış Çap",
+"v": "37 mm"
+},
+{
+"l": "Marka",
+"v": "NTN"
+},
+{
+"l": "Dinamik Yük",
+"v": "18,1 kN"
+},
+{
+"l": "Statik Yük",
+"v": "30 kN"
+},
+{
+"l": "Devir (gres)",
+"v": "5500 d/dk"
+},
+{
+"l": "Ağırlık",
+"v": "0,03 kg"
+}
+]
+},
+{
+"path": "/125-ru-19-yinfeng-triger-kayisi-93038",
+"title": "YINFENG 125 RU 19 Triger Kayışı 19 mm genişlik",
+"crumbs": [
+"KAYIŞ",
+"ZAMAN KAYIŞLARI",
+"YINFENG 125 RU 19 Triger Kayışı 19 mm genişlik"
+],
+"specs": [
+{
+"l": "Ürün Kodu",
+"v": "125 RU 19"
+},
+{
+"l": "Marka",
+"v": "YINFENG"
+},
+{
+"l": "Tip",
+"v": "Triger Kayışı"
+},
+{
+"l": "Profil",
+"v": "RU"
+},
+{
+"l": "Hatve",
+"v": "9,525 mm"
+},
+{
+"l": "Kayış Genişliği",
+"v": "19 mm"
+},
+{
+"l": "Diş Sayısı",
+"v": "125"
+}
+],
+"onyazi": [
+{
+"l": "Profil",
+"v": "RU"
+},
+{
+"l": "Diş Sayısı",
+"v": "125"
+},
+{
+"l": "Kayış Genişliği",
+"v": "19 mm"
+},
+{
+"l": "Marka",
+"v": "YINFENG"
+}
+]
+},
+{
+"path": "/nsk-qj320-dort-nokta-temasli-bilyali-rulman-100x215x47-mm-100379",
+"title": "NSK QJ320 Dört Nokta Temaslı Bilyalı Rulman 100x215x47 mm",
+"crumbs": [
+"RULMAN",
+"EĞİK BİLYALI RULMANLAR",
+"NSK QJ320 Dört Nokta Temaslı Bilyalı Rulman 100x215x47 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "100 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "215 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "47 mm"
+},
+{
+"l": "Tip",
+"v": "Dört nokta temaslı bilyalı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "335000 N"
+}
+]
+},
+{
+"path": "/nsk-qj226-dort-nokta-temasli-bilyali-rulman-130x230x40-mm-100390",
+"title": "NSK QJ226 Dört Nokta Temaslı Bilyalı Rulman 130x230x40 mm",
+"crumbs": [
+"RULMAN",
+"EĞİK BİLYALI RULMANLAR",
+"NSK QJ226 Dört Nokta Temaslı Bilyalı Rulman 130x230x40 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "130 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "230 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "40 mm"
+},
+{
+"l": "Tip",
+"v": "Dört nokta temaslı bilyalı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "300000 N"
+}
+]
+},
+{
+"path": "/nsk-nf314-silindirik-makarali-rulman-70x150x35-mm-100786",
+"title": "NSK NF314 Silindirik Makaralı Rulman 70x150x35 mm",
+"crumbs": [
+"RULMAN",
+"TEK SIRALI SİLİNDİRİK MAKARALI RULMAN",
+"NSK NF314 Silindirik Makaralı Rulman 70x150x35 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "70 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "150 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "35 mm"
+},
+{
+"l": "Tip",
+"v": "Silindirik makaralı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "183000 N"
+}
+]
+},
+{
+"path": "/nsk-nf221-silindirik-makarali-rulman-105x190x36-mm-100929",
+"title": "NSK NF221 Silindirik Makaralı Rulman 105x190x36 mm",
+"crumbs": [
+"RULMAN",
+"TEK SIRALI SİLİNDİRİK MAKARALI RULMAN",
+"NSK NF221 Silindirik Makaralı Rulman 105x190x36 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "105 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "190 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "36 mm"
+},
+{
+"l": "Tip",
+"v": "Silindirik makaralı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "247000 N"
+}
+]
+},
+{
+"path": "/nsk-nnu4940-cift-sirali-silindirik-makarali-rulman-200x280x80-mm-101288",
+"title": "NSK NNU4940 Çift Sıralı Silindirik Makaralı Rulman 200x280x80 mm",
+"crumbs": [
+"RULMAN",
+"ÇİFT SIRALI SİLİNDİRİK MAKARALI RULMANLAR",
+"NSK NNU4940 Çift Sıralı Silindirik Makaralı Rulman 200x280x80 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "200 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "280 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "80 mm"
+},
+{
+"l": "Tip",
+"v": "Çift sıralı silindirik makaralı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "700000 N"
+}
+]
+},
+{
+"path": "/nsk-nnu4956kr-cift-sirali-silindirik-makarali-rulman-280x380x100-mm-101305",
+"title": "NSK NNU4956KR Çift Sıralı Silindirik Makaralı Rulman 280x380x100 mm",
+"crumbs": [
+"RULMAN",
+"ÇİFT SIRALI SİLİNDİRİK MAKARALI RULMANLAR",
+"NSK NNU4956KR Çift Sıralı Silindirik Makaralı Rulman 280x380x100 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "280 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "380 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "100 mm"
+},
+{
+"l": "Tip",
+"v": "Çift sıralı silindirik makaralı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "1180000 N"
+}
+]
+},
+{
+"path": "/nsk-180tmp93-eksenel-makarali-rulman-180x300x73-mm-103606",
+"title": "NSK 180TMP93 Eksenel Makaralı Rulman 180x300x73 mm",
+"crumbs": [
+"RULMAN",
+"EKSENEL MAKARALI VE İĞNELİ RULMANLAR",
+"NSK 180TMP93 Eksenel Makaralı Rulman 180x300x73 mm"
+],
+"specs": [],
+"onyazi": [
+{
+"l": "İç Çap (d)",
+"v": "180 mm"
+},
+{
+"l": "Dış Çap (D)",
+"v": "300 mm"
+},
+{
+"l": "Genişlik (B)",
+"v": "73 mm"
+},
+{
+"l": "Tip",
+"v": "Eksenel makaralı rulman"
+},
+{
+"l": "Marka",
+"v": "NSK"
+},
+{
+"l": "Dinamik Yük (C)",
+"v": "1000000 N"
+}
+]
+}
 ]
