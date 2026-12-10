@@ -3127,12 +3127,12 @@ function ayakCiz(o,opt){var s=S(opt.id,opt.dim,260),D=o.D.n,H=o.H.n,h=o.h.n,M=o.
  s.hd('D',cx-w/2,cx+w/2,gy+26,'Ø'+f(D),gy+3);s.G('M',s.T(cx,yt-14,o.M.v));
  s.vd('h',cx+w/2+26,yt,yb,f(h),cx+mw/2+3);s.vd('H',cx+w/2+58,yt,gy,f(H),cx+mw/2+3);
  s.cap(cx,'YAN GÖRÜNÜŞ · ŞEMATİK');return {svg:s.out(),keys:keys(o,['D','M','h','H'])}}
-function manson(o,opt){var s=S(opt.id,opt.dim,250),d=o.d.n,B=o.B.n,D=o.D?o.D.n:0,sc=Math.min(240/B,150/(D||d*1.25)),w=Math.max(40,B*sc),r=d*sc/2,cy=118,x0=110,t1=Math.max(3,r*.07),t2=Math.max(7,r*.2),nw=D?Math.max(12,Math.min(w*.3,26)):0,R=D?Math.max(r+t2+4,D*sc/2):0;
- function strip(sg){return '<path d="M'+x0+','+r1(cy+sg*r)+'L'+r1(x0+w)+','+r1(cy+sg*r)+'L'+r1(x0+w)+','+r1(cy+sg*(r+t1))+'L'+x0+','+r1(cy+sg*(r+t2))+'Z" fill="url(#'+opt.id+'h1)" stroke="'+L+'" stroke-width="1.5" stroke-linejoin="round"/>'}
+function manson(o,opt){var s=S(opt.id,opt.dim,250),d=o.d.n,B=o.B.n,D=o.D?o.D.n:0,sc=Math.min(240/B,150/(D||d*1.25)),w=Math.max(40,B*sc),r=d*sc/2,cy=118,x0=110,t1=Math.max(3,r*.07),t2=Math.max(7,r*.2),nw=D?Math.max(12,Math.min(w*.3,26)):0,R=D?Math.max(r+t2+4,D*sc/2):0,tl=D?t1:t2,tr=D?t2:t1;
+ function strip(sg){return '<path d="M'+x0+','+r1(cy+sg*r)+'L'+r1(x0+w)+','+r1(cy+sg*r)+'L'+r1(x0+w)+','+r1(cy+sg*(r+tr))+'L'+x0+','+r1(cy+sg*(r+tl))+'Z" fill="url(#'+opt.id+'h1)" stroke="'+L+'" stroke-width="1.5" stroke-linejoin="round"/>'}
  s.raw(strip(-1)+strip(1));
- if(D)s.raw('<rect x="'+r1(x0+2)+'" y="'+r1(cy-R)+'" width="'+r1(nw)+'" height="'+r1(R-r-t2)+'" fill="#fff" stroke="'+L+'" stroke-width="1.4"/><rect x="'+r1(x0+2)+'" y="'+r1(cy+r+t2)+'" width="'+r1(nw)+'" height="'+r1(R-r-t2)+'" fill="#fff" stroke="'+L+'" stroke-width="1.4"/>');
+ if(D)s.raw('<rect x="'+r1(x0+2)+'" y="'+r1(cy-R)+'" width="'+r1(nw)+'" height="'+r1(R-r-tl)+'" fill="#fff" stroke="'+L+'" stroke-width="1.4"/><rect x="'+r1(x0+2)+'" y="'+r1(cy+r+tl)+'" width="'+r1(nw)+'" height="'+r1(R-r-tl)+'" fill="#fff" stroke="'+L+'" stroke-width="1.4"/>');
  s.ax(x0-14,cy,x0+w+14,cy);
- s.hd('B',x0,x0+w,cy+(D?R:r+t2)+28,f(B),cy+r+t1+3);s.vd('d',x0+w+26,cy-r,cy+r,'Ø'+f(d),x0+w+3);
+ s.hd('B',x0,x0+w,cy+(D?R:r+t2)+28,f(B),cy+r+tr+3);s.vd('d',x0+w+26,cy-r,cy+r,'Ø'+f(d),x0+w+3);
  if(D)s.vd('D',x0-22,cy-R,cy+R,'Ø'+f(D),x0+2);
  s.cap(230,'KESİT · ŞEMATİK');return {svg:s.out(),keys:keys(o,['d','D','B'])}}
 function zaman(o,opt){var s=S(opt.id,opt.dim,230),x0=24,ps=42,n=4,yt=64,sc=ps/o.p.n,pr=o.hs&&o.ht,hb=pr?Math.max(6,Math.min(40,(o.hs.n-o.ht.n)*sc)):14,hr=pr?Math.max(6,Math.min(40,o.ht.n*sc)):14,W=ps*n,q='M'+x0+','+yt+'L'+(x0+W)+','+yt+'L'+(x0+W)+','+r1(yt+hb);
