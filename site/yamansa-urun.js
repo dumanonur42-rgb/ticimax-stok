@@ -2984,7 +2984,7 @@ function dims(ctx,k){var o=grab(ctx,MAP[k=='xring'?'oring':k],{n:1});if(!o)retur
   if(m&&!o.B.t){var t=[m[1],m[2],m[3]].map(function(s){return parseFloat(s.replace(',','.'))}).sort(function(a,b){return a-b}),v=[o.d.n,o.D.n,o.B.n].sort(function(a,b){return a-b});
    for(var i=0;i<3;i++)if(Math.abs(t[i]-v[i])>0.05&&!(Math.abs(t[i]-o.d.n)<0.05||Math.abs(v[i]-o.d.n)<0.05))return null}}
  else if(k=='oring'||k=='xring'){if(!o.d||!o.W)return null}
- else if(k=='vk'){if(!o.a||!o.h||o.h.n>o.a.n*1.6)return null}
+ else if(k=='vk'){if(!o.a||!o.h||o.h.n>o.a.n*1.6)return null;var ang=NaN,ab=false;(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(nz(s.l)!='profil acisi')return;var m=String(s.v).replace(/\s+/g,'').match(/^(\d+(?:[.,]\d+)?)°$/);if(!m){ab=true;return}var n=parseFloat(m[1].replace(',','.'));if(ang==ang&&ang!=n)ab=true;ang=n});if(ab||!(ang>=20&&ang<=60))return null;o.ang=ang}
  else if(k=='pk'){if(!o.n||!o.p||o.n.n!=Math.round(o.n.n)||o.n.n>40)return null}
  return o}
 function S(id,dim,H){var g=[];
@@ -3031,7 +3031,7 @@ function oring(o,opt,x){var s=S(opt.id,opt.dim,250),fx=108,cy=120,R=74,d=o.d.n,W
  s.cap(fx,'ÖN GÖRÜNÜŞ');s.cap(316,'KESİT A-A');return {svg:s.out(),keys:keys(o,['d','W'])}}
 function loop(s,o,cx,cy,w,h){var r=h/2;s.raw('<rect x="'+r1(cx-w/2)+'" y="'+r1(cy-r)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="none" stroke="'+L+'" stroke-width="5" opacity=".85"/><rect x="'+r1(cx-w/2)+'" y="'+r1(cy-r)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="6 4"/>');
  if(o.Lr)s.G('Lr',s.T(cx,cy+4,'L = '+f(o.Lr.n)))}
-function vk(o,opt){var s=S(opt.id,opt.dim,230),a=o.a.n,h=o.h.n,sc=Math.min(150/a,104/h),w=a*sc,hh=h*sc,bw=Math.max(w*.3,w-2*hh*Math.tan(20*Math.PI/180)),cx=118,yt=62,yb=yt+hh;
+function vk(o,opt){var s=S(opt.id,opt.dim,230),a=o.a.n,h=o.h.n,sc=Math.min(150/a,104/h),w=a*sc,hh=h*sc,bw=Math.max(w*.3,w-2*hh*Math.tan(o.ang/2*Math.PI/180)),cx=118,yt=62,yb=yt+hh;
  s.raw('<path d="M'+r1(cx-w/2)+','+yt+'L'+r1(cx+w/2)+','+yt+'L'+r1(cx+bw/2)+','+r1(yb)+'L'+r1(cx-bw/2)+','+r1(yb)+'Z" fill="url(#'+opt.id+'h1)" stroke="'+L+'" stroke-width="1.6" stroke-linejoin="round"/>');
  s.hd('a',cx-w/2,cx+w/2,yt-16,f(a),yt-3);s.vd('h',cx+w/2+24,yt,yb,f(h),cx+bw/2+3);
  loop(s,o,342,yt+52,170,74);s.cap(cx,'KESİT');s.cap(342,'KAYIŞ');return {svg:s.out(),keys:keys(o,['a','h','Lr'])}}
