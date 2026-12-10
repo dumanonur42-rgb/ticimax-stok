@@ -39,16 +39,19 @@ var LBL={
    harflerin anlamı tipe göre değişir, tip ürün adından okunur */
 var PG=[[/PILLOW BLOCK YATAKLI RULMAN/,'KP'],[/IKI DELIKLI FLANSLI YATAKLI RULMAN/,'KFL'],[/DORT DELIKLI FLANSLI YATAKLI RULMAN/,'KF']];
 var PK={KP:{H:/^H$/,H2:/^H2$/,L:/^L$/,J:/^J$/},KFL:{H:/^H$/,L:/^L$/,J:/^J$/,T:/^A1$/},KF:{L:/^L$/,J:/^J$/,T:/^A1$/}};
-function pgrp(ctx){var t=norm(ctx.title);if(!/^RHP /.test(t))return null;for(var i=0;i<PG.length;i++)if(PG[i][0].test(t))return PG[i][1];return null}
+/* INA / FAG gövdeli üniteler: ölçüler sayfada adı ve harfiyle yazılı */
+var SK={KP:{H:/^Merkez Yüksekliği \(H\)$/,H2:/^Toplam Yükseklik \(H2\)$/,L:/^(Taban Uzunluğu|Boy) \(L\)$/,J:/^Cıvata Aralığı \(J\)$/},KFL:{H:/^Flanş Boyu \(H\)$/,L:/^Flanş Genişliği \(L\)$/,J:/^(Cıvata Aralığı|Delik Bölüm Dairesi) \(J\)$/,T:/^Flanş Kalınlığı \(A1\)$/},KF:{L:/^Flanş Kenarı \(L\)$/,J:/^Cıvata Aralığı \(J\)$/,T:/^Flanş Kalınlığı \(A1\)$/}};
+function sch(ctx){return /^(INA|FAG) /.test(norm(ctx.title))}
+function pgrp(ctx){var t=norm(ctx.title);if(sch(ctx)){if(/ AYAKLI YATAKLI RULMAN/.test(t))return 'KP';if(/ FLANSLI YATAKLI RULMAN/.test(t))return one(ctx.specs,SK.KF.L)!=null?'KF':one(ctx.specs,SK.KFL.H)!=null?'KFL':null;return null}if(!/^RHP /.test(t))return null;for(var i=0;i<PG.length;i++)if(PG[i][0].test(t))return PG[i][1];return null}
 function one(list,re){var r=null,n=0;(list||[]).forEach(function(x){if(re.test(String(x.l).replace(/\s+/g,' ').replace(/^ | $/g,''))){n++;r=x.v}});return n===1?r:null}
 function mm(v){var m=/^(\d+(?:[.,]\d+)?) ?mm$/.exec(String(v).replace(/\s+/g,' ').replace(/^ | $/g,''));return m?parseFloat(m[1].replace(',','.')):NaN}
 /* mil çapı: "35 mm" ya da inç kesri ("1-1/4 inç" = 31,75 mm, birim çevirisi) */
 function shaft(v){v=String(v).replace(/\s+/g,' ').replace(/^ | $/g,'');var a=mm(v);if(a>0)return a;
   var m=/^(?:(\d+)[- ])?(\d+)\/(\d+) ?(?:inc|inç|")$/i.exec(v);if(m)return Math.round(((+m[1]||0)+m[2]/m[3])*25.4*1000)/1000;
   m=/^(\d+(?:[.,]\d+)?) ?(?:inc|inç|")$/i.exec(v);return m?Math.round(parseFloat(m[1].replace(',','.'))*25.4*1000)/1000:NaN}
-function pdims(ctx,g){var D={},k,v,q=PK[g];
+function pdims(ctx,g){var D={},k,v,q=(sch(ctx)?SK:PK)[g];
   for(k in q){v=one(ctx.specs,q[k]);if(v==null)continue;v=mm(v);if(!(v>0))return null;D[k]=v}
-  v=spec(ctx,/^MIL CAPI$/);if(v==null)return null;D.d=shaft(v);
+  v=spec(ctx,/^MIL CAPI( \(D\))?$/);if(v==null)return null;D.d=shaft(v);
   if((g==='KFL'||g==='KF')&&!(D.T>0))return null;
   if(D.T)D.A2=D.T*.6;
   for(var i=0;i<REQ[g].length;i++)if(!(D[REQ[g][i]]>0))return null;
