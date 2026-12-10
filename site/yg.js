@@ -25,8 +25,19 @@ var TECH=/\d\s*(mm|cm|kg|gr?|kn|n|rpm|d\/dk|°c|bar|nm)\b/i;specs=specs.filter(f
 var order=specs.filter(function(s){return s.k}).sort(function(a,b){return 'dDB'.indexOf(a.k)-'dDB'.indexOf(b.k)}).concat(specs.filter(function(s){return !s.k}));
 function f(n){return String(n).replace('.',',')}
 var drawModules=window.YDRAW||{},moduleMatched=false;
-Object.keys(drawModules).sort().some(function(k){var m=drawModules[k];if(!m||typeof m.match!='function')return false;try{if(m.match(ctx)){ydrawMod=m;moduleMatched=true;return true}}catch(e){}return false});
-if(moduleMatched){hasDraw=false;try{ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'});if(!(ydrawResult&&ydrawResult.svg)&&drawModules.zz_genel&&ydrawMod!==drawModules.zz_genel&&drawModules.zz_genel.match(ctx)){ydrawMod=drawModules.zz_genel;ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'})}if(ydrawResult&&ydrawResult.svg){var red=ydrawMod.draw(ctx,{dim:'#d0101e',id:'yd2'});if(red&&red.svg){ydrawBig=red.svg;hasDraw=true}}}catch(e){ydrawResult=null;hasDraw=false}
+function pickDraw(){ydrawMod=null;ydrawResult=null;ydrawBig='';var matched=false;
+Object.keys(drawModules).sort().some(function(k){var m=drawModules[k];if(!m||typeof m.match!='function')return false;try{if(m.match(ctx)){ydrawMod=m;matched=true;return true}}catch(e){}return false});
+if(matched){hasDraw=false;try{ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'});if(!(ydrawResult&&ydrawResult.svg)&&drawModules.zz_genel&&ydrawMod!==drawModules.zz_genel&&drawModules.zz_genel.match(ctx)){ydrawMod=drawModules.zz_genel;ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'})}if(ydrawResult&&ydrawResult.svg){var red=ydrawMod.draw(ctx,{dim:'#d0101e',id:'yd2'});if(red&&red.svg){ydrawBig=red.svg;hasDraw=true}}}catch(e){ydrawResult=null;hasDraw=false}}
+return matched}
+moduleMatched=pickDraw();
+// çizim çıkmadıysa açıklamadaki teknik tablo satırları (etiket | değer) da okunur; yalnızca sayfada yazan değerler
+if(!hasDraw){var tbl=[];[].forEach.call(document.querySelectorAll('#divTabOzellikler tr'),function(tr){var c=[].filter.call(tr.children,function(e){return /^T[HD]$/.test(e.tagName)});if(c.length!=2)return;
+ var l=c[0].textContent.replace(/\s+/g,' ').trim().replace(/\s*:$/,''),v=c[1].textContent.replace(/\s+/g,' ').trim();if(!l||!v)return;
+ var m=/ ?\((mm|inch|inç)\)$/i.exec(l);if(m){if(m[1].toLowerCase()!='mm'||!/^\d+(?:[.,]\d+)?$/.test(v))return;l=l.slice(0,m.index);v+=' mm'}
+ tbl.push({l:l,v:v})});
+ if(window.YG_TBL)tbl=window.YG_TBL;
+ if(tbl.length){var c0=ctx;ctx={path:c0.path,title:c0.title,crumbs:c0.crumbs,specs:rawSpecs.concat(tbl),onyazi:c0.onyazi,num:c0.num,data:c0.data};var m2=pickDraw();if(hasDraw)moduleMatched=m2;else{ctx=c0;ydrawResult=null}}}
+if(moduleMatched){
  if(!hasDraw)ydrawResult=null;
  if(ydrawResult){var keyLabels={};var moduleKeys=(ydrawResult.keys||[]).filter(function(s){return s&&s.k&&s.l&&s.v!=null}).map(function(s){keyLabels[String(s.l).trim().toLowerCase()]=true;var v=String(s.v),n=num(s.v);return{k:s.k,l:s.l,v:s.v,n:n,u:/mm/i.test(v)?'mm':'',moduleKey:true,moduleNumeric:/^\s*-?\d+(?:[.,]\d+)?\s*(?:mm)?\s*$/i.test(v)}});
   var extraSpecs=specs.filter(function(s){return !s.k&&!keyLabels[String(s.l).trim().toLowerCase()]});
