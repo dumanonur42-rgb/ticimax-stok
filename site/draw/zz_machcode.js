@@ -5,7 +5,7 @@ function nz(s){return String(s==null?'':s).replace(/[İIı]/g,'i').toLowerCase()
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function txt(x,y,s,dim,anc,size){return '<text x="'+x+'" y="'+y+'" fill="'+dim+'" font-size="'+(size||11)+'" font-weight="700" text-anchor="'+(anc||'middle')+'" font-family="inherit" stroke="#fff" stroke-width="3" paint-order="stroke">'+esc(s)+'</text>'}
 function hatch(id){return '<pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern>'}
-function dec(ctx){var t=String(ctx.title||'').toUpperCase().replace(/\s+/g,' '),m;
+function dec(ctx){var t=String(ctx.title||'').toUpperCase().replace(/\s+/g,' '),m;t=t.replace(/\b(BKC|BKB|BSB|BSC|BYB|BYC|BTVB|BTVC|BTV|BTVBK)\s+(\d{2})\s+(\d{2})\s+(\d{2})\b/g,'$1 $2$3$4');t=t.replace(/\b(PTB1P|PTB1|PT1)\s+(\d{2})\s+(\d{2})\b/g,'$1 $2$3');t=t.replace(/\b(SMB|SMK)\s+(\d{2})X(\d{2})\b/g,'$1 $2$3');t=t.replace(/\b(KKAB|KKA|İAB|IAB|İA|IA|PAM|PAMD|PAİMD|PAIM|PAİM|PMA|PAMB|MAİM|MAIM)\s+(\d{2})\s+(\d{2})\s+(\d{2})\b/g,'$1 $2$3$4');
  if(m=t.match(/\b(TBP|TCBP|TBBP|TCCP|TCP)\s*(\d{4,6})\b/)){var n=m[2],d=+n.slice(0,n.length-2),h=+n.slice(-2);return {tip:'takoz',code:m[1]+' '+n,D:d,H:h}}
  if(m=t.match(/\b(BKC|BKB)\s*(\d{6})\b/)){var q0=m[2];return {tip:'kelebek',code:m[1]+' '+q0,D:+q0.slice(0,2),b:+q0.slice(2,4),H:+q0.slice(4)}}
  if(m=t.match(/\b(BYB|BYC)\s*(\d{6})\b/)){var qy=m[2];return {tip:'yaprak',code:m[1]+' '+qy,D:+qy.slice(0,2),b:+qy.slice(2,4),H:+qy.slice(4)}}
