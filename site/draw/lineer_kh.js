@@ -10,7 +10,9 @@ function dims(ctx){
   var o={},bad=false;
   (ctx.specs||[]).forEach(function(s){
     var k,m,n;
-    for(k in labels)if(s.l===labels[k]){
+    var ll=String(s.l||'').replace(/İ/g,'i');
+    if(/^iç\s*çap/i.test(ll))k='d';else if(/^dış\s*çap/i.test(ll))k='D';else if(/^(boy|uzunluk|gövde\s*uzunluğu)(\s*\(l\))?\s*$/i.test(ll)||/^gövde\s*uzunluğu\s*l$/i.test(ll))k='L';else k=null;
+    if(k){
       m=String(s.v||'').trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:mm)?$/i);
       n=m?Number(m[1].replace(',','.')):NaN;
       if(!isFinite(n)||!(n>0)||(o[k]!=null&&o[k]!==n))bad=true;

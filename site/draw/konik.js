@@ -12,6 +12,11 @@ var LB={d:/^IC CAP/,D:/^DIS CAP/,B:/^(KALINLIK|IC BILEZIK GENISLIGI)/,E:/^(E OLC
 function grab(c){var o={},num=c.num||function(v){var m=String(v).replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):NaN};
  [c.specs||[],c.onyazi||[]].forEach(function(arr){arr.forEach(function(s){for(var k in LB)if(!o[k]&&LB[k].test(N(s.l).trim())){var n=num(s.v);if(n>0)o[k]={n:n,l:String(s.l).trim(),v:String(s.v).trim()}}})});
  var dt=c.data||{};for(var k in LB)if(!o[k]&&dt[k]>0)o[k]={n:+dt[k],l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Kalınlık (B)',E:'E Ölçüsü',F:'F Ölçüsü'}[k],v:String(dt[k]).replace('.',',')+' mm'};
+ var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[xX×*\d\/])/);
+ if(tm){var tv=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),kk=['d','D','F'],bad=false;
+  kk.forEach(function(k2,i){var n2=tv[i];if(o[k2]&&Math.abs(o[k2].n-n2)>.051)bad=true});
+  if(bad)return {};
+  kk.forEach(function(k2,i){if(!o[k2])o[k2]={n:tv[i],l:{d:'İç Çap (d)',D:'Dış Çap (D)',F:'Toplam Genişlik (T)'}[k2],v:String(tv[i]).replace('.',',')+' mm'}})}
  return o}
 function f(n){return String(Math.round(n*100)/100).replace('.',',')}
 function tw(s){var w=0;for(var i=0;i<s.length;i++)w+=/[0-9]/.test(s[i])?8.2:(s[i]==','?4:11);return w}
@@ -41,7 +46,7 @@ function geo(ri,ro,B,C,T,sh){
 function draw(c,opt){
  opt=opt||{};var o=grab(c);if(!o.d||!o.D||!o.F)return null;
  var hasB=!!o.B,d=o.d.n,D=o.D.n,T=o.F.n,B=hasB?o.B.n:T*.93,hasE=!!o.E,C=hasE?o.E.n:T*.8;
- if(!(D>d&&T>=B&&C<=T&&C>0&&B>0&&T<D))return null;
+ if(!(D>d&&B<T*1.5&&C<=T&&C>0&&B>0&&T>0&&T<D))return null;
  var se=series(c),sh=SH[se]||SH['302'],dim=opt.dim||'#0a2350',ln='#16203a',hat='#9aa6bd',id=opt.id||('kn'+Math.random().toString(36).slice(2,7));
  var ri=d/2,ro=D/2,H=ro-ri,G0=geo(ri,ro,B,C,T,sh);
  // --- yerleşim: ön görünüş ~%40, kesit ~%60

@@ -1,0 +1,43 @@
+/* Forklift mast/zincir makarası rulmanları: Wanda katalog ölçüleri (d,D,D1,C,C1,B) ile şematik kesit.
+   Ekrana yazılan her ölçü ctx.data içindeki doğrulanmış katalog değerinden gelir. */
+(function(){
+function nz(s){return String(s==null?'':s).replace(/[İIı]/g,'i').toLowerCase().replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ').trim()}
+function f(n){return String(Math.round(n*100)/100).replace('.',',')}
+function R(n){return Math.round(n*10)/10}
+function td(ctx){var d=ctx.data||{};if(d.d>0&&d.D>0&&(d.B>0||d.C>0))return d;var m=String(ctx.title||'').replace(',','.').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/);if(m)return {d:+m[1],D:+m[2],B:+m[3],C:+m[3]};return null}
+function match(ctx){var a=nz((ctx.crumbs||[]).join(' | ')+' '+(ctx.title||'')),d=td(ctx)||{};return /forklift|mast makara|zincir makara/.test(a)&&d.d>0&&d.D>0&&(d.B>0||d.C>0)}
+function T(x,y,s,dim,anc,rot){return '<text x="'+R(x)+'" y="'+R(y)+'" fill="'+dim+'" font-size="12" font-weight="700" text-anchor="'+(anc||'middle')+'"'+(rot?' transform="rotate(-90 '+R(x)+' '+R(y)+')"':'')+' stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="inherit">'+s+'</text>'}
+function line(x1,y1,x2,y2,dim,w,m,id){return '<line x1="'+R(x1)+'" y1="'+R(y1)+'" x2="'+R(x2)+'" y2="'+R(y2)+'" stroke="'+dim+'" stroke-width="'+(w||1)+'"'+(m?' marker-start="url(#'+id+'a)" marker-end="url(#'+id+'a)"':'')+'/>'}
+function hd(id,dim,k,x1,x2,y,lab,ly){return '<g class="hl" data-k="'+k+'">'+line(x1,y,x2,y,dim,1.1,1,id)+T((x1+x2)/2,ly==null?y-5:ly,lab,dim)+'</g>'}
+function vd(id,dim,k,x,y1,y2,lab,ex){return '<g class="hl" data-k="'+k+'">'+(ex||'')+line(x,y1,x,y2,dim,1.1,1,id)+T(x-5,(y1+y2)/2,lab,dim,'middle',1)+'</g>'}
+function draw(ctx,opt){var z=td(ctx)||{},d=z.d,D=z.D,B=z.B||z.C,C=z.C||z.B,C1=z.C1,D1=z.D1;if(!(D>d&&B>0))return null;
+ var id=(opt&&opt.id)||'fl',dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd';C=C||B;
+ var sc=Math.min(165/D,170/Math.max(B,C)),R0=D*sc/2,r=d*sc/2,w=B*sc,cw=C*sc,cy=118,cx=245,x0=cx-w/2,x1=cx+w/2,xc0=cx-cw/2,xc1=cx+cw/2;
+ var R1=D1?D1*sc/2:R0*.82,cw1=C1?C1*sc/2:cw*.75,o=[];
+ function rect(x,y,w,h,fill,sw){return '<rect x="'+R(x)+'" y="'+R(y)+'" width="'+R(w)+'" height="'+R(h)+'" fill="'+fill+'" stroke="'+L+'" stroke-width="'+(sw||1.5)+'"/>'}
+ function half(sg){
+  var q='',yy=function(rr){return cy+sg*rr};
+  if(D1){q+='M'+R(xc0)+','+R(yy(R0))+'L'+R(xc1)+','+R(yy(R0))+'L'+R(xc1)+','+R(yy(R1))+'L'+R(x0)+','+R(yy(R1))+'L'+R(x0)+','+R(yy(r))+'L'+R(x1)+','+R(yy(r))+'L'+R(x1)+','+R(yy(R1))+'L'+R(xc1)+','+R(yy(R1))}
+  else q+='M'+R(xc0)+','+R(yy(R0))+'L'+R(xc1)+','+R(yy(R0))+'L'+R(xc1)+','+R(yy(r))+'L'+R(x1)+','+R(yy(r))+'L'+R(x1)+','+R(yy(R0));
+  q+='L'+R(xc0)+','+R(yy(D1?R1:R0))+'Z';return '<path d="'+q+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.5" stroke-linejoin="round"/>'}
+ o.push(half(-1)+half(1));
+ // merkez deliği beyaz bant
+ o.push(rect(x0,cy-r,w,2*r,'#fff',1.4));
+ // zincir makarasında dış kanal/omuz çizgileri
+ if(D1){[-1,1].forEach(function(sg){o.push(line(xc0,cy+sg*R0,xc1,cy+sg*R0,L,1));o.push(line(xc1,cy+sg*R0,xc1,cy+sg*R1,L,1.2))})}
+ o.push('<line x1="'+R(x0-14)+'" y1="'+R(cy)+'" x2="'+R(x1+14)+'" y2="'+R(cy)+'" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>');
+ // ölçüler
+ var dims='';
+ dims+=hd(id,dim,'B',x0,x1,cy+R0+30,f(B),cy+R0+3);
+ if(Math.abs(C-B)>.01)dims+=hd(id,dim,'C',xc0,xc1,cy-R0-18,f(C),cy-R0-3);
+ dims+=vd(id,dim,'D',x1+46,cy-R0,cy+R0,'Ø'+f(D),line(x1+2,cy-R0,x1+52,cy-R0,dim,.6)+line(x1+2,cy+R0,x1+52,cy+R0,dim,.6));
+ dims+=vd(id,dim,'d',x0-30,cy-r,cy+r,'Ø'+f(d),line(x0-2,cy-r,x0-36,cy-r,dim,.6)+line(x0-2,cy+r,x0-36,cy+r,dim,.6));
+ if(D1)dims+=vd(id,dim,'D1',x0-62,cy-R1,cy+R1,'Ø'+f(D1),line(x0-2,cy-R1,x0-68,cy-R1,dim,.6)+line(x0-2,cy+R1,x0-68,cy+R1,dim,.6));
+ if(C1&&Math.abs(C1-C)>.01)dims+=hd(id,dim,'C1',cx-C1*sc/2,cx+C1*sc/2,cy+R0+55,f(C1),cy+R0+45);
+ var keys=[];[['d','İç Çap (d)',d],['D','Dış Çap (D)',D],['D1','Kanal/Omuz Çapı (D1)',D1],['B','İç Bilezik / Toplam Genişlik (B)',B],['C','Dış Bilezik / Kanal Genişliği (C)',C],['C1','Alt Kanal Genişliği (C1)',C1]].forEach(function(q){if(q[2]>0)keys.push({k:q[0],l:q[1],v:f(q[2])+' mm'})});
+ var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="100%" style="display:block">'+defs+o.join('')+dims+'<text x="230" y="242" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.4" text-anchor="middle" opacity=".7" font-family="inherit">KESİT · ŞEMATİK</text></svg>';
+ return {svg:svg,keys:keys}
+}
+(window.YDRAW=window.YDRAW||{}).forklift={match:match,draw:draw};
+})();

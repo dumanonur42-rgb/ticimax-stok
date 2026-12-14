@@ -11,7 +11,9 @@ photos.forEach(function(p){p.src=p.src.replace(/\/cdn-cgi\/image\/[^\/]+\//,'/cd
 if(window.YG_PHOTOS)photos=window.YG_PHOTOS;
 var title='';(function(){var h=document.querySelector('.ProductName h1, h1');if(!h)return;h=h.cloneNode(true);[].forEach.call(h.querySelectorAll('.productcode'),function(e){e.parentNode.removeChild(e)});title=h.textContent||''})();title=title.replace(/\s+/g,' ').trim();
 // --- özellikler (sayfadaki Ürün Özellikleri listesinden; tahmin yok)
-var specs=[];[].forEach.call(document.querySelectorAll('#divTabOzellikler li'),function(li){var st=li.querySelector('strong');if(!st)return;var l=st.textContent.replace(/:\s*$/,'').trim();var v=li.textContent.replace(st.textContent,'').trim();if(l&&v)specs.push({l:l,v:v});});
+var specs=[];function addSpec(l,v){l=String(l||'').replace(/:\s*$/,'').trim();v=String(v||'').trim();if(l&&v&&!specs.some(function(s){return s.l==l&&s.v==v}))specs.push({l:l,v:v})}
+[].forEach.call(document.querySelectorAll('#divTabOzellikler li'),function(li){var st=li.querySelector('strong');if(!st)return;addSpec(st.textContent,li.textContent.replace(st.textContent,''));});
+[].forEach.call(document.querySelectorAll('#divTabOzellikler .teknikDetayItem'),function(x){var a=x.querySelector('.t1'),b=x.querySelector('.t2');if(a&&b)addSpec(a.textContent,b.textContent)});
 if(window.YG_SPECS)specs=window.YG_SPECS;
 var rawSpecs=specs.map(function(s){return{l:s.l,v:s.v}});
 var onyazi=[];[].forEach.call(document.querySelectorAll('#divOnyazi table td'),function(td){var st=td.querySelector('strong');if(!st)return;var l=st.textContent.replace(/:\s*$/,'').trim(),v=td.textContent.replace(st.textContent,'').trim();if(l&&v)onyazi.push({l:l,v:v})});

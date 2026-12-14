@@ -29,9 +29,12 @@ function F(n){return String(Math.round(n*100)/100).replace('.',',')}
 function R(n){return Math.round(n*100)/100}
 function draw(c,opt){opt=opt||{};var st=sub(c);if(st!='tek'&&st!='cift'&&st!='mini')return null;
  var v={},ks=['d','D','H','K','M','B'];for(var i=0;i<ks.length;i++){var p=pick(c,ks[i]);if(p===false)return null;if(p)v[ks[i]]=p}
+ var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[xX×*\d\/])/);
+ if(tm){var q=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),mk=['d','D','H'],bad=false;
+  mk.forEach(function(k2,i2){if(v[k2]&&Math.abs(v[k2].n-q[i2])>.051)bad=true});
+  if(bad)return null;
+  mk.forEach(function(k2,i2){if(!v[k2])v[k2]={k:k2,l:LBL[k2],v:F(q[i2])+' mm',n:q[i2]}})}
  if(!v.d||!v.D||!v.H)return null;var d=v.d.n,D=v.D.n,H=v.H.n;if(!(D>d))return null;
- var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX*]\s*(\d+(?:[.,]\d+)?)\s*[xX*]\s*(\d+(?:[.,]\d+)?)/);
- if(tm){var q=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))});if(q[0]!=d||q[1]!=D||q[2]!=H)return null}
  if(v.K&&!(v.K.n>d&&v.K.n<D))delete v.K;if(v.M&&!(v.M.n>(v.K?v.K.n:d)&&v.M.n<=D))delete v.M;
  if(st=='cift'){if(!v.B||!v.K||!(v.B.n<H*0.6))return null;delete v.M}
  if(st=='mini'){delete v.K;delete v.M;delete v.B}

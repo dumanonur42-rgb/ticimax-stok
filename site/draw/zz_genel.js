@@ -7,22 +7,28 @@ function one(v,unit){var m=String(v).replace(/\s+/g,' ').replace(/^ | $/g,'').ma
 function f(n){return String(Math.round(n*1000)/1000).replace('.',',')}
 function r1(n){return Math.round(n*10)/10}
 /* etiket -> ölçü; aynı anahtar iki kaynakta farklıysa null */
-function grab(ctx,map,nounit,strip){var o={},bad=false;(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){var l=nz(s.l);if(strip)l=l.replace(/ ?\([^)]*\)/g,'').replace(/ (d|fw|ew|bc|c|b|do|di|s3)$/,'');for(var k in map){if(map[k].test(l)){var n=one(s.v,!(nounit&&nounit[k])),du=null;if(!(n>0)&&k=='B'){du=String(s.v).replace(/\s+/g,'').match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)mm$/i);if(du){n=Math.max(parseFloat(du[1].replace(',','.')),parseFloat(du[2].replace(',','.')))}}if(!(n>0)){if(o[k]==null)o[k]={bad:1};return}
-  if(o[k]&&o[k].n!=null&&Math.abs(o[k].n-n)>1e-6)bad=true;else if(!o[k]||o[k].bad)o[k]={n:n,t:du?du[1]+'/'+du[2]:null,l:String(s.l).replace(/\s+/g,' ').replace(/^ | $/g,''),v:String(s.v).replace(/\s+/g,' ').replace(/^ | $/g,'')};return}}});
+function grab(ctx,map,nounit,strip){var o={},bad=false;(ctx.specs||[]).map(function(z){z.__sp=1;return z}).concat(ctx.onyazi||[]).forEach(function(s){var l=nz(s.l);if(strip)l=l.replace(/ ?\([^)]*\)/g,'').replace(/ (d|fw|ew|bc|c\/b|c|b|do|di|s3)$/,'');for(var k in map){if(map[k].test(l)){var n=one(s.v,!(nounit&&nounit[k])),du=null;if(!(n>0)&&k=='B'){du=String(s.v).replace(/\s+/g,'').match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)mm$/i);if(du){n=Math.max(parseFloat(du[1].replace(',','.')),parseFloat(du[2].replace(',','.')))}}if(!(n>0)){if(o[k]==null)o[k]={bad:1};return}
+  if(o[k]&&o[k].n!=null&&Math.abs(o[k].n-n)>1e-6){if(k=='B'){if(!o[k].t)o[k].t=f(o[k].n)+'/'+f(n);o[k].n=Math.max(o[k].n,n)}else if(o[k].sp&&!s.__sp)return;else bad=true}else if(!o[k]||o[k].bad)o[k]={n:n,t:du?du[1]+'/'+du[2]:null,l:String(s.l).replace(/\s+/g,' ').replace(/^ | $/g,''),v:String(s.v).replace(/\s+/g,' ').replace(/^ | $/g,''),sp:!!s.__sp};return}}});
  if(bad)return null;for(var k2 in o)if(o[k2].bad){if(k2=='Lr')delete o[k2];else return null}return o}
 function txt(ctx){return nz((ctx.crumbs||[]).join(' | ')+' | '+(ctx.title||''))}
 function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  var c0=nz((ctx.crumbs||[])[0]),c1=nz((ctx.crumbs||[])[1]);
- if(/takim|kutu|box|serit|\(\d+ adet\)/.test(ti))return null;
+ if(/kutu|box|serit|\(\d+ adet\)/.test(ti)||(/takim/.test(ti)&&!/rulman/.test(ti)))return null;
  if(c0=='tekerlekler')return /masa|aksesuar|yedek parca/.test(c1)?null:'teker';
  if(c0=='matkap ve freze')return /matkap uclari|frezeler/.test(c1)?'takim':null;
  if(c0=='pnomatik')return c1=='pnomatik silindirler'?(/cift milli|yatakli|kayar tablali/.test(ti)?null:'silindir'):c1=='pnomatik hortumlar'?'hortum':null;
  if(c1=='makine ayaklari')return /burc|rotil|pabuc|takoz/.test(ti)?null:'ayak';
  if(c0=='rulman'&&/(gergi|adaptor|cektirme) mansonu/.test(ti))return 'manson';
- if(c1=='kafes ve burclar'&&/flansli burc/.test(ti))return 'fburc';
+ if((c1=='kafes ve burclar'||/kaymali burclar/.test(c1))&&/flansli burc/.test(ti))return 'fburc';
  if(/^rhp /.test(ti)&&/yatakli rulman inserti/.test(ti))return 'insert';
  if(/^(ina|fag) /.test(ti)&&/yatak rulmani/.test(ti)&&(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği/.test(x.l)}))return 'insert';
+ if(/yatak rulmani|yatakli rulman inserti|insert ball bearing/.test(ti)&&!/unitesi|govde|flansli|ayakli|gergi/.test(ti)){var dd=ctx.data||{},hc=dd.C>0||(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği|^C\b/.test(x.l)});return hc?'insert':'zarf'}
+ if(/\begf\d/.test(ti))return 'fburc';
  if(/saplamali kam makarasi/.test(ti))return 'kam';
+ if(/kam makarasi|track roller/.test(ti)&&/\b(natr|natv|nutr|nntr|nast|sto|lr)\d/.test(ti))return 'zarf';
+ if(/kaymali burc|kaymali yatak|sliding bush|plain bush/.test(a))return 'zarf';
+ if(/mafsal rulmani/.test(ti)&&/\bge\d/.test(ti))return 'zarf';
+ if(/gergi rulmani|forklift rulmani/.test(ti))return 'zarf';
  if(/kayis/.test(a)&&/zaman|triger/.test(a)&&!/kasnak|banflex|poliuretan v/.test(a))return 'zaman';
  if(/flans/.test(ti)||(/\bset\b/.test(ti)&&!/kompakt set/.test(ti)))return null;
  if(/kayis/.test(a)){if(/zaman|triger|varyator|poly|yuvarlak|kaplin/.test(a))return null;return /kanalli/.test(a)?'pk':'vk'}
@@ -43,18 +49,26 @@ var MAP={halka:{d:/^(ic cap|igne dizisi ic capi)( \(d\))?$/,D:/^(dis cap|igne di
  manson:{d:/^(mil capi|delik capi)$/,B:/^(manson genisligi|manson boyu|genislik)$/,D:/^somun dis capi$/},
  vk:{a:/^ust genislik$/,h:/^yukseklik$/,Lr:/^(referans boy|uzunluk|etkin uzunluk|dis cevre|ic cevre)$/},
  pk:{n:/^kanal sayisi$/,p:/^kanal (adimi|araligi)$/,Lr:/^(etkin uzunluk|uzunluk)$/}};
-function olcu(ctx,o){var bad=false;(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(!/^olcu \((ic x dis x en|dxdxb|dxdxc\/b)\)$/.test(nz(s.l)))return;
-  var m=String(s.v).replace(/\s+/g,'').match(/^(\d+(?:[.,]\d+)?)[xX×*](\d+(?:[.,]\d+)?)[xX×*](\d+(?:[.,]\d+)?)(mm)?$/);if(!m){bad=true;return}
-  ['d','D','B'].forEach(function(k,i){var n=parseFloat(m[i+1].replace(',','.'));if(o[k]&&Math.abs(o[k].n-n)>1e-6)bad=true;else if(!o[k])o[k]={n:n,l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Genişlik (B)'}[k],v:m[i+1].replace('.',',')+' mm'}})});return !bad}
+function olcu(ctx,o){var bad=false;
+ if(/forklift rulmani/.test(nz(ctx.title))){(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(!/^olcu( bilgisi|ler)?$/.test(nz(s.l)))return;
+  var mm2=String(s.v).replace(/\s+/g,'').match(/(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)[xX×](\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)[xX×](\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)/);if(!mm2)return;
+  ['d','D','B'].forEach(function(kk,ii){var raw=mm2[ii+1],ps=raw.split('/'),ns=ps.map(function(z){return parseFloat(z.replace(',','.'))}),nn=kk=='d'?Math.min.apply(null,ns):Math.max.apply(null,ns);if(!o[kk])o[kk]={n:nn,t:ps.length>1?ps.map(function(z){return z.replace('.',',')}).join('/'):null,l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Genişlik (B)'}[kk],v:(ps.length>1?ps.map(function(z){return z.replace('.',',')}).join('/'):String(nn).replace('.',','))+' mm'}})});
+  if(o.d&&o.D&&o.B)return true}
+ (ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(!/^olcu( bilgisi|ler|ler \(tedarikci notu\)| \((ic x dis x en|dxdxb|dxdxc\/b)\))?$/.test(nz(s.l)))return;
+  var m=String(s.v).replace(/\s+/g,'').match(/^(\d+(?:[.,]\d+)?)[xX×*](\d+(?:[.,]\d+)?)[xX×*](\d+(?:[.,]\d+)?(?:\/(\d+(?:[.,]\d+)?))?)(mm)?$/);if(!m){bad=true;return}
+  ['d','D','B'].forEach(function(k,i){var txt=m[i+1],n=parseFloat(txt.replace(',','.')),tx=null;if(k=='B'&&m[4]){var n2=parseFloat(m[4].replace(',','.'));n=Math.max(n,n2);tx=m[3].replace('.',',')}var generic=/^olcu( bilgisi|ler| \(tedarikci notu\))?$/.test(nz(s.l));if(o[k]&&Math.abs(o[k].n-n)>1e-6){if(!generic)bad=true}else if(!o[k])o[k]={n:n,t:tx,l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Genişlik (B)'}[k],v:(tx||txt.replace('.',','))+' mm'}})});return !bad}
 /* makine ayağı: D/d ve H/h etiketleri yalnızca büyük-küçük harfle ayrılır */
 function ayak(ctx){var o={},bad=false,R={D:/^D Ölçüsü$/,H:/^H Ölçüsü$/,h:/^h Ölçüsü$/,M:/^d Ölçüsü$/};(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){var l=String(s.l).replace(/\s+/g,' ').replace(/^ | $/g,''),v=String(s.v).replace(/\s+/g,' ').replace(/^ | $/g,'');for(var k in R)if(R[k].test(l)){var n;if(k=='M'){var m=v.match(/^M ?(\d+(?:[.,]\d+)?)$/);n=m?parseFloat(m[1].replace(',','.')):NaN}else n=one(v,true);if(!(n>0)){bad=true;return}if(o[k]&&Math.abs(o[k].n-n)>1e-6)bad=true;else o[k]={n:n,l:l,v:v};return}});
  if(bad||!o.D||!o.H||!o.h||!o.M||!(o.H.n>o.h.n)||!(o.D.n>o.M.n))return null;return o}
 function inch(v){var m=/^(?:(\d+)[- ])?(\d+)\/(\d+) ?(?:inc|inç|")$/i.exec(v);if(m)return Math.round(((+m[1]||0)+m[2]/m[3])*25.4*1000)/1000;m=/^(\d+(?:[.,]\d+)?) ?(?:inc|inç|")$/i.exec(v);return m?Math.round(parseFloat(m[1].replace(',','.'))*25.4*1000)/1000:NaN}
 /* ham etiketle (büyük/küçük harf ayrımlı) ölçü okuma; çelişki ya da okunamayan değer -> null */
 function rd(ctx,R,inc){var o={},bad=false;(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){var l=String(s.l).replace(/\s+/g,' ').replace(/^ | $/g,''),v=String(s.v).replace(/\s+/g,' ').replace(/^ | $/g,'');for(var k in R)if(R[k].test(l)){var n=one(v,true);if(!(n>0)&&inc&&inc[k])n=inch(v);if(!(n>0)){bad=true;return}if(o[k]&&Math.abs(o[k].n-n)>1e-3)bad=true;else if(!o[k])o[k]={n:n,l:l,v:v};return}});return bad?null:o}
-var RD={fburc:{d:/^İç çap$/i,D:/^Dış çap$/i,B:/^Uzunluk$/i},kam:{d:/^Saplama Çapı( \(d1\))?$/,D:/^Dış Çap( \(D\))?$/,B:/^Genişlik( \(B\))?$/},insert:{d:/^(Mil [çÇ]apı|İç Çap( \(d\))?)$/,D:/^(D|Dış Çap( \(D\))?)$/,C:/^(C|Dış Bilezik Genişliği( \(C\))?)$/,B:/^(B|İç Bilezik Genişliği( \(B\))?)$/}};
-function dims(ctx,k){if(k=='ayak')return ayak(ctx);if(RD[k]){var q=rd(ctx,RD[k],k=='insert'?{d:1}:null);if(!q||!q.d||!q.D||!(q.D.n>q.d.n))return null;if(k=='insert'){if(!q.C||(q.B&&!(q.B.n>=q.C.n)))return null}else if(!q.B)return null;if(k=='kam'&&!(q.B.n>q.d.n))return null;return q}var o=grab(ctx,MAP[k=='xring'?'oring':k],{n:1},k=='zarf'||k=='manson');if(!o)return null;
- if(k=='zarf'){if(!olcu(ctx,o))return null;o.zarf=1;k='halka'}
+var RD={fburc:{d:/^İç çap$/i,D:/^Dış çap$/i,B:/^Uzunluk$/i},kam:{d:/^Saplama [çÇ]ap[ıi]( \((d1|d)\))?$/i,D:/^D[ıi][şs] [çÇ]ap( \(D\))?$/i,B:/^Geni[şs]lik( \(B\))?$/i},insert:{d:/^(Mil [çÇ]apı|İç Çap( \(d\))?)$/,D:/^(D|Dış Çap( \(D\))?)$/,C:/^(C|Dış Bilezik Genişliği( \(C\))?)$/,B:/^(B|İç Bilezik Genişliği( \(B\))?)$/}};
+function dfill(ctx,o,ks){var dd=ctx.data||{},LB={d:'İç Çap (d)',D:'Dış Çap (D)',B:'Genişlik (B)',C:'Dış Bilezik Genişliği (C)'};for(var i=0;i<ks.length;i++){var k=ks[i];if(!o[k]&&dd[k]>0)o[k]={n:+dd[k],l:LB[k]||k,v:f(+dd[k])+' mm'}}return o}
+function dims(ctx,k){if(k=='ayak')return ayak(ctx);if(RD[k]){var q=rd(ctx,RD[k],k=='insert'?{d:1}:null);q=dfill(ctx,q||{},k=='insert'?['d','D','C','B']:['d','D','B']);
+  if(k=='fburc'&&!(q&&q.d&&q.D&&q.B)){var tm=String(ctx.title||'').match(/(\d+(?:[.,]\d+)?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[x×*\d\/])/);if(tm){var tv=[tm[1],tm[2],tm[3]].map(function(z){return parseFloat(z.replace(',','.'))}),kk=['d','D','B'];q=q||{};for(var ti2=0;ti2<3;ti2++)if(!q[kk[ti2]])q[kk[ti2]]={n:tv[ti2],l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Boy (B)'}[kk[ti2]],v:f(tv[ti2])+' mm'}}}
+  if(!q||!q.d||!q.D||!(q.D.n>q.d.n))return null;if(k=='insert'){if(!q.C||(q.B&&!(q.B.n>=q.C.n)))return null}else if(!q.B)return null;if(k=='kam'&&!(q.B.n>q.d.n))return null;return q}var o=grab(ctx,MAP[k=='xring'?'oring':k],{n:1},k=='zarf'||k=='manson')||{};o=dfill(ctx,o,['d','D','B']);if(k=='zarf'){if(!olcu(ctx,o))return null;o.zarf=1;k='halka'}
+ if(!Object.keys(o).length)return null;
  if(k=='teker'){if(!o.D||!o.W)return null;if(o.H&&!(o.H.n>o.D.n))return null}
  else if(k=='takim'){if(!o.d||!o.L||!(o.L.n>o.d.n))return null;if(o.l&&!(o.l.n<o.L.n))return null}
  else if(k=='silindir'){if(!o.d||!o.s)return null}
