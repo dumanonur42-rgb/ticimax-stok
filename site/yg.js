@@ -44,11 +44,11 @@ if(!hasDraw){var tbl=[];[].forEach.call(document.querySelectorAll('#divTabOzelli
  if(tbl.length){var c0=ctx;ctx={path:c0.path,title:c0.title,crumbs:c0.crumbs,specs:rawSpecs.concat(tbl),onyazi:c0.onyazi,num:c0.num,data:c0.data};var m2=pickDraw();if(hasDraw)moduleMatched=m2;else{ctx=c0;ydrawResult=null}}}
 if(moduleMatched){
  if(!hasDraw)ydrawResult=null;
- if(ydrawResult){var keyLabels={};var moduleKeys=(ydrawResult.keys||[]).filter(function(s){return s&&s.k&&s.l&&s.v!=null}).map(function(s){keyLabels[String(s.l).trim().toLowerCase()]=true;var v=String(s.v),n=num(s.v);return{k:s.k,l:s.l,v:s.v,n:n,u:/mm/i.test(v)?'mm':'',moduleKey:true,moduleNumeric:/^\s*-?\d+(?:[.,]\d+)?\s*(?:mm)?\s*$/i.test(v)}});
-  var extraSpecs=specs.filter(function(s){return !s.k&&!keyLabels[String(s.l).trim().toLowerCase()]});
+ if(ydrawResult){var canonLab=function(x){return String(x||'').toLowerCase().replace(/[ıi̇]/g,'i').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]+/g,'')};var keyLabels={};var moduleKeys=(ydrawResult.keys||[]).filter(function(s){return s&&s.k&&s.l&&s.v!=null}).map(function(s){keyLabels[canonLab(s.l)]=true;var v=String(s.v),n=num(s.v);return{k:s.k,l:s.l,v:s.v,n:n,u:/mm/i.test(v)?'mm':'',moduleKey:true,moduleNumeric:/^\s*-?\d+(?:[.,]\d+)?\s*(?:mm)?\s*$/i.test(v)}});
+  var extraSpecs=specs.filter(function(s){return !s.k&&!keyLabels[canonLab(s.l)]});
   order=moduleKeys.concat(extraSpecs);
   var td=document.querySelector('#divTabOzellikler .teknikDetay');
-  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(x.textContent.trim().toLowerCase()==String(s.l).trim().toLowerCase())ex=true});if(ex)return;
+  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(canonLab(x.textContent)==canonLab(s.l))ex=true});if(ex)return;
    var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')},dv=document.createElement('div');dv.className='teknikDetayItem ydim';dv.innerHTML='<div class="t1">'+esc(s.l)+'</div><div class="t2"><span>'+esc(s.v)+'</span></div>';td.appendChild(dv)});
  }else if(moduleMatched){order=specs.filter(function(s){return !s.k})}
 }
