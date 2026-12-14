@@ -254,6 +254,16 @@
   "d": 340.0,
   "force": true
  },
+ "/ahx3020-bms-cektirme-mansonu-ah-manson-90779": {
+  "B": 59,
+  "d": 95,
+  "force": true
+ },
+ "/ahx3022-bms-cektirme-mansonu-ah-manson-90780": {
+  "B": 63,
+  "d": 105,
+  "force": true
+ },
  "/ahx3032-bms-cektirme-mansonu-ah-manson-90785": {
   "B": 77.0,
   "d": 150.0,
@@ -474,6 +484,11 @@
   "d": 280.0,
   "force": true
  },
+ "/ahx3322-bms-cektirme-mansonu-ah-manson-90848": {
+  "B": 108,
+  "d": 105,
+  "force": true
+ },
  "/ahx3952-bms-cektirme-mansonu-ah-manson-90849": {
   "B": 94,
   "d": 240,
@@ -597,6 +612,16 @@
  "/h2364-bms-gergi-mansonu-h-manson-91149": {
   "B": 258,
   "d": 300,
+  "force": true
+ },
+ "/h3020-bms-gergi-mansonu-h-manson-91150": {
+  "B": 71,
+  "d": 90,
+  "force": true
+ },
+ "/h3022-bms-gergi-mansonu-h-manson-91151": {
+  "B": 77,
+  "d": 100,
   "force": true
  },
  "/h3044-bms-gergi-mansonu-h-manson-91161": {

@@ -1,4 +1,60 @@
 {
+ "/btac34-fag-rulman-yatagi-kecesi-60898": {
+  "B": 61.5,
+  "D": 265.0,
+  "d": 153.0,
+  "force": true,
+  "g": 35.0
+ },
+ "/btac36-fag-rulman-yatagi-kecesi-60899": {
+  "B": 63.0,
+  "D": 275.0,
+  "d": 163.0,
+  "force": true,
+  "g": 35.0
+ },
+ "/btac38-fag-rulman-yatagi-kecesi-60900": {
+  "B": 63.0,
+  "D": 290.0,
+  "d": 173.0,
+  "force": true,
+  "g": 35.0
+ },
+ "/btac40-fag-rulman-yatagi-kecesi-60901": {
+  "B": 63.0,
+  "D": 310.0,
+  "d": 183.0,
+  "force": true,
+  "g": 35.0
+ },
+ "/btac44-fag-rulman-yatagi-kecesi-60902": {
+  "B": 63.0,
+  "D": 340.0,
+  "d": 203.0,
+  "force": true,
+  "g": 35.0
+ },
+ "/btac48-fag-rulman-yatagi-kecesi-60903": {
+  "B": 69.0,
+  "D": 360.0,
+  "d": 224.0,
+  "force": true,
+  "g": 39.0
+ },
+ "/btac52-fag-rulman-yatagi-kecesi-60904": {
+  "B": 71.0,
+  "D": 380.0,
+  "d": 244.0,
+  "force": true,
+  "g": 41.0
+ },
+ "/btac56-fag-rulman-yatagi-kecesi-60905": {
+  "B": 71.0,
+  "D": 410.0,
+  "d": 264.0,
+  "force": true,
+  "g": 41.0
+ },
  "/dh207-fag-yatak-kecesi-60906": {
   "B": 9.0,
   "D": 64.5,
@@ -113,6 +169,34 @@
   "d": 160.0,
   "force": true
  },
+ "/dh310-fag-yatak-kecesi-60925": {
+  "B": 11.0,
+  "D": 80.5,
+  "d": 50.0,
+  "force": true,
+  "g1": 5.0
+ },
+ "/dh312-fag-yatak-kecesi-60926": {
+  "B": 11.0,
+  "D": 95.0,
+  "d": 60.0,
+  "force": true,
+  "g1": 5.0
+ },
+ "/dh313-fag-yatak-kecesi-60927": {
+  "B": 11.0,
+  "D": 101.0,
+  "d": 65.0,
+  "force": true,
+  "g1": 5.0
+ },
+ "/dh315-fag-yatak-kecesi-60928": {
+  "B": 11.0,
+  "D": 111.0,
+  "d": 75.0,
+  "force": true,
+  "g1": 5.0
+ },
  "/dh316-fag-yatak-kecesi-60929": {
   "B": 14.5,
   "D": 141.0,
@@ -125,11 +209,25 @@
   "d": 100.0,
   "force": true
  },
+ "/dh505-fag-yatak-kecesi-60931": {
+  "B": 5.0,
+  "D": 39.5,
+  "d": 20.0,
+  "force": true,
+  "g1": 5.0
+ },
  "/dh506-fag-yatak-kecesi-60932": {
   "B": 9.0,
   "D": 44.5,
   "d": 25.0,
   "force": true
+ },
+ "/dh507-fag-yatak-kecesi-60933": {
+  "B": 5,
+  "D": 54.5,
+  "d": 30,
+  "force": true,
+  "g1": 5
  },
  "/dh508-fag-yatak-kecesi-60934": {
   "B": 9.0,
@@ -304,5 +402,264 @@
   "D": 167.5,
   "d": 90.0,
   "force": true
+ },
+ "/ntc34-fag-rulman-yatagi-kecesi-62086": {
+  "B": 69.5,
+  "D": 267.0,
+  "d": 150.0,
+  "force": true,
+  "g": 38.5
+ },
+ "/ntc36-fag-rulman-yatagi-kecesi-62087": {
+  "B": 69.0,
+  "D": 272.5,
+  "d": 160.0,
+  "force": true,
+  "g": 36.0
+ },
+ "/ntc38-fag-rulman-yatagi-kecesi-62088": {
+  "B": 69,
+  "D": 282.5,
+  "d": 170,
+  "force": true,
+  "g": 36
+ },
+ "/ntc40-fag-rulman-yatagi-kecesi-62089": {
+  "B": 69.0,
+  "D": 292.5,
+  "d": 180.0,
+  "force": true,
+  "g": 36.0
+ },
+ "/ntc44-fag-rulman-yatagi-kecesi-62090": {
+  "B": 77.0,
+  "D": 312.5,
+  "d": 200.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc48-fag-rulman-yatagi-kecesi-62091": {
+  "B": 77.0,
+  "D": 332.5,
+  "d": 220.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc52-fag-rulman-yatagi-kecesi-62092": {
+  "B": 77.0,
+  "D": 358.5,
+  "d": 240.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc56-fag-rulman-yatagi-kecesi-62093": {
+  "B": 77.0,
+  "D": 378.5,
+  "d": 260.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc60-fag-rulman-yatagi-kecesi-62094": {
+  "B": 77.0,
+  "D": 398.5,
+  "d": 280.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc64-fag-rulman-yatagi-kecesi-62095": {
+  "B": 77.0,
+  "D": 418.5,
+  "d": 300.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc68-fag-rulman-yatagi-kecesi-62096": {
+  "B": 77.0,
+  "D": 438.5,
+  "d": 320.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc72-fag-rulman-yatagi-kecesi-62097": {
+  "B": 77.0,
+  "D": 458.5,
+  "d": 340.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/ntc76-fag-rulman-yatagi-kecesi-62098": {
+  "B": 77,
+  "D": 478.5,
+  "d": 360,
+  "force": true,
+  "g": 44
+ },
+ "/ntc80-fag-rulman-yatagi-kecesi-62099": {
+  "B": 77,
+  "D": 498.5,
+  "d": 380,
+  "force": true,
+  "g": 44
+ },
+ "/ntc84-fag-rulman-yatagi-kecesi-62100": {
+  "B": 77.0,
+  "D": 518.5,
+  "d": 400.0,
+  "force": true,
+  "g": 44.0
+ },
+ "/nts34-fag-rulman-yatagi-kecesi-62101": {
+  "B": 42.0,
+  "D": 184.3,
+  "d": 150.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts36-fag-rulman-yatagi-kecesi-62102": {
+  "B": 42.0,
+  "D": 194.7,
+  "d": 160.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts38-fag-rulman-yatagi-kecesi-62103": {
+  "B": 42.0,
+  "D": 204.6,
+  "d": 170.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts40-fag-rulman-yatagi-kecesi-62104": {
+  "B": 42.0,
+  "D": 214.5,
+  "d": 180.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts44-fag-rulman-yatagi-kecesi-62105": {
+  "B": 42.0,
+  "D": 234.4,
+  "d": 200.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts48-fag-rulman-yatagi-kecesi-62106": {
+  "B": 42.0,
+  "D": 254.4,
+  "d": 220.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts52-fag-rulman-yatagi-kecesi-62107": {
+  "B": 42.0,
+  "D": 274.4,
+  "d": 240.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts56-fag-rulman-yatagi-kecesi-62108": {
+  "B": 42.0,
+  "D": 294.4,
+  "d": 260.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts60-fag-rulman-yatagi-kecesi-62109": {
+  "B": 42.0,
+  "D": 314.0,
+  "d": 280.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts64-fag-rulman-yatagi-kecesi-62110": {
+  "B": 42.0,
+  "D": 334.4,
+  "d": 300.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts68-fag-rulman-yatagi-kecesi-62111": {
+  "B": 42.0,
+  "D": 354.4,
+  "d": 320.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts72-fag-rulman-yatagi-kecesi-62112": {
+  "B": 42.0,
+  "D": 374.4,
+  "d": 340.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts76-fag-rulman-yatagi-kecesi-62113": {
+  "B": 42.0,
+  "D": 394.4,
+  "d": 360.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts80-fag-rulman-yatagi-kecesi-62114": {
+  "B": 42.0,
+  "D": 414.4,
+  "d": 380.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/nts84-fag-rulman-yatagi-kecesi-62115": {
+  "B": 42.0,
+  "D": 434.4,
+  "d": 400.0,
+  "force": true,
+  "g": 5.5
+ },
+ "/ntsg34-fag-rulman-yatagi-kecesi-62116": {
+  "B": 50.0,
+  "D": 184.3,
+  "d": 150.0,
+  "force": true,
+  "g": 13.5
+ },
+ "/ntsg36-fag-rulman-yatagi-kecesi-62117": {
+  "B": 50.0,
+  "D": 194.7,
+  "d": 160.0,
+  "force": true,
+  "g": 13.5
+ },
+ "/ntsg38-fag-rulman-yatagi-kecesi-62118": {
+  "B": 50.0,
+  "D": 204.6,
+  "d": 170.0,
+  "force": true,
+  "g": 13.5
+ },
+ "/ntsg40-fag-rulman-yatagi-kecesi-62119": {
+  "B": 50.0,
+  "D": 214.5,
+  "d": 180.0,
+  "force": true,
+  "g": 13.5
+ },
+ "/ntsg44-fag-rulman-yatagi-kecesi-62120": {
+  "B": 50.0,
+  "D": 234.4,
+  "d": 200.0,
+  "force": true,
+  "g": 13.5
+ },
+ "/ntsg48-fag-rulman-yatagi-kecesi-62121": {
+  "B": 50.0,
+  "D": 254.4,
+  "d": 220.0,
+  "force": true,
+  "g": 13.5
+ },
+ "/ntsg52-fag-rulman-yatagi-kecesi-62122": {
+  "B": 50.0,
+  "D": 274.4,
+  "d": 240.0,
+  "force": true,
+  "g": 13.5
  }
 }

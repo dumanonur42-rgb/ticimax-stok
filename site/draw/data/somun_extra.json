@@ -545,6 +545,60 @@
   "M": "M200x3.00",
   "force": true
  },
+ "/km42-bms-rulman-somunu-m210x4-91257": {
+  "B": 30,
+  "D": 270,
+  "M": "Tr210x4",
+  "force": true
+ },
+ "/km46-bms-rulman-somunu-91259": {
+  "B": 34,
+  "D": 290,
+  "M": "Tr230x4",
+  "force": true
+ },
+ "/km48-bms-rulman-somunu-m240x4-91260": {
+  "B": 34,
+  "D": 300,
+  "M": "Tr240x4",
+  "force": true
+ },
+ "/km52-bms-rulman-somunu-m260x4-91261": {
+  "B": 36,
+  "D": 330,
+  "M": "Tr260x4",
+  "force": true
+ },
+ "/km56-bms-rulman-somunu-m280x4-91262": {
+  "B": 38,
+  "D": 350,
+  "M": "Tr280x4",
+  "force": true
+ },
+ "/km60-bms-rulman-somunu-m300x4-91263": {
+  "B": 40,
+  "D": 380,
+  "M": "Tr300x4",
+  "force": true
+ },
+ "/km64-bms-rulman-somunu-m340x5-91264": {
+  "B": 42,
+  "D": 400,
+  "M": "Tr320x5",
+  "force": true
+ },
+ "/km68-bms-rulman-somunu-91265": {
+  "B": 55,
+  "D": 440,
+  "M": "Tr340x5",
+  "force": true
+ },
+ "/km72-bms-rulman-somunu-91266": {
+  "B": 58,
+  "D": 460,
+  "M": "Tr360x5",
+  "force": true
+ },
  "/kmt02-bms-rulman-somunu-91267": {
   "B": 16.0,
   "D": 28.0,
@@ -657,6 +711,12 @@
   "B": 32.0,
   "D": 125.0,
   "M": "M100x2",
+  "force": true
+ },
+ "/kmt21-bms-rulman-somunu-91286": {
+  "B": 32,
+  "D": 130,
+  "M": "M105x2",
   "force": true
  },
  "/kmt22-bms-rulman-somunu-91287": {
