@@ -1,4 +1,16 @@
 {
+ "/43bwd08-ntn-oto-teker-aks-rulmani-90460": {
+  "B": 41,
+  "D": 79,
+  "d": 43,
+  "force": true
+ },
+ "/48bwd02-ntn-oto-teker-aks-rulmani-90024": {
+  "B": 42,
+  "D": 86,
+  "d": 48,
+  "force": true
+ },
  "/52401ur-618ur-koyo-eksenel-bilyali-rulman-86853": {
   "B": 36.512,
   "C": 26.192,
@@ -41,10 +53,90 @@
   "d": 20,
   "force": true
  },
+ "/pu115327rr1h-koyo-gergi-rulmani-79074": {
+  "B": 30,
+  "D": 53,
+  "force": true
+ },
+ "/pu246529rr9fy-koyo-gergi-rulmani-79080": {
+  "B": 35,
+  "B1": 32,
+  "D": 65,
+  "force": true
+ },
+ "/pu255025arr1dy-koyo-gergi-rulmani-79081": {
+  "B": 26,
+  "D": 50,
+  "force": true
+ },
+ "/pu285235rr1hv-koyo-gergi-rulmani-79084": {
+  "B": 34,
+  "D": 52,
+  "force": true
+ },
+ "/pu305729-koyo-gergi-rulmani-79086": {
+  "B": 39,
+  "B1": 36,
+  "D": 63.4,
+  "D1": 57.4,
+  "force": true
+ },
+ "/rct282sa-koyo-debriyaj-rulmani-88010": {
+  "B": 28.5,
+  "D": 57,
+  "d": 28,
+  "force": true
+ },
+ "/rct283sa-koyo-debriyaj-rulmani-79094": {
+  "B": 24.5,
+  "D": 57,
+  "d": 28,
+  "force": true
+ },
+ "/rct331sa-koyo-debriyaj-rulmani-88013": {
+  "B": 40,
+  "D": 65,
+  "d": 33.2,
+  "force": true
+ },
+ "/rct337sa3-3-koyo-debriyaj-rulmani-79096": {
+  "B": 22,
+  "D": 70,
+  "d": 33,
+  "force": true
+ },
+ "/rct401sa-koyo-debriyaj-rulmani-79100": {
+  "B": 27.3,
+  "D": 82.6,
+  "d": 40,
+  "force": true
+ },
+ "/rcts28sa-koyo-debriyaj-rulmani-79102": {
+  "B": 32.6,
+  "D": 58.7,
+  "d": 28.1,
+  "force": true
+ },
  "/vli200414-n-zt-rl1-ina-doner-tabla-rulmani-68680": {
   "B": 56,
   "D": 516,
   "d": 325,
+  "force": true
+ },
+ "/wns-2500-15mm-imb-su-pompasi-rulmani-93012": {
+  "B": 60,
+  "D": 55,
+  "L": 127,
+  "d": 25.061,
+  "d2": 15.056,
+  "force": true
+ },
+ "/wns-2500-16mm-imb-su-pompasi-rulmani-92801": {
+  "B": 60,
+  "D": 55,
+  "L": 127,
+  "d": 25.061,
+  "d2": 16.056,
   "force": true
  }
 }
