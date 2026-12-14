@@ -4284,7 +4284,7 @@ var MAP={halka:{d:/^(ic cap|igne dizisi ic capi)( \(d\))?$/,D:/^(dis cap|igne di
  tapa:{D:/^dis cap$/,H:/^(yukseklik|kalinlik)$/},
  serit:{W:/^genislik$/,T:/^kalinlik$/}};
 function beltFill(ctx,k,o){var t=nz(ctx.title),u=(String(ctx.title||'')+' '+(ctx.specs||[]).concat(ctx.onyazi||[]).map(function(z){return z.l+' '+z.v}).join(' ')).toUpperCase();function put(kk,n,lab){if(!o[kk])o[kk]={n:n,l:lab,v:f(n)+' mm'}}
- if(k=='vk'){var bm=String(ctx.title||'').replace(/,/g,'.').match(/\b(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)\b/);if(bm){put('a',+bm[1],'Üst Genişlik');if(+bm[2]>100)put('Lr',+bm[2],'Uzunluk')}var lv=u.match(/\b([358]V)\s*(\d{3,4})\b/);if(lv){var pv={'3V':[9.5,8],'5V':[16,13.5],'8V':[25.4,23]}[lv[1]];if(pv){put('a',pv[0],'Üst Genişlik');put('h',pv[1],'Yükseklik')}put('Lr',Math.round((+lv[2])/10*25.4*10)/10,'Uzunluk')}
+ if(k=='vk'){var bm=String(ctx.title||'').replace(/,/g,'.').match(/\b(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)\b/);if(bm){put('a',+bm[1],'Üst Genişlik');if(+bm[2]>100)put('Lr',+bm[2],'Uzunluk')}var spx=u.match(/\b(SPZ|SPA|SPB|SPC)\s*X\s*(\d{3,5})\s*(LW|LA|LP|LI)?\b/);if(spx)put('Lr',+spx[2],'Uzunluk');var lv=u.match(/\b([358]V)\s*(\d{3,4})\b/);if(lv){var pv={'3V':[9.5,8],'5V':[16,13.5],'8V':[25.4,23]}[lv[1]];if(pv){put('a',pv[0],'Üst Genişlik');put('h',pv[1],'Yükseklik')}put('Lr',Math.round((+lv[2])/10*25.4*10)/10,'Uzunluk')}
  var prof=null;if(/\b(SPZ|XPZ)\b/.test(u))prof=[9.7,8];else if(/\b(SPA|XPA)\b/.test(u))prof=[12.7,10];else if(/\b(SPB|XPB)\b/.test(u))prof=[16.3,14];else if(/\b(SPC|XPC)\b/.test(u))prof=[22,18];
   if(prof){put('a',prof[0],'Üst Genişlik');put('h',prof[1],'Yükseklik')}else if(o.a){var aw=o.a.n,hh=0;if(/duz v|w\/p/.test(t)){var cl=[[10,6],[13,8],[17,11],[22,14],[32,19],[38,23]];for(var qi=0;qi<cl.length;qi++)if(Math.abs(aw-cl[qi][0])<.51)hh=cl[qi][1]}else if(/tirtilli|rpf/.test(t)&&Math.abs(aw-12.5)<.3)hh=8.5;else if(/tirtilli|rpf/.test(t)&&Math.abs(aw-10)<.3)hh=6;if(hh)put('h',hh,'Yükseklik')}
  }
@@ -4506,6 +4506,20 @@ Y['zz_genel']={
 };
 })();
 
+/* MGGN/MRMN kanal ve kesme uçları: kesme genişliği ürün kodundan okunur. */
+(function(){
+var Y=(window.YDRAW=window.YDRAW||{}),L='#16203a',HT='#9aa6bd';
+function nz(s){return String(s==null?'':s).replace(/[İIı]/g,'i').toLowerCase()}
+function txt(x,y,s,dim,anc,size){return '<text x="'+x+'" y="'+y+'" fill="'+dim+'" font-size="'+(size||11)+'" font-weight="700" text-anchor="'+(anc||'middle')+'" font-family="inherit" stroke="#fff" stroke-width="3" paint-order="stroke">'+String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>'}
+function match(ctx){if(!ctx||!ctx.title)return false;var t=String(ctx.title),a=nz((ctx.crumbs||[]).join(' ')+' '+t);return /\b(MGGN|MRMN)\s*-?\s*(\d{3})\b/i.test(t)&&/uc|insert|kesme|kanal/.test(a)}
+function draw(ctx,opt){if(!match(ctx))return null;opt=opt||{};var dim=opt.dim||'#0a2350',id=String(opt.id||'zg2').replace(/[^a-zA-Z0-9_-]/g,''),m=String(ctx.title).match(/\b(MGGN|MRMN)\s*-?\s*(\d{3})\b/i),cw=+m[2]/100,wtxt=String(cw).replace('.',',')+' mm';
+var g='<svg viewBox="0 0 460 230" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern></defs>';
+g+='<rect x="112" y="88" width="220" height="48" rx="4" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.7"/><path d="M112 88L80 100v24l32 12z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6"/><line x1="80" y1="154" x2="332" y2="154" stroke="'+dim+'" stroke-width="1" opacity=".45"/>';
+g+=txt(112,76,'W = '+wtxt,dim,'start')+txt(206,211,'KANAL/KESME UCU · ŞEMATİK',dim,'middle',10)+'</svg>';
+return {svg:g,keys:[{k:'kod',l:'Uç Kodu',v:m[1].toUpperCase()+' '+m[2]},{k:'W',l:'Kesme Genişliği',v:wtxt}]}}
+Y['zz_groove']={match:match,draw:draw};
+})();
+
 /* ISO 1832 değişebilir kesici uç kodları: şekil, boşluk açısı ve köşe radyüsü standart koddan okunur. */
 (function(){
 var Y=(window.YDRAW=window.YDRAW||{}),L='#16203a',HT='#9aa6bd';
@@ -4527,6 +4541,28 @@ function draw(ctx,opt){if(!match(ctx))return null;opt=opt||{};var dim=opt.dim||'
  var keys=[{k:'kod',l:'ISO Uç Kodu',v:fam+' '+num},{k:'shape',l:'Uç Şekli',v:shape},{k:'clr',l:'Boşluk Açısı',v:clmap[cl]!=null?clmap[cl]+'°':cl}];if(rad>=0)keys.push({k:'rad',l:'Köşe Radyüsü',v:String(rad).replace('.',',')+' mm'});
  return {svg:g.join(''),keys:keys}}
 Y['zz_insert']={match:match,draw:draw};
+})();
+
+/* EMES takoz/volan/çark kodlarında ürün koduna gömülü çap, diş ve yükseklik ölçülerini okur. */
+(function(){
+var Y=(window.YDRAW=window.YDRAW||{}),L='#16203a',HT='#9aa6bd';
+function nz(s){return String(s==null?'':s).replace(/[İIı]/g,'i').toLowerCase()}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function txt(x,y,s,dim,anc,size){return '<text x="'+x+'" y="'+y+'" fill="'+dim+'" font-size="'+(size||11)+'" font-weight="700" text-anchor="'+(anc||'middle')+'" font-family="inherit" stroke="#fff" stroke-width="3" paint-order="stroke">'+esc(s)+'</text>'}
+function hatch(id){return '<pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern>'}
+function dec(ctx){var t=String(ctx.title||'').toUpperCase().replace(/\s+/g,' '),m;
+ if(m=t.match(/\b(TBP|TCBP|TBBP)\s*(\d{4,6})\b/)){var n=m[2],d=+n.slice(0,n.length-2),h=+n.slice(-2);return {tip:'takoz',code:m[1]+' '+n,D:d,H:h}}
+ if(m=t.match(/\b(BTVB|BTVC|BTV|BTVBK)\s*(\d{6,7})[A-Z]?\b/)){var q=m[2],D,b,h2;if(q.length==7){D=+q.slice(0,3);b=+q.slice(3,5);h2=+q.slice(5)}else{D=+q.slice(0,2);if(D<=12)D*=10;b=+q.slice(2,4);h2=+q.slice(4)}return {tip:'volant',code:m[1]+' '+q,D:D,b:b,H:h2}}
+ if(m=t.match(/\b(AÇKK|ACKK|AÇK|ACK|AÇ\d|AC\d)\s*(\d{2,5})\b/)){var r=m[2],D2,b2;if(r.length<=3){D2=+r}else{D2=+r.slice(0,r.length-2);b2=+r.slice(-2)}return {tip:'çark',code:m[1]+' '+r,D:D2,b:b2}}
+ return null}
+function match(ctx){if(!ctx||!ctx.title)return false;var a=nz((ctx.crumbs||[]).join(' ')+' '+ctx.title);return !!(dec(ctx)&&/takoz|volant|çark|cark|makine eleman|handwheel/.test(a))}
+function draw(ctx,opt){if(!match(ctx))return null;var x=dec(ctx);opt=opt||{};var dim=opt.dim||'#0a2350',id=String(opt.id||'zmc').replace(/[^a-zA-Z0-9_-]/g,''),g='<svg viewBox="0 0 460 230" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg"><defs>'+hatch(id)+'</defs>',keys=[{k:'kod',l:'Ürün Kodu',v:x.code}];
+ if(x.D)keys.push({k:'D',l:'Dış Çap',v:x.D+' mm'});if(x.b)keys.push({k:'b',l:'Delik/Diş Ölçüsü',v:'M'+x.b});if(x.H)keys.push({k:'H',l:'Yükseklik',v:x.H+' mm'});
+ if(x.tip=='takoz'){g+='<rect x="150" y="76" width="160" height="82" rx="18" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.8"/><rect x="205" y="45" width="50" height="31" fill="#e8edf4" stroke="'+L+'" stroke-width="1.4"/><line x1="150" y1="176" x2="310" y2="176" stroke="'+dim+'" opacity=".35"/>';g+=txt(230,70,'Ø'+x.D,dim)+txt(230,205,'H = '+x.H+' mm',dim)+txt(230,30,'TAKOZ · ŞEMATİK',dim,'middle',10)}
+ else if(x.tip=='volant'){g+='<circle cx="180" cy="112" r="66" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="2"/><circle cx="180" cy="112" r="20" fill="#fff" stroke="'+L+'" stroke-width="1.7"/><path d="M180 92v40M160 112h40M180 46v26M180 152v26M114 112h26M220 112h26" stroke="'+L+'" stroke-width="8" opacity=".55"/><path d="M300 82h98M300 142h98M398 82v60" stroke="'+L+'" stroke-width="1.4"/><path d="M300 82l-16 8v48l16 8z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/>';g+=txt(180,205,'Ø'+x.D+' · '+(x.b?'M'+x.b+' · ':'')+'H'+x.H,dim)+txt(349,72,'KESİT · ŞEMATİK',dim,'middle',10)}
+ else{g+='<circle cx="180" cy="112" r="64" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="2"/><circle cx="180" cy="112" r="14" fill="#fff" stroke="'+L+'" stroke-width="1.6"/><circle cx="180" cy="112" r="39" fill="none" stroke="'+L+'" stroke-width="8" opacity=".45"/>';g+=txt(180,205,'Ø'+x.D+(x.b?' · M'+x.b:''),dim)+txt(180,28,'ÇARK · ŞEMATİK',dim,'middle',10)}
+ g+='</svg>';return {svg:g,keys:keys}}
+Y['zz_machcode']={match:match,draw:draw};
 })();
 
 /* Dişli/kama aileleri: başlıktaki gerçek modül, diş sayısı, profil ve kama ölçüleriyle şematik teknik görünüm. Ölçü uydurulmaz. */
@@ -4568,9 +4604,9 @@ function rows(ctx){var out=[],seen={},arr=(ctx.specs||[]).concat(ctx.onyazi||[])
  for(i=0;i<arr.length&&out.length<6;i++){l=trim(arr[i].l,30);v=trim(arr[i].v,46);n=nz(l);
   if(!l||!v||seen[n+'|'+v]||/^-?\s*(mm|kg|gr|lt|ml)$/i.test(v))continue;
   if(/stok kodu|barkod|min\. siparis|fiyat|kategori/.test(n))continue;
-  if(!/cap|capi|olcu|genislik|yukseklik|uzunluk|boy|dis|strok|volt|kapasite|hacim|agirlik|basinc|devir|sicaklik|malzeme|sertlik|profil|kanal|baglanti|mil|model|tip|seri|renk|tasima|tork|orani|adim|hatve|disli|modul|guc|akim|uyumlu|parca no|urun kodu/.test(n))continue;
+  if(!/cap|capi|olcu|genislik|yukseklik|uzunluk|boy|dis|strok|volt|kapasite|hacim|agirlik|basinc|devir|sicaklik|malzeme|sertlik|profil|kanal|baglanti|mil|model|tip|seri|renk|tasima|tork|orani|adim|hatve|disli|modul|guc|akim|uyumlu|parca no|urun kodu|form/.test(n))continue;
   seen[n+'|'+v]=1;out.push({l:l,v:v});}
- if(ctx.title){var tt=String(ctx.title),ax=tt.match(/[Øø]\s*(\d+(?:[.,]\d+)?)\s*mm/i),ts=tt.match(/\b(\d+(?:\.\d+)?-\d+)\s*(\d+PR)?\b/i),dm=tt.match(/(?:^|\s)(M?\d+(?:[.,]\d+)?(?:\s*[xX×*]\s*\d+(?:[.,]\d+)?)+)(?:\s*mm)?\b/),ad=tt.match(/\((\d+)\s*adet\)/i),mt=tt.match(/\bM\d+(?:[.,]\d+)?(?:\s*x\s*\d+(?:[.,]\d+)?)?\b/i),hc=tt.match(/\b(\d+(?:[.,]\d+)?)\s*(ml|lt|l|kg|gr|g)\b/i),kp=tt.match(/^\s*(\d{3})\s+(.+kaplin(?:\s+lastiği)?)/i);if(dm)out.unshift({l:'Ölçü',v:dm[1].replace(/^M/i,'').replace(/\s+/g,'')+' mm'});if(mt)out.unshift({l:'Diş/Ölçü',v:mt[0].replace(/\s+/g,' ')});if(ax)out.unshift({l:'Aks/Delik Çapı',v:ax[1].replace('.',',')+' mm'});if(ts)out.unshift({l:'Lastik Ölçüsü',v:ts[1]+(ts[2]?' '+ts[2]:'')});if(kp){out.unshift({l:'Kaplin Boyutu',v:kp[1]});out.push({l:'Kaplin Tipi',v:trim(kp[2],32)})}var th=tt.match(/\b(\d{2})\s+(ER|IR)(?:\/(IL|EL))?\s+(\d+(?:[.,]\d+)?)\s*(W\b|[İI]so\b)/i);if(th){out.unshift({l:'Uç Boyutu',v:th[1]});out.unshift({l:'Diş Yönü',v:/^E/i.test(th[2])?'Dış':'İç'});out.unshift({l:/^w$/i.test(th[5])?'Diş Sayısı (TPI)':'Diş Hatvesi',v:th[4].replace('.',',')+(/^w$/i.test(th[5])?'':' mm')})};var yl=tt.match(/\bYL\s*-?\s*(\d{2,4})\b/i);if(yl)out.unshift({l:'Kaplin Lastiği Boyutu',v:'YL'+yl[1]});var md=tt.match(/\b((?:TBBP|BKB|BKC|BTVB|BTVC|PAM|KKA)\s*[0-9]+)\b/i);if(md&&!out.some(function(r){return nz(r.l)=='urun kodu'}))out.push({l:'Ürün Kodu',v:md[1].replace(/\s+/g,' ')});if(hc)out.unshift({l:/kg|gr|g/i.test(hc[2])?'Ambalaj Ağırlığı':'Hacim',v:hc[1].replace('.',',')+' '+hc[2].toUpperCase()});var nt0=nz(tt),tp=null;if(/burclu bakalit kelebek/.test(nt0))tp='Burçlu Bakalit Kelebek';else if(/civatali bakalit kelebek/.test(nt0))tp='Cıvatalı Bakalit Kelebek';else if(/kaplin lastigi/.test(nt0))tp='Kaplin Lastiği';else if(/cift burclu pullu takoz/.test(nt0))tp='Çift Burçlu Pullu Takoz';if(tp&&!out.some(function(r){return nz(r.l)=='tip'||nz(r.l)=='urun tipi'}))out.push({l:'Tip',v:tp});if(ad)out.push({l:'Set İçeriği',v:ad[1]+' adet'})}
+ if(ctx.title){var tt=String(ctx.title),ax=tt.match(/[Øø]\s*(\d+(?:[.,]\d+)?)\s*mm/i),ts=tt.match(/\b(\d+(?:\.\d+)?-\d+)\s*(\d+PR)?\b/i),dm=tt.match(/(?:^|\s)(M?\d+(?:[.,]\d+)?(?:\s*[xX×*]\s*\d+(?:[.,]\d+)?)+)(?:\s*mm)?\b/),ad=tt.match(/\((\d+)\s*adet\)/i),mt=tt.match(/\bM\d+(?:[.,]\d+)?(?:\s*x\s*\d+(?:[.,]\d+)?)?\b/i),hc=tt.match(/\b(\d+(?:[.,]\d+)?)\s*(ml|lt|l|kg|gr|g)\b/i),kp=tt.match(/^\s*(\d{3})\s+(.+kaplin(?:\s+lastiği)?)/i);if(dm)out.unshift({l:'Ölçü',v:dm[1].replace(/^M/i,'').replace(/\s+/g,'')+' mm'});if(mt)out.unshift({l:'Diş/Ölçü',v:mt[0].replace(/\s+/g,' ')});if(ax)out.unshift({l:'Aks/Delik Çapı',v:ax[1].replace('.',',')+' mm'});if(ts)out.unshift({l:'Lastik Ölçüsü',v:ts[1]+(ts[2]?' '+ts[2]:'')});if(kp){out.unshift({l:'Kaplin Boyutu',v:kp[1]});out.push({l:'Kaplin Tipi',v:trim(kp[2],32)})}var th=tt.match(/\b(\d{2})\s+(ER|IR)(?:\/([Iİı]L|EL))?\s+(?:TR\s+)?(\d+(?:[.,]\d+)?)(?:\s*(W\b|[İI]so\b))?/i);if(th){out.unshift({l:'Uç Boyutu',v:th[1]});out.unshift({l:'Diş Yönü',v:th[3]?'Dış/İç':(/^E/i.test(th[2])?'Dış':'İç')});out.unshift({l:/^w$/i.test(th[5]||'')?'Diş Sayısı (TPI)':'Diş Hatvesi',v:th[4].replace('.',',')+(/^w$/i.test(th[5]||'')?'':' mm')})};var yl=tt.match(/\bYL\s*-?\s*(\d{2,4})\b/i);if(yl)out.unshift({l:'Kaplin Lastiği Boyutu',v:'YL'+yl[1]});var md=tt.match(/\b((?:TBBP|BKB|BKC|BTVB|BTVC|PAM|KKA)\s*[0-9]+)\b/i);if(md&&!out.some(function(r){return nz(r.l)=='urun kodu'}))out.push({l:'Ürün Kodu',v:md[1].replace(/\s+/g,' ')});if(hc)out.unshift({l:/kg|gr|g/i.test(hc[2])?'Ambalaj Ağırlığı':'Hacim',v:hc[1].replace('.',',')+' '+hc[2].toUpperCase()});var nt0=nz(tt),tp=null;if(/burclu bakalit kelebek/.test(nt0))tp='Burçlu Bakalit Kelebek';else if(/civatali bakalit kelebek/.test(nt0))tp='Cıvatalı Bakalit Kelebek';else if(/kaplin lastigi/.test(nt0))tp='Kaplin Lastiği';else if(/cift burclu pullu takoz/.test(nt0))tp='Çift Burçlu Pullu Takoz';if(tp&&!out.some(function(r){return nz(r.l)=='tip'||nz(r.l)=='urun tipi'}))out.push({l:'Tip',v:tp});if(ad)out.push({l:'Set İçeriği',v:ad[1]+' adet'})}
  if(!out.length&&ctx.title)out.push({l:'Ürün',v:trim(ctx.title,48)});
  return out.slice(0,5)}
 function metric(rows,re){for(var i=0;i<rows.length;i++)if(re.test(nz(rows[i].l)))return rows[i];return null}
