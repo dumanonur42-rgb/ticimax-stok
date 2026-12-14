@@ -3,7 +3,7 @@ var Y=(window.YDRAW=window.YDRAW||{});
 function nz(s){return String(s==null?'':s).replace(/[İIı]/g,'i').toLowerCase().replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ').trim()}
 function match(ctx){
  var s=nz((ctx.title||'')+' '+(ctx.crumbs||[]).join(' '));
- return /kasnak/.test(s)&&/(kor|dolu) v kasnak/.test(s)&&!/triger|burclu|rulman|gergi|alternator/.test(s);
+ return /v kasnak/.test(s)&&!/triger|rulman|gergi|alternator/.test(s);
 }
 function dimensions(ctx){
  var o={},bad=false;
@@ -15,6 +15,7 @@ function dimensions(ctx){
   if(o[k]!=null&&o[k]!==v)bad=true;
   o[k]=v;
  });
+ if(!o.w){var pv='',pa=(ctx.specs||[]).concat(ctx.onyazi||[]);for(var pi=0;pi<pa.length;pi++)if(/profil/.test(nz(pa[pi].l)))pv=nz(pa[pi].v).toUpperCase();var PM={Z:10,'10':10,SPZ:10,XPZ:10,A:13,'13':13,SPA:13,XPA:13,B:17,'17':17,SPB:17,XPB:17,C:22,'22':22,SPC:22,XPC:22};o.w=PM[pv]||0}
  return !bad&&o.D>0&&o.w>0&&o.z>=1&&o.z<=6&&o.z===Math.floor(o.z)?o:null;
 }
 function number(n){return String(n).replace('.',',')}
