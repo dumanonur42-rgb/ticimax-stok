@@ -1,9 +1,45 @@
 {
+ "/100545-100546-arb-konik-makarali-rulman-inc-83020": {
+  "B": 15.011,
+  "D": 51.994,
+  "T": 15.011,
+  "d": 24.981
+ },
+ "/31314-60338j2-qvq2-skf-konik-makarali-rulman-inc-83245": {
+  "B": 38.7,
+  "D": 150,
+  "T": 38.7,
+  "d": 60.338
+ },
  "/3994-jm511910-koyo-konik-makarali-rulman-78702": {
   "B": 30.162,
   "D": 110,
   "T": 30.162,
   "d": 66.675
+ },
+ "/4t-cr-0886-ntn-konik-makarali-rulman-90461": {
+  "B": 34,
+  "D": 80,
+  "T": 34,
+  "d": 40
+ },
+ "/4t-cr-1084px1-ntn-konik-makarali-rulman-90027": {
+  "B": 30.162,
+  "D": 93.264,
+  "T": 30.162,
+  "d": 50
+ },
+ "/4t-hm926749-hm710d-ntn-konik-makarali-rulman-80667": {
+  "B": 115.888,
+  "D": 228.6,
+  "T": 115.888,
+  "d": 127.792
+ },
+ "/4t-na48290sw-48220d-ntn-konik-makarali-rulman-80699": {
+  "B": 93.66,
+  "D": 182.562,
+  "T": 93.66,
+  "d": 127
  },
  "/4t-t7fc050ewpx2-ntn-konik-makarali-rulman-90031": {
   "B": 32,
@@ -11,11 +47,89 @@
   "T": 32,
   "d": 50
  },
+ "/593-592d-koyo-konik-makarali-rulman-78726": {
+  "B": 82.55,
+  "D": 152.4,
+  "T": 82.55,
+  "d": 88.9
+ },
  "/60-32llu-xc32as-tpi-konik-makarali-rulman-inc-83383": {
   "B": 13,
   "D": 58,
   "T": 13,
   "d": 32
+ },
+ "/h212749-710-timken-konik-makarali-rulman-inc-83318": {
+  "B": 41.501,
+  "D": 123.975,
+  "T": 41.501,
+  "d": 65.987
+ },
+ "/hcst3568lft-koyo-konik-makarali-rulman-78915": {
+  "B": 19,
+  "D": 68,
+  "T": 19,
+  "d": 35
+ },
+ "/hcst3776lft-koyo-konik-makarali-rulman-78916": {
+  "B": 29.37,
+  "D": 76.2,
+  "T": 29.37,
+  "d": 36.51
+ },
+ "/hcst3963-koyo-konik-makarali-rulman-78917": {
+  "B": 16,
+  "D": 63,
+  "T": 16,
+  "d": 38.5
+ },
+ "/hcst4573-koyo-konik-makarali-rulman-78919": {
+  "B": 21,
+  "D": 73,
+  "T": 21,
+  "d": 45
+ },
+ "/hcst5085lft-koyo-konik-makarali-rulman-78920": {
+  "B": 25,
+  "D": 85,
+  "T": 25,
+  "d": 50
+ },
+ "/hcst5186lft-koyo-konik-makarali-rulman-78922": {
+  "B": 22.5,
+  "D": 86,
+  "T": 22.5,
+  "d": 51
+ },
+ "/hcsta3068lft-koyo-konik-makarali-rulman-78923": {
+  "B": 22.225,
+  "D": 68.262,
+  "T": 22.225,
+  "d": 30.162
+ },
+ "/hcsta4785lft-koyo-konik-makarali-rulman-78925": {
+  "B": 20.75,
+  "D": 85,
+  "T": 20.75,
+  "d": 47
+ },
+ "/hcstb5080lft-koyo-konik-makarali-rulman-79124": {
+  "B": 22,
+  "D": 80,
+  "T": 22,
+  "d": 50
+ },
+ "/hctra0607-koyo-konik-makarali-rulman-79127": {
+  "B": 20.75,
+  "D": 72,
+  "T": 20.75,
+  "d": 30
+ },
+ "/hctra0607ryr-koyo-konik-makarali-rulman-78929": {
+  "B": 20.75,
+  "D": 72,
+  "T": 20.75,
+  "d": 30
  },
  "/hi-cap332-32jr-koyo-konik-makarali-rulman-78965": {
   "B": 26,
@@ -29,11 +143,47 @@
   "T": 18.034,
   "d": 38.1
  },
+ "/hi-capst2247-lm72z-koyo-konik-makarali-rulman-78990": {
+  "B": 15.5,
+  "D": 47,
+  "T": 15.5,
+  "d": 22.606
+ },
+ "/hi-capst2455-koyo-konik-makarali-rulman-78991": {
+  "B": 28.5,
+  "D": 51.28,
+  "T": 28.5,
+  "d": 24
+ },
+ "/hi-capst2857lftsh3-koyo-konik-makarali-rulman-78992": {
+  "B": 17,
+  "D": 57,
+  "T": 17,
+  "d": 28
+ },
+ "/hi-capst4078-3lft-koyo-konik-makarali-rulman-79138": {
+  "B": 21.35,
+  "D": 78,
+  "T": 21.35,
+  "d": 40
+ },
+ "/jhm803148-113-arb-konik-makarali-rulman-inc-83090": {
+  "B": 32,
+  "D": 90,
+  "T": 32,
+  "d": 45
+ },
  "/jm739249-10-koyo-konik-makarali-rulman-79043": {
   "B": 46,
   "D": 260,
   "T": 46,
   "d": 190
+ },
+ "/l521949-10d-koyo-konik-makarali-rulman-79050": {
+  "B": 49.212,
+  "D": 146.05,
+  "T": 49.212,
+  "d": 107.95
  },
  "/lm806649lft-10-1b-koyo-konik-makarali-rulman-79059": {
   "B": 19.05,
