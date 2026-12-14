@@ -172,7 +172,7 @@ function araba(o,opt,wide){
 function lm(o,opt,kind){
   var dr=o.dr,D=o.D,L=o.L,F=kind=='lmf'?o.Df:(kind=='lmk'?o.K:0),t=kind=='lm'?0:o.t;
   if(!(D>dr&&L>0)||(kind!='lm'&&!(F>D&&t>0&&t<L)))return null;
-  var OD=F||D,s=Math.min(150/OD,240/L,4.5),k=K(opt),cy=26+OD*s/2+14,fx=24+OD*s/2+18,R=D*s/2,r=dr*s/2,Fr=OD*s/2;
+  var OD=F||D,s=Math.min(150/OD,240/L,260/(OD+L),4.5),k=K(opt),cy=26+OD*s/2+14,fx=24+OD*s/2+18,R=D*s/2,r=dr*s/2,Fr=OD*s/2;
   /* ÖN GÖRÜNÜŞ */
   if(kind=='lmk')k.rect(fx-Fr,cy-Fr,2*Fr,2*Fr,'none',1.5,'rx="'+k.r(Fr*.12)+'"');else if(kind=='lmf')k.circ(fx,cy,Fr);
   k.circ(fx,cy,R);k.circ(fx,cy,r+(R-r)*.32,'none',1);k.circ(fx,cy,r);

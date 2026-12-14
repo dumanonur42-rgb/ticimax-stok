@@ -101,7 +101,7 @@ function gdraw(ctx,opt){var o=gdims(ctx);if(!o)return null;opt=opt||{};var dim=o
  function G(k,s){return '<g class="hl" data-k="'+k+'">'+s+'</g>'}
  function hd(k,x1,x2,y,lab,e){var s=(e?exl(x1,e,x1,y-3)+exl(x2,e,x2,y-3):'')+arr(x1,y,x2,y)+tx((x1+x2)/2,y-5,lab);A(G(k,s))}
  function vd(k,x,y1,y2,lab,xe){var s=exl(xe,y1,x+4,y1)+exl(xe,y2,x+4,y2)+arr(x,y1,x,y2)+tx(x-6,(y1+y2)/2,lab,'middle',1);A(G(k,s))}
- var cx=100,cy=114,sc=Math.min(102/o.d2,295/o.L),R=o.d2/2*sc,ri=o.d/2*sc,rb=o.D?o.D/2*sc:ri+Math.max(3,(R-ri)*.35),end=cx+(o.weld?o.H2:o.L)*sc;
+ var cx=114,cy=114,sc=Math.min(102/o.d2,295/o.L),R=o.d2/2*sc,ri=o.d/2*sc,rb=o.D?o.D/2*sc:ri+Math.max(3,(R-ri)*.35),end=cx+(o.weld?o.H2:o.L)*sc;
  var rodD=(o.Md||Math.max(o.d*.75,o.d2*.32))*sc,rw=Math.max(6,rodD/2),neck=Math.max(12,R*.35),xneck=cx+R*.55,xrod=Math.min(end-o.TL*sc,xneck+neck);
  /* gövde/şapka */
  A(ci(cx,cy,R,'#fff',1.7));
