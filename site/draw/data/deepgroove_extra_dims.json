@@ -24,6 +24,48 @@
   "D": 19,
   "d": 6
  },
+ "/6938-ntn-sabit-bilyali-rulman-80925": {
+  "B": 33,
+  "D": 260,
+  "d": 190,
+  "force": true
+ },
+ "/ezo-601xzz-minyatur-bilyali-rulman-1.5x6x2.5-mm-95585": {
+  "B": 3,
+  "D": 6,
+  "d": 1.5,
+  "force": true
+ },
+ "/ezo-f601xzz-flansli-minyatur-bilyali-rulman-1.5x6x2.5-mm-95586": {
+  "B": 3,
+  "C": 0.8,
+  "D": 6,
+  "Df": 7.5,
+  "d": 1.5,
+  "force": true
+ },
+ "/ezo-f602xzz-flansli-minyatur-bilyali-rulman-2.5x8x2.8-mm-95604": {
+  "B": 4,
+  "C": 0.9,
+  "D": 8,
+  "Df": 9.5,
+  "d": 2.5,
+  "force": true
+ },
+ "/ezo-f681xzz-flansli-minyatur-bilyali-rulman-1.5x4x1.2-mm-95581": {
+  "B": 2,
+  "C": 0.6,
+  "D": 4,
+  "Df": 5,
+  "d": 1.5,
+  "force": true
+ },
+ "/ezo-mr41xzz-minyatur-bilyali-rulman-1.2x4x1.8-mm-95578": {
+  "B": 2.5,
+  "D": 4,
+  "d": 1.2,
+  "force": true
+ },
  "/tsx1-63205zzac4p5-0g-ntn-sabit-bilyali-rulman-81342": {
   "B": 20.6,
   "D": 52,

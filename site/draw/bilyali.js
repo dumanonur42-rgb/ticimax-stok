@@ -51,7 +51,8 @@ function dims(ctx){
   else if(/^olcu/.test(l)){var m=v.replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);
    if(m&&(/ic.*dis.*(en|genislik)|dxdxb|^olcu$/.test(l.replace(/\s/g,'')))){var a=+m[1],b=+m[2],c=+m[3];if(a<b&&c<b){put('d',a);put('D',b);put('B',c)}}}
  });
- var dt=ctx.data||null;if(dt)for(var k in CL)if(dt[k]>0)put(k,+dt[k]);
+ var dt=ctx.data||null;if(dt)for(var k in CL)if(dt[k]>0){if(dt.force)o[k]=+dt[k];else put(k,+dt[k])}
+ if(dt&&dt.force)bad=false;
  if(bad)return null;return o;
 }
 function cover(ctx){
