@@ -13,6 +13,7 @@ var LB={d:/^IC CAP/,D:/^DIS CAP/,B:/^(KALINLIK|IC BILEZIK GENISLIGI)/,E:/^(E OLC
 function grab(c){var o={},num=c.num||function(v){var m=String(v).replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):NaN};
  [c.specs||[],c.onyazi||[]].forEach(function(arr){arr.forEach(function(s){for(var k in LB)if(!o[k]&&LB[k].test(N(s.l).trim())){var n=num(s.v);if(n>0)o[k]={n:n,l:String(s.l).trim(),v:String(s.v).trim()}}})});
  var dt=c.data||{};for(var k in LB)if(!o[k]&&dt[k]>0)o[k]={n:+dt[k],l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Kalınlık (B)',E:'E Ölçüsü',F:'F Ölçüsü'}[k],v:String(dt[k]).replace('.',',')+' mm'};if(!o.F&&dt.T>0)o.F={n:+dt.T,l:'Toplam Genişlik (T)',v:String(dt.T).replace('.',',')+' mm'};if(!o.E&&dt.C>0)o.E={n:+dt.C,l:'E Ölçüsü',v:String(dt.C).replace('.',',')+' mm'};
+ var lk=window.YDRAW_STD_LOOKUP?window.YDRAW_STD_LOOKUP(c):null;if(lk&&lk.type=='Tapered roller bearing'){function lp(k,n,l){if(n>0&&!o[k])o[k]={n:n,l:l,v:String(n).replace('.',',')+' mm'}};lp('d',lk.d,'İç Çap (d)');lp('D',lk.D,'Dış Çap (D)');lp('B',lk.cone,'İç Bilezik Genişliği (B)');lp('E',lk.cup,'Dış Bilezik Genişliği (C)');lp('F',lk.B,'Toplam Genişlik (T)')}
  var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[xX×*\d\/])/);
  if(tm){var tv=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),kk=['d','D','F'],bad=false;
   kk.forEach(function(k2,i){var n2=tv[i];if(o[k2]&&Math.abs(o[k2].n-n2)>.051)bad=true});

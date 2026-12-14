@@ -29,6 +29,7 @@ function F(n){return String(Math.round(n*100)/100).replace('.',',')}
 function R(n){return Math.round(n*100)/100}
 function draw(c,opt){opt=opt||{};var st=sub(c);if(st!='tek'&&st!='cift'&&st!='mini'&&st!='makara')return null;
  var v={},ks=['d','D','H','K','M','B'];for(var i=0;i<ks.length;i++){var p=pick(c,ks[i]);if(p===false)return null;if(p)v[ks[i]]=p}
+ var lk=window.YDRAW_STD_LOOKUP?window.YDRAW_STD_LOOKUP(c):null;if(lk&&lk.type=='Thrust ball bearing'){function ep(k,n){if(n>0&&!v[k])v[k]={k:k,l:LBL[k],v:F(n)+' mm',n:n}};ep('d',lk.d);ep('D',lk.D);ep('H',lk.B)}
  var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[xX×*\d\/])/);
  if(tm){var q=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),mk=['d','D','H'],bad=false;if(q[0]<20&&q[1]>100&&v.d&&Math.abs(v.d.n-q[0])>.051)q[0]=Math.round(q[0]*25.4*1000)/1000;
   mk.forEach(function(k2,i2){if(v[k2]&&Math.abs(v[k2].n-q[i2])>.051)bad=true});

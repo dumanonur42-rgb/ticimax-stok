@@ -54,6 +54,8 @@ function dims(ctx){
    if(m&&(/ic.*dis.*(en|genislik)|dxdxb|^olcu(ler)?(bilgisi)?$/.test(l.replace(/\s/g,'')))){var a=+m[1],b=+m[2],c=+m[3];if(a<b&&c<b){put('d',a);put('D',b);put('B',c)}}}
  });
  var dt=ctx.data||null;if(dt)for(var k in CL)if(dt[k]>0){if(dt.force)o[k]=+dt[k];else put(k,+dt[k])}
+ var lk=window.YDRAW_STD_LOOKUP?window.YDRAW_STD_LOOKUP(ctx):null;
+ if(lk&&/Deep groove|Self-aligning|Angular contact|Miniature/.test(lk.type)){["d","D","B"].forEach(function(k){if(!o[k])o[k]=lk[k]})}
  if(dt&&dt.force)bad=false;
  if(bad)return null;return o;
 }

@@ -15,6 +15,7 @@ function basic(ctx){
  if(t){if(!ok(d))d=t[0];else if(Math.abs(d-t[0])>.11)return null;
   if(!ok(D))D=t[1];else if(Math.abs(D-t[1])>.11)return null;
   if(!ok(B))B=t[2];else if(Math.abs(B-t[2])>.11)return null}
+ var lk=window.YDRAW_STD_LOOKUP?window.YDRAW_STD_LOOKUP(ctx):null;if(lk&&/Spherical roller|Cylindrical roller/.test(lk.type)){if(!ok(d))d=lk.d;if(!ok(D))D=lk.D;if(!ok(B))B=lk.B}
  if(dt.force){if(ok(dt.d))d=dt.d;if(ok(dt.D))D=dt.D;if(ok(dt.B))B=dt.B}else{if(!ok(d)&&ok(dt.d))d=dt.d;if(!ok(D)&&ok(dt.D))D=dt.D;if(!ok(B)&&ok(dt.B))B=dt.B}
  if(!ok(d)||!ok(D)||!ok(B)||D<=d)return null;return {d:d,D:D,B:B}}
 function lab(ctx,res,def){var r=def;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){var l=up(it.l);for(var i=0;i<res.length;i++)if(res[i].test(l)&&r===def)r=String(it.l).trim()})});return r}

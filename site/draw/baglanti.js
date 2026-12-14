@@ -25,7 +25,7 @@ function sub(ctx){var t=fold(ctx.title),cr=(ctx.crumbs||[]).map(fold),mid=cr.sli
  if(msp&&cj.indexOf('|manson|')>=0)return 'h';
  if(cj.indexOf('|471 dis segman|')>=0)return 's471';
  if(cj.indexOf('|472 ic segman|')>=0)return 's472';
- if(cj.indexOf('|konik burclar|')>=0)return 'burc';
+ if(cj.indexOf('|konik burclar|')>=0||cj.indexOf('|konik kasnak burclari|')>=0)return 'burc';
  if(cj.indexOf('|konik kilitler|')>=0)return 'kilit';
  if(cj.indexOf('|kama|')>=0)return 'kama';
  if(mid.length>1)return null; /* belirli bir kategorideyse sadece breadcrumb'a güven */
@@ -100,7 +100,7 @@ function slotted(fx,cy,R,bw,hd,a0){var hw=bw/2,yo=-Math.sqrt(R*R-hw*hw),d='';
   d+=arc(R,rotp(fx,cy,a+90,-hw,yo),0,1)}
  return d+'z'}
 function drawKM(ctx,opt){
- var th=sval(ctx,/^ic dis$/),D=val(ctx,/^dis cap( \(d\))?$/,'D'),B=val(ctx,/^genislik( \(b\))?$/,'B');
+ var zd=ctx.data||{},th=sval(ctx,/^ic dis$/)||zd.M||((zd.Md&&zd.Mp)?('M'+zd.Md+'x'+zd.Mp):''),D=val(ctx,/^dis cap( \(d\))?$/,'D')||zd.d2,B=val(ctx,/^genislik( \(b\))?$/,'B');
  if(!th||!D||!B)return null;var m=th.match(/^M(\d+(?:[.,]\d+)?)[x×*](\d+(?:[.,]\d+)?)$/i);if(!m)return null;
  var G=parseFloat(m[1].replace(',','.')),Pt=parseFloat(m[2].replace(',','.'));if(!(G<D&&Pt>0))return null;
  var g=new Pen(opt),sc=Math.min(150/D,100/B),R=D/2*sc,rM=G/2*sc,r1=Math.min((G-1.0825*Pt)/2*sc,rM-5),w=B*sc,fx=120,cy=108,
@@ -191,12 +191,14 @@ function drawMB(ctx,opt){
 /* ---------- segman DIN 471 (mil) / DIN 472 (delik) ---------- */
 function drawSeg(ctx,opt,ext){
  var std=fold(sval(ctx,/^standart$/)||'');if(std&&std.indexOf(ext?'471':'472')<0)return null;
- var es=sval(ctx,/^ebat$/),em=es&&es.match(/^(\d+(?:[.,]\d+)?)(?:[x×*](\d+(?:[.,]\d+)?))?$/);if(!em)return null;
+ var es=sval(ctx,/^ebat$/),em=es&&es.match(/^(\d+(?:[.,]\d+)?)(?:[x×*](\d+(?:[.,]\d+)?))?$/);
+ var tm0=String(ctx.title||'').match(/\b47[12]\s+(\d+(?:[.,]\d+)?)(?:\s*x\s*(\d+(?:[.,]\d+)?))?/i);
+ if(!em&&tm0)em=[null,tm0[1],tm0[2]||null];if(!em)return null;
  var E=parseFloat(em[1].replace(',','.')),Sx=em[2]?parseFloat(em[2].replace(',','.')):null;if(!(E>0))return null;
  var sm=String(ctx.title||'').match(/\b(47[12])\s+(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)/i),S=null;
  if(sm){if(Math.abs(parseFloat(sm[2].replace(',','.'))-E)>1e-6)return null}
  S=val(ctx,/^kalinlik( \(s\))?$/,'s');if(Sx){if(S&&Math.abs(S-Sx)>1e-6)return null;S=Sx}
- if(sm&&sm[3]&&S&&Math.abs(parseFloat(sm[3].replace(',','.'))-S)>1e-6)return null;
+ if(sm&&sm[3]){var st=parseFloat(sm[3].replace(',','.'));if(S&&Math.abs(st-S)>1e-6)return null;if(!S)S=st}
  var g=new Pen(opt),fx=120,cy=110,o='',gm=14,lm=30;
  var rs,ri,ro,b,a,sc;
  if(ext){sc=150/(E*1.45);rs=E/2*sc;ri=rs*.925;b=Math.max(E*.13*sc,4);a=Math.max(E*.2*sc,b*1.55);var e=b*.25,rO=ri+b-e;
@@ -239,12 +241,12 @@ function drawSeg(ctx,opt,ext){
  return {svg:g.svg(244),keys:keys}}
 
 /* ---------- konik burç (taper lock) ---------- */
-var TL={1008:[35,22.3],1108:[38,22.3],1210:[47.5,25.4],1215:[47.5,38.1],1610:[57,25.4],1615:[57,38.1],2012:[70,31.8],2517:[85.5,44.5],3020:[108,50.8],3030:[108,76.2],3525:[127,65],3535:[127,88.9],4030:[146,76.2],4040:[146,101.6],4535:[162,88.9],4545:[162,114.3],5040:[177.8,101.6],5050:[177.8,127]};
+var TL={1008:[35,22.3],1108:[38,22.3],1210:[47.5,25.4],1215:[47.5,38.1],1610:[57,25.4],1615:[57,38.1],2012:[70,31.8],2517:[85.5,44.5],3020:[108,50.8],3030:[108,76.2],3525:[127,65],3535:[127,88.9],4030:[146,76.2],4040:[146,101.6],4535:[162,88.9],4545:[162,114.3],5040:[177.8,101.6],5050:[177.8,127],6050:[235,127]};
 function drawBurc(ctx,opt){
  var d=val(ctx,/^mil capi$/,'d');if(!d)return null;
- var ty=(sval(ctx,/^burc tipi$/)||'').match(/(\d{4})/),tt=String(ctx.title||'').match(/^(\d{4})\s*[*x×]\s*(\d+(?:[.,]\d+)?)/);
+ var ty=(sval(ctx,/^burc tipi$/)||'').match(/(\d{4})/),tt=String(ctx.title||'').match(/\b(\d{4})\s*[*x×-]\s*(\d+(?:[.,]\d+)?)/);
  if(!ty&&!tt)return null;var se=ty?ty[1]:tt[1];if(tt&&(tt[1]!=se||Math.abs(parseFloat(tt[2].replace(',','.'))-d)>1e-6))return null;
- var T=TL[se];if(!T||!(d<T[0]*.75))return null;
+ var T=TL[se];if(!T||!(d<T[0]*.82))return null;
  var D=T[0],L=T[1],g=new Pen(opt),sc=Math.min(150/D,130/L),R=D/2*sc,r=d/2*sc,w=L*sc,fx=120,cy=108;
  var Rs0=R-L*sc*Math.tan(4*PI/180),kw=Math.min((.25*d+1)*sc,r*.7),kd=Math.min(kw*.42,(Rs0-r)*.45),ka=Math.asin(kw/2/r)*180/PI,sa=225,gs=Math.max(1.4,.012*D*sc),rn=.065*D*sc;
  var holes=+se<1210?[115,295]:[60,150,300],o,sg=Math.asin(gs/R)*180/PI,sgi=Math.asin(gs/r)*180/PI;
@@ -266,7 +268,7 @@ function drawBurc(ctx,opt){
 
 /* ---------- kama DIN 6885 ---------- */
 function drawKama(ctx,opt){
- var s=sval(ctx,/^kama olcusu$/);if(!s)return null;var m=s.match(/^(\d+(?:[.,]\d+)?)[*x×](\d+(?:[.,]\d+)?)[*x×](\d+(?:[.,]\d+)?)$/);if(!m)return null;
+ var s=sval(ctx,/^kama olcusu$/),m=s&&s.match(/^(\d+(?:[.,]\d+)?)[*x×](\d+(?:[.,]\d+)?)[*x×](\d+(?:[.,]\d+)?)$/);if(!m)m=String(ctx.title||'').match(/^\s*(\d+(?:[.,]\d+)?)[*x×](\d+(?:[.,]\d+)?)[*x×](\d+(?:[.,]\d+)?)\s*Kama/i);if(!m)return null;
  var b=parseFloat(m[1].replace(',','.')),h=parseFloat(m[2].replace(',','.')),L=parseFloat(m[3].replace(',','.'));if(!(b>0&&h>0&&L>b))return null;
  var g=new Pen(opt),sc=Math.min(90/b,60/h,270/L),brk=false;if(b*sc<36){sc=44/b;brk=true}
  var bp=b*sc,hp=h*sc,R=bp/2,Lp=brk?270:L*sc,ox=46,cy=88,c=clamp(.05*bp,1.5,3.5),xe=ox+Lp;
@@ -288,8 +290,29 @@ function drawKama(ctx,opt){
  g.title(ox+Lp/2,192,'ÜST GÖRÜNÜŞ');g.title(sx+hp/2,192,'KESİT A-A');
  return {svg:g.svg(204),keys:[keyv('b','Genişlik (b)',f(b)+' mm'),keyv('h','Yükseklik (h)',f(h)+' mm'),keyv('L','Boy (L)',f(L)+' mm')]}}
 
-var DR={km:drawKM,mb:drawMB,h:drawH,s471:function(c,o){return drawSeg(c,o,true)},s472:function(c,o){return drawSeg(c,o,false)},burc:drawBurc,kama:drawKama,
- kilit:function(){return null} /* sayfadaki "Dış Çap (D)" ile 2. fotoğraftaki "L (Boy)" aynı sayı: hangisi doğru belli değil */};
+function drawKilit(ctx,opt){
+ var m=String(ctx.title||'').match(/(\d+(?:[.,]\d+)?)\s*[*x×]\s*(\d+(?:[.,]\d+)?)(?!.*\d)/);if(!m)return null;
+ var d=parseFloat(m[1].replace(',','.')),D=parseFloat(m[2].replace(',','.'));if(!(d>0&&D>d))return null;
+ var g=new Pen(opt),sc=150/D,R=D/2*sc,r=d/2*sc,cy=108,fx=112,w=86,x0=292,t=(R-r)*.42;
+ /* ön görünüş: kilit halkası ve cıvata delikleri (şematik) */
+ g.path(circleD(fx,cy,R)+' '+circleD(fx,cy,r),FACE);
+ for(var i=0;i<6;i++){var a=i*60+30,p=pt(fx,cy,(R+r)/2,a);g.circ(p[0],p[1],Math.max(2.4,R*.035),'t')}
+ g.cross(fx,cy,R+9);g.dimD(fx,cy,r,-32,'Ø'+f(d),'d',.5);g.dimD(fx,cy,R,28,'Ø'+f(D),'D',.5);
+ /* kesit: iç/dış konik bilezikler ve vidalı baskı halkası; boy ölçüsü yazılmaz */
+ var rr=Math.max(18,R*.72),ri=Math.max(8,r*.72);
+ function poly(points,fill){return '<path d="M'+points.map(function(q){return n1(q[0])+','+n1(q[1])}).join('L')+'Z" fill="'+(fill||'none')+'" stroke="'+LC+'" stroke-width="1.5" stroke-linejoin="round"/>'}
+ [-1,1].forEach(function(sg){var y0=cy+sg*ri,y1=cy+sg*rr;
+  g.add(poly([[x0,y0],[x0+w*.42,y0],[x0+w*.48,y0+sg*t],[x0+w*.05,y0+sg*t]],'url(#'+g.id+'h)'));
+  g.add(poly([[x0+w*.48,y0+sg*t],[x0+w*.86,y0+sg*t],[x0+w*.86,y1],[x0+w*.42,y1]],'url(#'+g.id+'k)'));
+  g.add(poly([[x0+w*.86,y0+sg*t*.55],[x0+w,y0+sg*t*.55],[x0+w,y1],[x0+w*.86,y1]],FACE));
+ });
+ g.ln(x0-12,cy,x0+w+16,cy,'c');
+ g.ext(x0,cy-ri,x0-22,cy-ri);g.ext(x0,cy+ri,x0-22,cy+ri);g.dimV(x0-16,cy-ri,cy+ri,'Ø'+f(d),'d',-1);
+ g.ext(x0+w+3,cy-rr,x0+w+44,cy-rr);g.ext(x0+w+3,cy+rr,x0+w+44,cy+rr);g.dimV(x0+w+38,cy-rr,cy+rr,'Ø'+f(D),'D',1);
+ g.title(fx,234,'ÖN GÖRÜNÜŞ');g.title(x0+w/2,234,'KESİT A-A · ŞEMATİK');
+ return {svg:g.svg(244),keys:[keyv('d','İç Çap (d)',f(d)+' mm'),keyv('D','Dış Çap (D)',f(D)+' mm')]}
+}
+var DR={km:drawKM,mb:drawMB,h:drawH,s471:function(c,o){return drawSeg(c,o,true)},s472:function(c,o){return drawSeg(c,o,false)},burc:drawBurc,kama:drawKama,kilit:drawKilit};
 (window.YDRAW=window.YDRAW||{})['baglanti']={
  match:function(ctx){return !!sub(ctx||{})},
  draw:function(ctx,opt){var t=sub(ctx||{});if(!t)return null;try{return DR[t](ctx,opt||{})||null}catch(e){return null}},
