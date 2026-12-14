@@ -1,0 +1,37 @@
+{
+ "/kask04-ina-kapak-65749": {
+  "D": 47.8,
+  "H": 31,
+  "force": true
+ },
+ "/kask05-ina-kapak-65750": {
+  "D": 53.3,
+  "H": 32.5,
+  "force": true
+ },
+ "/kask06-ina-kapak-65751": {
+  "D": 64.1,
+  "H": 37,
+  "force": true
+ },
+ "/kask07-ina-kapak-65752": {
+  "D": 72.9,
+  "H": 39,
+  "force": true
+ },
+ "/kask08-ina-kapak-65753": {
+  "D": 81.2,
+  "H": 42,
+  "force": true
+ },
+ "/kask10-ina-kapak-65754": {
+  "D": 92.8,
+  "H": 47,
+  "force": true
+ },
+ "/kask12-ina-kapak-65755": {
+  "D": 111.1,
+  "H": 55,
+  "force": true
+ }
+}

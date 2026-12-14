@@ -683,5 +683,95 @@
   "B": 121,
   "d": 260,
   "force": true
+ },
+ "/rhp-h305-rulman-adaptor-mansonu-20-mm-104516": {
+  "B": 29,
+  "d": 20,
+  "force": true
+ },
+ "/rhp-h306-rulman-adaptor-mansonu-25-mm-104521": {
+  "B": 31,
+  "d": 25,
+  "force": true
+ },
+ "/rhp-h307-rulman-adaptor-mansonu-30-mm-104528": {
+  "B": 35,
+  "d": 30,
+  "force": true
+ },
+ "/rhp-h308-rulman-adaptor-mansonu-35-mm-104535": {
+  "B": 36,
+  "d": 35,
+  "force": true
+ },
+ "/rhp-h309-rulman-adaptor-mansonu-40-mm-104542": {
+  "B": 39,
+  "d": 40,
+  "force": true
+ },
+ "/rhp-h310-rulman-adaptor-mansonu-45-mm-104549": {
+  "B": 42,
+  "d": 45,
+  "force": true
+ },
+ "/rhp-h311-rulman-adaptor-mansonu-50-mm-104556": {
+  "B": 45,
+  "d": 50,
+  "force": true
+ },
+ "/rhp-he305-34-rulman-adaptor-mansonu-34-inc-105076": {
+  "B": 29,
+  "d": 19.05,
+  "force": true
+ },
+ "/rhp-he306-1516-rulman-adaptor-mansonu-1516-inc-104524": {
+  "B": 31,
+  "d": 23.812,
+  "force": true
+ },
+ "/rhp-he307-1.18-rulman-adaptor-mansonu-1-18-inc-104531": {
+  "B": 35,
+  "d": 28.575,
+  "force": true
+ },
+ "/rhp-he307-1.316-rulman-adaptor-mansonu-1-316-inc-104533": {
+  "B": 35,
+  "d": 30.162,
+  "force": true
+ },
+ "/rhp-he308-1.14-rulman-adaptor-mansonu-1-14-inc-104538": {
+  "B": 36,
+  "d": 31.75,
+  "force": true
+ },
+ "/rhp-he308-1.38-rulman-adaptor-mansonu-1-38-inc-104540": {
+  "B": 36,
+  "d": 34.925,
+  "force": true
+ },
+ "/rhp-he309-1.12-rulman-adaptor-mansonu-1-12-inc-104547": {
+  "B": 39,
+  "d": 38.1,
+  "force": true
+ },
+ "/rhp-he309-1.716-rulman-adaptor-mansonu-1-716-inc-104545": {
+  "B": 39,
+  "d": 36.512,
+  "force": true
+ },
+ "/rhp-he310-1.1116-rulman-adaptor-mansonu-1-1116-inc-104552": {
+  "B": 42,
+  "d": 42.862,
+  "force": true
+ },
+ "/rhp-he310-1.34-rulman-adaptor-mansonu-1-34-inc-104554": {
+  "B": 42,
+  "d": 44.45,
+  "force": true
+ },
+ "/rhp-he311-1.1516-rulman-adaptor-mansonu-1-1516-inc-104559": {
+  "B": 45,
+  "d": 49.212,
+  "force": true
  }
 }

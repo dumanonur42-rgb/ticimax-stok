@@ -1,0 +1,119 @@
+{
+ "/2dacf037gr-koyo-teker-aks-rulmani-86740": {
+  "force": true,
+  "hub": {
+   "A": 45.0,
+   "C": 5,
+   "D": 120.0,
+   "E": 79.0,
+   "G": 0,
+   "H": 0.0,
+   "I": 0.0,
+   "J": 0.0
+  }
+ },
+ "/2dacf045n-6-koyo-teker-aks-rulmani-86741": {
+  "force": true,
+  "hub": {
+   "A": 37.2,
+   "C": 4,
+   "D": 106.0,
+   "E": 90.0,
+   "G": 0,
+   "H": 0.0,
+   "I": 0.0,
+   "J": 0.0
+  }
+ },
+ "/2dacf045n-9b-koyo-teker-aks-rulmani-86742": {
+  "force": true,
+  "hub": {
+   "A": 32.2,
+   "C": 4,
+   "D": 106.0,
+   "E": 90.0,
+   "G": 0,
+   "H": 0.0,
+   "I": 0.0,
+   "J": 0.0
+  }
+ },
+ "/3dacf026f-23s-koyo-teker-aks-rulmani-86758": {
+  "force": true,
+  "hub": {
+   "A": 54.5,
+   "C": 4,
+   "D": 92.0,
+   "E": 67.0,
+   "G": 4,
+   "H": 100.0,
+   "I": 55.0,
+   "J": 135.0
+  }
+ },
+ "/3dacf033f-5cs-am-koyo-teker-aks-rulmani-78705": {
+  "force": true,
+  "hub": {
+   "A": 72.0,
+   "C": 4,
+   "D": 110.0,
+   "E": 84.0,
+   "G": 5,
+   "H": 114.3,
+   "I": 62.0,
+   "J": 152.0
+  }
+ },
+ "/3dacf041d-3jr-koyo-teker-aks-rulmani-86760": {
+  "force": true,
+  "hub": {
+   "A": 47.5,
+   "C": 4,
+   "D": 114.0,
+   "E": 90.0,
+   "G": 5,
+   "H": 114.3,
+   "I": 62.0,
+   "J": 139.0
+  }
+ },
+ "/3dacf041d-3kr-am-koyo-teker-aks-rulmani-86761": {
+  "force": true,
+  "hub": {
+   "A": 47.5,
+   "C": 4,
+   "D": 114.0,
+   "E": 90.0,
+   "G": 5,
+   "H": 114.3,
+   "I": 62.0,
+   "J": 139.0
+  }
+ },
+ "/3dacf044d-9gr-koyo-teker-aks-rulmani-86762": {
+  "force": true,
+  "hub": {
+   "A": 67.5,
+   "C": 4,
+   "D": 109.8,
+   "E": 84.0,
+   "G": 5,
+   "H": 114.3,
+   "I": 62.0,
+   "J": 154.0
+  }
+ },
+ "/dacf2104csh2-koyo-teker-aks-rulmani-87217": {
+  "force": true,
+  "hub": {
+   "A": 51.6,
+   "C": 4,
+   "D": 106.0,
+   "E": 90.0,
+   "G": 5,
+   "H": 120.0,
+   "I": 79.0,
+   "J": 139.0
+  }
+ }
+}

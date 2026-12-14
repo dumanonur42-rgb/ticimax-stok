@@ -1,0 +1,74 @@
+{
+ "/egw12-e50-y-ina-kaymali-baski-pulu-64079": {
+  "B": 1.5,
+  "D": 24,
+  "d": 12,
+  "force": true
+ },
+ "/egw14-e50-y-ina-kaymali-baski-pulu-64081": {
+  "B": 1.5,
+  "D": 26,
+  "d": 14,
+  "force": true
+ },
+ "/egw18-e50-y-ina-kaymali-baski-pulu-64084": {
+  "B": 1.5,
+  "D": 32,
+  "d": 18,
+  "force": true
+ },
+ "/egw20-e50-y-ina-kaymali-baski-pulu-64086": {
+  "B": 1.5,
+  "D": 36,
+  "d": 20,
+  "force": true
+ },
+ "/egw22-e50-y-ina-kaymali-baski-pulu-64088": {
+  "B": 1.5,
+  "D": 38,
+  "d": 22,
+  "force": true
+ },
+ "/egw26-e50-y-ina-kaymali-baski-pulu-64090": {
+  "B": 1.5,
+  "D": 44,
+  "d": 26,
+  "force": true
+ },
+ "/egw28-e50-y-ina-kaymali-baski-pulu-64092": {
+  "B": 1.5,
+  "D": 48,
+  "d": 28,
+  "force": true
+ },
+ "/egw32-e50-y-ina-kaymali-baski-pulu-64094": {
+  "B": 1.5,
+  "D": 54,
+  "d": 32,
+  "force": true
+ },
+ "/egw38-e50-y-ina-kaymali-baski-pulu-64096": {
+  "B": 1.5,
+  "D": 62,
+  "d": 38,
+  "force": true
+ },
+ "/egw42-e50-y-ina-kaymali-baski-pulu-64098": {
+  "B": 1.5,
+  "D": 66,
+  "d": 42,
+  "force": true
+ },
+ "/egw48-e50-y-ina-kaymali-baski-pulu-64100": {
+  "B": 2,
+  "D": 74,
+  "d": 48,
+  "force": true
+ },
+ "/egw52-e50-y-ina-kaymali-baski-pulu-64102": {
+  "B": 2,
+  "D": 78,
+  "d": 52,
+  "force": true
+ }
+}

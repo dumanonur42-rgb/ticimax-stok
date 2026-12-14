@@ -1,0 +1,92 @@
+{
+ "/mb1-a-fag-rulman-emniyet-pulu-85542": {
+  "B": 1.2,
+  "D": 25,
+  "force": true
+ },
+ "/mb10-a-fag-rulman-emniyet-pulu-85543": {
+  "B": 1.75,
+  "D": 74,
+  "force": true
+ },
+ "/mb11-a-fag-rulman-emniyet-pulu-85544": {
+  "B": 1.75,
+  "D": 81,
+  "force": true
+ },
+ "/mb12-a-fag-rulman-emniyet-pulu-85545": {
+  "B": 1.75,
+  "D": 86,
+  "force": true
+ },
+ "/mb13-a-fag-rulman-emniyet-pulu-85546": {
+  "B": 1.75,
+  "D": 92,
+  "force": true
+ },
+ "/mb14-a-fag-rulman-emniyet-pulu-85547": {
+  "B": 1.75,
+  "D": 98,
+  "force": true
+ },
+ "/mb15-a-fag-rulman-emniyet-pulu-85548": {
+  "B": 1.75,
+  "D": 104,
+  "force": true
+ },
+ "/mb17-a-fag-rulman-emniyet-pulu-85549": {
+  "B": 1.75,
+  "D": 119,
+  "force": true
+ },
+ "/mb18-a-fag-rulman-emniyet-pulu-85550": {
+  "B": 1.75,
+  "D": 126,
+  "force": true
+ },
+ "/mb19-a-fag-rulman-emniyet-pulu-85551": {
+  "B": 1.75,
+  "D": 133,
+  "force": true
+ },
+ "/mb2-a-fag-rulman-emniyet-pulu-85552": {
+  "B": 1.2,
+  "D": 28,
+  "force": true
+ },
+ "/mb20-a-fag-rulman-emniyet-pulu-85553": {
+  "B": 1.75,
+  "D": 142,
+  "force": true
+ },
+ "/mb4-a-fag-rulman-emniyet-pulu-85554": {
+  "B": 1.2,
+  "D": 36,
+  "force": true
+ },
+ "/mb5-a-fag-rulman-emniyet-pulu-85555": {
+  "B": 1.75,
+  "D": 42,
+  "force": true
+ },
+ "/mb6-a-fag-rulman-emniyet-pulu-85556": {
+  "B": 1.75,
+  "D": 49,
+  "force": true
+ },
+ "/mb7-a-fag-rulman-emniyet-pulu-85557": {
+  "B": 1.75,
+  "D": 57,
+  "force": true
+ },
+ "/mb8-a-fag-rulman-emniyet-pulu-85558": {
+  "B": 1.75,
+  "D": 62,
+  "force": true
+ },
+ "/mb9-a-fag-rulman-emniyet-pulu-85559": {
+  "B": 1.75,
+  "D": 69,
+  "force": true
+ }
+}
