@@ -89,7 +89,7 @@ function dims(ctx,g){
   }
   for(k in src)if(typeof src[k]==='number'&&isFinite(src[k])&&src[k]>0)D[k]=src[k];
   if(base)for(k in base)if(D[k]==null&&typeof base[k]==='number'&&isFinite(base[k])&&base[k]>0)D[k]=base[k];
-  var md=spec(ctx,/^MIL CAPI|^IC CAP/);if(md!=null){var v=num(md);if(isFinite(v)&&v>0){if(D.d!=null&&Math.abs(D.d-v)>.01)return null;D.d=v}}
+  var md=spec(ctx,/^MIL CAPI|^IC CAP/);if(md!=null){var v=shaft(md);if(!(v>0))v=num(md);if(isFinite(v)&&v>0){if(D.d!=null&&Math.abs(D.d-v)>.01)return null;D.d=v}}
   /* açıklama/teknik tablodaki harfli katalog ölçüleri */
   var LM={L:/^(L|TABAN UZUNLUGU|FLANS KENARI)$/,H:/^(H|MERKEZ YUKSEKLIGI|FLANS BOYU)$/,H1:/^H1$/,H2:/^(H2|TOPLAM YUKSEKLIK)$/,H3:/^H3$/,J:/^(J|CIVATA ARALIGI|DELIK BOLUM DAIRESI)$/,A:/^(A|TABAN GENISLIGI)$/,A1:/^A1$/,A2:/^A2$/,B:/^B$/,S:/^(S|s)$/,N:/^N$/,L1:/^L1$/};
   (ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(x){var lab=norm(String(x.l||'').replace(/\s*\([^)]*\)\s*/g,'').replace(/\s+/g,' ').replace(/^ | $/g,''));for(var kk in LM)if(LM[kk].test(lab)){var vv=num(x.v);if(isFinite(vv)&&vv>0&&D[kk]==null)D[kk]=vv}});

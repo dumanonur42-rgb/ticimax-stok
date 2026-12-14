@@ -34,7 +34,8 @@ function sub0(ctx){
  if(/oynak bilyali/.test(ti)&&first(tk,PSA))return 'oynak';
  if(/acisal temasli/.test(ti))return first(tk,PA2)?'acisal2':first(tk,PAC)?'acisal':null;
  // motosiklet / scooter / teker / krank / şanzıman: kayıtlı rulman kodu sabit bilyalı olmalı
- if(/motosiklet|scooter|bisiklet|teker|krank|sanziman/.test(all)){var k=first(tk,PDG);if(k&&!first(tk,/^((HK|NK|NA|BK|LM|HM|NUP|NJ|NU|NKI|NKIA|RNA)\d\w*|K\d+\w*|3[0-3]\d\d\d\w*)$/))return 'sabit'}
+ if(/teker/.test(all)&&(first(tk,/^(DAC|DG)\d/)||first(tk,/^\d+BWD\d*/)||first(tk,/^BTH\d/)||first(tk,/^IJ\d{6}/)))return 'acisal2';
+ if(/motosiklet|scooter|bisiklet|teker|krank|sanziman/.test(all)){var k=first(tk,PDG)||first(tk,PDR);if(k&&!first(tk,/^((HK|NK|NA|BK|LM|HM|NUP|NJ|NU|NKI|NKIA|RNA)\d\w*|K\d+\w*|3[0-3]\d\d\d\w*)$/))return first(tk,PDR)?'acisal2':'sabit'}
  return null;
 }
 var CL={d:'İç Çap (d)',D:'Dış Çap (D)',B:'Genişlik (B)',Df:'Flanş Çapı',C:'Flanş Kalınlığı'};
