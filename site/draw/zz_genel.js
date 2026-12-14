@@ -37,7 +37,7 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  if(/o-ring|oring/.test(ti)&&!/back-?up|destek|destegi/.test(ti))return 'oring';
  if(/rod kece|toz kece|piston kece|u-cup|wear ring|yataklama halka|back-?up|rotary seal|buffer|\bpul\b|\bpulu\b|duz burc|igne kafesi|ic bilezigi/.test(a)&&!/manson/.test(ti))return 'halka';
  if(/kompakt set|l segman/.test(ti))return 'halka';
- if(c0=='rulman'&&!/yatakli|yatak govde|rot basi|mafsal|saplamali|lineer|vidali|manson|somun|konik burc|kombine|flans/.test(a))return 'zarf';
+ if((c0=='rulman'||c0=='oto rulmanlari')&&!/yatakli|yatak govde|rot basi|mafsal|saplamali|lineer|vidali|manson|somun|konik burc|kombine|flans/.test(a))return 'zarf';
  return null}
 var MAP={halka:{d:/^(ic cap|igne dizisi ic capi)( \(d\))?$/,D:/^(dis cap|igne dizisi dis capi|yuvarlanma yolu capi)( \([df]\))?$/,B:/^(genislik|yukseklik|kalinlik|uzunluk|kafes genisligi)( \(b\))?$/},
  zarf:{d:/^(ic cap|igne dizisi ic capi|igne alti capi|igne ic cember capi|delik capi|mil pulu ic capi|pul ic capi)$/,D:/^(dis cap|igne dizisi dis capi|yuvarlanma yolu capi|igne dis cember capi|pul dis capi|govde pulu dis capi)$/,B:/^(genislik|yukseklik|kalinlik|uzunluk|kafes genisligi|dis bilezik genisligi|pul kalinligi|et kalinligi|genislik\/yukseklik)$/},

@@ -1,0 +1,162 @@
+{
+ "/grw-12700a002-sabit-bilyali-rulman-127x1905-mm-98797": {
+  "B": 3.967,
+  "D": 19.05,
+  "d": 12.7
+ },
+ "/grw-14002-sabit-bilyali-rulman-635x1905-mm-98791": {
+  "B": 5.558,
+  "D": 19.05,
+  "d": 6.35
+ },
+ "/grw-18a6-sabit-bilyali-rulman-3175x9525-mm-98772": {
+  "B": 3.571,
+  "D": 9.525,
+  "d": 3.175
+ },
+ "/grw-316002-sabit-bilyali-rulman-4763x127-mm-98785": {
+  "B": 3.967,
+  "D": 12.7,
+  "d": 4.763
+ },
+ "/grw-3175002-sabit-bilyali-rulman-3175x635-mm-98766": {
+  "B": 2.38,
+  "D": 6.35,
+  "d": 3.175
+ },
+ "/grw-3175552-sabit-bilyali-rulman-3175x10414-mm-98774": {
+  "B": 2.38,
+  "D": 10.414,
+  "d": 3.175
+ },
+ "/grw-31756-sabit-bilyali-rulman-3175x9525-mm-98771": {
+  "B": 2.779,
+  "D": 9.525,
+  "d": 3.175
+ },
+ "/grw-31758-sabit-bilyali-rulman-3175x127-mm-98775": {
+  "B": 2.779,
+  "D": 12.7,
+  "d": 3.175
+ },
+ "/grw-38002-sabit-bilyali-rulman-9525x22225-mm-98795": {
+  "B": 5.558,
+  "D": 22.225,
+  "d": 9.525
+ },
+ "/grw-3967002-sabit-bilyali-rulman-3967x7938-mm-98777": {
+  "B": 2.779,
+  "D": 7.938,
+  "d": 3.967
+ },
+ "/grw-4763a002-sabit-bilyali-rulman-4763x7938-mm-98779": {
+  "B": 2.779,
+  "D": 7.938,
+  "d": 4.763
+ },
+ "/grw-4763a082-sabit-bilyali-rulman-4763x127-mm-98783": {
+  "B": 2.779,
+  "D": 12.7,
+  "d": 4.763
+ },
+ "/grw-603003-sabit-bilyali-rulman-3x9-mm-98589": {
+  "B": 4,
+  "D": 9,
+  "d": 3
+ },
+ "/grw-673003-sabit-bilyali-rulman-3x6-mm-98582": {
+  "B": 2.5,
+  "D": 6,
+  "d": 3
+ },
+ "/grw-676003-sabit-bilyali-rulman-6x10-mm-98626": {
+  "B": 3,
+  "D": 10,
+  "d": 6
+ },
+ "/grw-678003-sabit-bilyali-rulman-8x12-mm-98646": {
+  "B": 3.5,
+  "D": 12,
+  "d": 8
+ },
+ "/grw-678003-sabit-bilyali-rulman-8x12-mm-98686": {
+  "B": 3.5,
+  "D": 12,
+  "d": 8
+ },
+ "/grw-6800002-sabit-bilyali-rulman-10x19-mm-98669": {
+  "B": 5,
+  "D": 19,
+  "d": 10
+ },
+ "/grw-6800002-sabit-bilyali-rulman-10x19-mm-98709": {
+  "B": 5,
+  "D": 19,
+  "d": 10
+ },
+ "/grw-6800202-sabit-bilyali-rulman-10x20-mm-98671": {
+  "B": 5,
+  "D": 20,
+  "d": 10
+ },
+ "/grw-6800202-sabit-bilyali-rulman-10x20-mm-98711": {
+  "B": 5,
+  "D": 20,
+  "d": 10
+ },
+ "/grw-68150001-sabit-bilyali-rulman-1x4-mm-98560": {
+  "B": 2,
+  "D": 4,
+  "d": 1
+ },
+ "/grw-682003-sabit-bilyali-rulman-2x5-mm-98567": {
+  "B": 2.5,
+  "D": 5,
+  "d": 2
+ },
+ "/grw-688002-sabit-bilyali-rulman-8x16-mm-98650": {
+  "B": 4,
+  "D": 16,
+  "d": 8
+ },
+ "/grw-688002-sabit-bilyali-rulman-8x16-mm-98690": {
+  "B": 4,
+  "D": 16,
+  "d": 8
+ },
+ "/grw-6881322-sabit-bilyali-rulman-7x13-mm-98639": {
+  "B": 4,
+  "D": 13,
+  "d": 7
+ },
+ "/grw-6881322-sabit-bilyali-rulman-7x13-mm-98679": {
+  "B": 4,
+  "D": 13,
+  "d": 7
+ },
+ "/grw-688a142-sabit-bilyali-rulman-8x14-mm-98648": {
+  "B": 4,
+  "D": 14,
+  "d": 8
+ },
+ "/grw-688a142-sabit-bilyali-rulman-8x14-mm-98688": {
+  "B": 4,
+  "D": 14,
+  "d": 8
+ },
+ "/grw-6915002-sabit-bilyali-rulman-15x5-mm-98563": {
+  "B": 2,
+  "D": 5,
+  "d": 1.5
+ },
+ "/grw-6925002-sabit-bilyali-rulman-25x7-mm-98576": {
+  "B": 2.5,
+  "D": 7,
+  "d": 2.5
+ },
+ "/grw-693002-sabit-bilyali-rulman-3x8-mm-98587": {
+  "B": 3,
+  "D": 8,
+  "d": 3
+ }
+}
