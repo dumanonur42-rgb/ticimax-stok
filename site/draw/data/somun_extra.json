@@ -607,187 +607,187 @@
  },
  "/kmt02-bms-rulman-somunu-91267": {
   "B": 16.0,
-  "D": 28.0,
+  "D": 33.0,
   "M": "M15x1",
   "force": true
  },
  "/kmt03-bms-rulman-somunu-91268": {
   "B": 18.0,
-  "D": 33.0,
+  "D": 37.0,
   "M": "M17x1",
   "force": true
  },
  "/kmt04-bms-rulman-somunu-m20x1-91269": {
   "B": 18.0,
-  "D": 35.0,
+  "D": 40.0,
   "M": "M20x1",
   "force": true
  },
  "/kmt05-bms-rulman-somunu-m25x15-91270": {
   "B": 20.0,
-  "D": 39.0,
+  "D": 44.0,
   "M": "M25x1.5",
   "force": true
  },
  "/kmt06-bms-rulman-somunu-m30x15-91271": {
   "B": 20.0,
-  "D": 44.0,
+  "D": 49.0,
   "M": "M30x1.5",
   "force": true
  },
  "/kmt07-bms-rulman-somunu-m35x15-91272": {
   "B": 22.0,
-  "D": 49.0,
+  "D": 54.0,
   "M": "M35x1.5",
   "force": true
  },
  "/kmt08-bms-rulman-somunu-m40x15-91273": {
   "B": 22.0,
-  "D": 59.0,
+  "D": 65.0,
   "M": "M40x1.5",
   "force": true
  },
  "/kmt09-bms-rulman-somunu-m45x15-91274": {
   "B": 22.0,
-  "D": 64.0,
+  "D": 70.0,
   "M": "M45x1.5",
   "force": true
  },
  "/kmt10-bms-rulman-somunu-m50x15-91275": {
   "B": 25.0,
-  "D": 68.0,
+  "D": 78.0,
   "M": "M50x1.5",
   "force": true
  },
  "/kmt11-bms-rulman-somunu-m55x2-91276": {
   "B": 25.0,
-  "D": 78.0,
+  "D": 85.0,
   "M": "M55x2",
   "force": true
  },
  "/kmt12-bms-rulman-somunu-m60x2-91277": {
   "B": 26.0,
-  "D": 82.0,
+  "D": 90.0,
   "M": "M60x2",
   "force": true
  },
  "/kmt13-bms-rulman-somunu-m65x2-91278": {
   "B": 28.0,
-  "D": 87.0,
+  "D": 95.0,
   "M": "M65x2",
   "force": true
  },
  "/kmt14-bms-rulman-somunu-m70x2-91279": {
   "B": 28.0,
-  "D": 92.0,
+  "D": 100.0,
   "M": "M70x2",
   "force": true
  },
  "/kmt15-bms-rulman-somunu-91280": {
   "B": 28.0,
-  "D": 97.0,
+  "D": 105.0,
   "M": "M75x2",
   "force": true
  },
  "/kmt16-bms-rulman-somunu-m80x2-91281": {
   "B": 32.0,
-  "D": 100.0,
+  "D": 110.0,
   "M": "M80x2",
   "force": true
  },
  "/kmt17-bms-rulman-somunu-m85x2-91282": {
   "B": 32.0,
-  "D": 110.0,
+  "D": 120.0,
   "M": "M85x2",
   "force": true
  },
  "/kmt18-bms-rulman-somunu-m90x2-91283": {
   "B": 32.0,
-  "D": 115.0,
+  "D": 125.0,
   "M": "M90x2",
   "force": true
  },
  "/kmt19-bms-rulman-somunu-m95x2-91284": {
   "B": 32.0,
-  "D": 120.0,
+  "D": 130.0,
   "M": "M95x2",
   "force": true
  },
  "/kmt20-bms-rulman-somunu-m100x2-91285": {
   "B": 32.0,
-  "D": 125.0,
+  "D": 135.0,
   "M": "M100x2",
   "force": true
  },
  "/kmt21-bms-rulman-somunu-91286": {
   "B": 32,
-  "D": 130,
+  "D": 140.0,
   "M": "M105x2",
   "force": true
  },
  "/kmt22-bms-rulman-somunu-91287": {
   "B": 32.0,
-  "D": 134.0,
+  "D": 145.0,
   "M": "M110x2",
   "force": true
  },
  "/kmt24-bms-rulman-somunu-91288": {
   "B": 32.0,
-  "D": 144.0,
+  "D": 155.0,
   "M": "M120x2",
   "force": true
  },
  "/kmt26-bms-rulman-somunu-91289": {
   "B": 32.0,
-  "D": 154.0,
+  "D": 165.0,
   "M": "M130x2",
   "force": true
  },
  "/kmt28-bms-rulman-somunu-91290": {
   "B": 32.0,
-  "D": 164.0,
+  "D": 175.0,
   "M": "M140x2",
   "force": true
  },
  "/kmt29-bms-rulman-somunu-91291": {
   "B": 32,
-  "D": 169,
+  "D": 180.0,
   "M": "M145x2",
   "force": true
  },
  "/kmt30-bms-rulman-somunu-m150x2-91292": {
   "B": 32.0,
-  "D": 174.0,
+  "D": 185.0,
   "M": "M150x2",
   "force": true
  },
  "/kmt32-bms-rulman-somunu-91293": {
   "B": 32.0,
-  "D": 184.0,
+  "D": 195.0,
   "M": "M160x3",
   "force": true
  },
  "/kmt34-bms-rulman-somunu-91294": {
   "B": 32.0,
-  "D": 192.0,
+  "D": 205.0,
   "M": "M170x3",
   "force": true
  },
  "/kmt36-bms-rulman-somunu-91295": {
   "B": 32.0,
-  "D": 204.0,
+  "D": 215.0,
   "M": "M180x3",
   "force": true
  },
  "/kmt38-bms-rulman-somunu-91296": {
   "B": 32.0,
-  "D": 214.0,
+  "D": 225.0,
   "M": "M190x3",
   "force": true
  },
  "/kmt40-bms-rulman-somunu-91297": {
   "B": 32.0,
-  "D": 224.0,
+  "D": 235.0,
   "M": "M200x3",
   "force": true
  }
