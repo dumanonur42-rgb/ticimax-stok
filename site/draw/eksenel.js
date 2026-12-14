@@ -8,7 +8,7 @@ function numOf(c,v){if(c&&c.num)return c.num(v);var m=String(v).replace(',','.')
 function txt(c){return N((c.crumbs||[]).join(' | ')+' | '+(c.title||''))}
 var NEG=/kombine|kece|segman|burc|manson|lineer|zincir|kaplin|tek yonlu|kam makara|mafsal|yatakli/;
 var CODE=/^(axk|axw|51[1-4]\d\d|52[2-4]\d\d|5[34][1-4]\d\d|81[12]\d\d|89[34]\d\d|29[234]\d\d)\b/;
-function match(c){var t=txt(c);if(NEG.test(t))return false;if(/eksenel|aksiyel|axial|thrust|\bbute\b/.test(t))return true;
+function match(c){var t=txt(c);if(NEG.test(t))return false;if(/\bpulu?\b/.test(t))return false;if(/eksenel|aksiyel|axial|thrust|\bbute\b/.test(t))return true;
  return /rulman|bearing/.test(t)&&CODE.test(N(c.title))}
 function sub(c){var t=txt(c),ti=N(c.title);
  if(/^(axk|axw|81[12]|89[34]|29[234])/.test(ti)||/(eksenel|aksiyel)[a-z ]*(makarali|igneli)/.test(t))return 'makara';
@@ -27,19 +27,56 @@ function pick(c,k){var hit=null,bad=false;
  return bad?false:hit}
 function F(n){return String(Math.round(n*100)/100).replace('.',',')}
 function R(n){return Math.round(n*100)/100}
-function draw(c,opt){opt=opt||{};var st=sub(c);if(st!='tek'&&st!='cift'&&st!='mini')return null;
+function draw(c,opt){opt=opt||{};var st=sub(c);if(st!='tek'&&st!='cift'&&st!='mini'&&st!='makara')return null;
  var v={},ks=['d','D','H','K','M','B'];for(var i=0;i<ks.length;i++){var p=pick(c,ks[i]);if(p===false)return null;if(p)v[ks[i]]=p}
  var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[xX×*\d\/])/);
- if(tm){var q=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),mk=['d','D','H'],bad=false;
+ if(tm){var q=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),mk=['d','D','H'],bad=false;if(q[0]<20&&q[1]>100&&v.d&&Math.abs(v.d.n-q[0])>.051)q[0]=Math.round(q[0]*25.4*1000)/1000;
   mk.forEach(function(k2,i2){if(v[k2]&&Math.abs(v[k2].n-q[i2])>.051)bad=true});
   if(bad)return null;
   mk.forEach(function(k2,i2){if(!v[k2])v[k2]={k:k2,l:LBL[k2],v:F(q[i2])+' mm',n:q[i2]}})}
+ if(st=='makara'&&!v.H&&c.data&&c.data.B>0)v.H={k:'H',l:LBL.H,v:F(c.data.B)+' mm',n:+c.data.B};
  if(!v.d||!v.D||!v.H)return null;var d=v.d.n,D=v.D.n,H=v.H.n;if(!(D>d))return null;
+ if(st=='makara')return renderMakara(v,opt);
  if(v.K&&!(v.K.n>d&&v.K.n<D))delete v.K;if(v.M&&!(v.M.n>(v.K?v.K.n:d)&&v.M.n<=D))delete v.M;
  if(st=='cift'){if(!v.B||!v.K||!(v.B.n<H*0.6))return null;delete v.M}
  if(st=='mini'){delete v.K;delete v.M;delete v.B}
  if(st=='tek')delete v.B;
  return render(st,v,opt)}
+
+function renderMakara(v,opt){
+ var id=opt.id||('im'+Math.random().toString(36).slice(2,7)),dim=opt.dim||'#0a2350',C='#16203a',HAT='#9aa6bd';
+ var d=v.d.n,D=v.D.n,H=v.H.n,sc=Math.min(142/D,58/H),RD=D/2*sc,rd=d/2*sc,fx=105,cy=126,sx=318;
+ function rr(n){return Math.round(n*10)/10}
+ function T(x,y,t,anc){return '<text x="'+rr(x)+'" y="'+rr(y)+'" fill="'+dim+'" font-size="12" font-weight="700" font-family="inherit" text-anchor="'+(anc||'middle')+'" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">'+t+'</text>'}
+ function L(x1,y1,x2,y2,w,col,da){return '<line x1="'+rr(x1)+'" y1="'+rr(y1)+'" x2="'+rr(x2)+'" y2="'+rr(y2)+'" stroke="'+(col||C)+'" stroke-width="'+(w||1.4)+'"'+(da?' stroke-dasharray="'+da+'"':'')+'/>'}
+ function ex(x1,y1,x2,y2){return L(x1,y1,x2,y2,.6,dim)}
+ function ar(x1,y1,x2,y2){return '<line x1="'+rr(x1)+'" y1="'+rr(y1)+'" x2="'+rr(x2)+'" y2="'+rr(y2)+'" stroke="'+dim+'" stroke-width="1" marker-start="url(#'+id+'a)" marker-end="url(#'+id+'a)"/>'}
+ function G(k,z){return '<g class="hl" data-k="'+k+'">'+z+'</g>'}
+ function dx(k,x1,x2,y,lab,ya){return G(k,ex(x1,ya,x1,y+(y>ya?3:-3))+ex(x2,ya,x2,y+(y>ya?3:-3))+ar(x1,y,x2,y)+T((x1+x2)/2,y-5,lab))}
+ function dy(k,x,y1,y2,lab,xe){return G(k,ex(xe,y1,x+(x<xe?-3:3),y1)+ex(xe,y2,x+(x<xe?-3:3),y2)+ar(x,y1,x,y2)+T(x+6,(y1+y2)/2,lab,'start'))}
+ var o=[],rp=(rd+RD)/2,rl=Math.max(5,(RD-rd)*.28),rw=Math.max(2.2,rl*.22);
+ o.push('<circle cx="'+fx+'" cy="'+cy+'" r="'+rr(RD)+'" fill="#fff" stroke="'+C+'" stroke-width="1.6"/><circle cx="'+fx+'" cy="'+cy+'" r="'+rr(rd)+'" fill="#fff" stroke="'+C+'" stroke-width="1.5"/>');
+ o.push(L(fx-RD-8,cy,fx+RD+8,cy,.7,C,'12 3 2 3')+L(fx,cy-RD-8,fx,cy+RD+8,.7,C,'12 3 2 3'));
+ var n=Math.max(8,Math.floor(2*Math.PI*rp/(rl*1.5)));
+ for(var i=0;i<n;i++){var a=i*360/n,u=a*Math.PI/180,x=fx+rp*Math.cos(u),y=cy+rp*Math.sin(u);
+  o.push('<rect x="'+rr(x-rw)+'" y="'+rr(y-rl/2)+'" width="'+rr(2*rw)+'" height="'+rr(rl)+'" rx="'+rr(rw)+'" fill="#fff" stroke="'+C+'" stroke-width=".9" transform="rotate('+rr(a+90)+' '+rr(x)+' '+rr(y)+')"/>')}
+ o.push('<circle cx="'+fx+'" cy="'+cy+'" r="'+rr(rp)+'" fill="none" stroke="'+C+'" stroke-width=".7" stroke-dasharray="9 3 2 3" opacity=".75"/>');
+ var W=150,scx=W/D,RX=D/2*scx,rX=d/2*scx,hh=Math.max(18,Math.min(54,H*scx*3)),y0=75,y1=y0+hh,tw=Math.max(5,hh*.22),gm=(y0+y1)/2;
+ function plate(x1,x2,y,t){return '<rect x="'+rr(x1)+'" y="'+rr(y)+'" width="'+rr(x2-x1)+'" height="'+rr(t)+'" fill="url(#'+id+'h)" stroke="'+C+'" stroke-width="1.2"/>'}
+ [-1,1].forEach(function(q){var xa=sx+q*rX,xb=sx+q*RX,x1=Math.min(xa,xb),x2=Math.max(xa,xb),len=x2-x1;
+  o.push(plate(x1,x2,y0,tw)+plate(x1,x2,y1-tw,tw));
+  var nr=Math.max(1,Math.floor(len/18));
+  for(var j=0;j<nr;j++){var xx=x1+len*(j+.5)/nr,rl2=Math.min(13,len/(nr*2)*.72);
+   o.push('<rect x="'+rr(xx-rl2)+'" y="'+rr(gm-3.2)+'" width="'+rr(2*rl2)+'" height="6.4" rx="3.2" fill="#fff" stroke="'+C+'" stroke-width="1"/>')}});
+ o.push(L(sx,y0-12,sx,y1+12,.7,C,'12 3 2 3'));
+ o.push(dx('d',sx-rX,sx+rX,y0-24,'Ø'+F(d),y0));
+ o.push(dx('D',sx-RX,sx+RX,y1+24,'Ø'+F(D),y1));
+ o.push(dy('H',sx-RX-20,y0,y1,F(H),sx-RX+2));
+ var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HAT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
+ o.push('<text x="'+fx+'" y="16" fill="'+dim+'" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle" opacity=".75" font-family="inherit">ÖN GÖRÜNÜŞ</text><text x="'+sx+'" y="16" fill="'+dim+'" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle" opacity=".75" font-family="inherit">KESİT A-A · ŞEMATİK</text>');
+ return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="100%" style="display:block;font-family:inherit">'+defs+o.join('')+'</svg>',keys:[{k:'d',l:v.d.l,v:v.d.v},{k:'D',l:v.D.l,v:v.D.v},{k:'H',l:v.H.l,v:v.H.v}],sub:'makara'}
+}
+
 function render(st,v,opt){
  var id=opt.id||('ek'+Math.random().toString(36).slice(2,7)),dim=opt.dim||'#0a2350',C='#16203a',HAT='#9aa6bd';
  var d=v.d.n,D=v.D.n,H=v.H.n,B=v.B?v.B.n:0;

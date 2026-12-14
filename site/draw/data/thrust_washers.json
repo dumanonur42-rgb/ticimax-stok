@@ -1,0 +1,278 @@
+{
+ "/29236-ntn-eksenel-makarali-ve-igneli-rulman-90023": {
+  "D": 250,
+  "H": 42,
+  "d": 180
+ },
+ "/29348e-snr-eksenel-makarali-ve-igneli-rulman-90361": {
+  "D": 380,
+  "H": 85,
+  "d": 240
+ },
+ "/89334m-bms-eksenel-makarali-rulman-91987": {
+  "D": 280,
+  "H": 67,
+  "d": 170
+ },
+ "/as-0614-sls-eksenel-rulman-pulu-93074": {
+  "B": 1,
+  "D": 14,
+  "d": 6
+ },
+ "/as-0619-sls-eksenel-rulman-pulu-93075": {
+  "B": 1,
+  "D": 19,
+  "d": 6
+ },
+ "/as-100135-sls-eksenel-rulman-pulu-93076": {
+  "B": 1,
+  "D": 135,
+  "d": 100
+ },
+ "/as-1021-sls-eksenel-rulman-pulu-93077": {
+  "B": 1,
+  "D": 21,
+  "d": 10
+ },
+ "/as-1024-sls-eksenel-rulman-pulu-93078": {
+  "B": 1,
+  "D": 24,
+  "d": 10
+ },
+ "/as-120155-sls-eksenel-rulman-pulu-93079": {
+  "B": 1,
+  "D": 155,
+  "d": 120
+ },
+ "/as-140180-sls-eksenel-rulman-pulu-93080": {
+  "B": 1,
+  "D": 180,
+  "d": 140
+ },
+ "/as-150190-sls-eksenel-rulman-pulu-93081": {
+  "B": 1,
+  "D": 190,
+  "d": 150
+ },
+ "/as-1629-sls-eksenel-rulman-pulu-93082": {
+  "B": 1,
+  "D": 29,
+  "d": 16
+ },
+ "/as-1730-sls-eksenel-rulman-pulu-93083": {
+  "B": 1,
+  "D": 30,
+  "d": 17
+ },
+ "/as-2035-sls-eksenel-rulman-pulu-93084": {
+  "B": 1,
+  "D": 35,
+  "d": 20
+ },
+ "/as-2542-sls-eksenel-rulman-pulu-93085": {
+  "B": 1,
+  "D": 42,
+  "d": 25
+ },
+ "/as-4060-sls-eksenel-rulman-pulu-93086": {
+  "B": 1,
+  "D": 60,
+  "d": 40
+ },
+ "/as-5070-sls-eksenel-rulman-pulu-93087": {
+  "B": 1,
+  "D": 70,
+  "d": 50
+ },
+ "/as-5578-sls-eksenel-rulman-pulu-93088": {
+  "B": 1,
+  "D": 78,
+  "d": 55
+ },
+ "/as-6085-sls-eksenel-rulman-pulu-93089": {
+  "B": 1,
+  "D": 85,
+  "d": 60
+ },
+ "/as-7095-sls-eksenel-rulman-pulu-93090": {
+  "B": 1,
+  "D": 95,
+  "d": 70
+ },
+ "/as-75100-sls-eksenel-rulman-pulu-93091": {
+  "B": 1,
+  "D": 100,
+  "d": 75
+ },
+ "/as-85110-sls-eksenel-rulman-pulu-93092": {
+  "B": 1,
+  "D": 110,
+  "d": 85
+ },
+ "/as130170-koyo-eksenel-rulman-pulu-87107": {
+  "B": 1,
+  "D": 170,
+  "d": 130
+ },
+ "/as150190-koyo-eksenel-rulman-pulu-87108": {
+  "B": 1,
+  "D": 190,
+  "d": 150
+ },
+ "/as7095-koyo-eksenel-rulman-pulu-87109": {
+  "B": 1,
+  "D": 95,
+  "d": 70
+ },
+ "/ax-1932-koyo-eksenel-igneli-rulman-88236": {
+  "D": 32,
+  "H": 2.8,
+  "d": 19
+ },
+ "/ax-5578-koyo-eksenel-igneli-rulman-88237": {
+  "D": 78,
+  "H": 3,
+  "d": 55
+ },
+ "/axk-0614-sls-eksenel-igneli-kafes-93095": {
+  "B": 2,
+  "D": 14,
+  "H": 2,
+  "d": 6
+ },
+ "/axk-1629-z-sls-eksenel-igneli-kafes-93102": {
+  "B": 2,
+  "D": 29,
+  "H": 2,
+  "d": 16
+ },
+ "/axk-1735-sls-eksenel-igneli-kafes-93104": {
+  "B": 2,
+  "D": 35,
+  "H": 2,
+  "d": 17
+ },
+ "/gs-3047-sls-eksenel-rulman-pulu-93155": {
+  "B": 3,
+  "D": 47,
+  "d": 30
+ },
+ "/gs-3052-sls-eksenel-rulman-pulu-93156": {
+  "B": 4.25,
+  "D": 52,
+  "d": 30
+ },
+ "/gs-6085-sls-eksenel-rulman-pulu-93157": {
+  "B": 4.75,
+  "D": 85,
+  "d": 60
+ },
+ "/gs-6590-sls-eksenel-rulman-pulu-93158": {
+  "B": 5.25,
+  "D": 90,
+  "d": 65
+ },
+ "/gs-7095-sls-eksenel-rulman-pulu-93159": {
+  "B": 5.25,
+  "D": 95,
+  "d": 70
+ },
+ "/gs-75100-sls-eksenel-rulman-pulu-93160": {
+  "B": 5.75,
+  "D": 100,
+  "d": 75
+ },
+ "/gs-80105-sls-eksenel-rulman-pulu-93161": {
+  "B": 5.75,
+  "D": 105,
+  "d": 80
+ },
+ "/nta-3648-koyo-eksenel-igneli-rulman-88283": {
+  "B": 1.984,
+  "D": 76.2,
+  "H": 1.984,
+  "d": 57.15
+ },
+ "/nta-4052-koyo-eksenel-igneli-rulman-88285": {
+  "B": 1.984,
+  "D": 82.55,
+  "H": 1.984,
+  "d": 63.5
+ },
+ "/nta-6074-koyo-eksenel-igneli-rulman-87890": {
+  "B": 3.175,
+  "D": 117.48,
+  "H": 3.175,
+  "d": 95.25
+ },
+ "/tra-1625-koyo-eksenel-rulman-pulu-88292": {
+  "B": 0.81,
+  "D": 39.67,
+  "d": 25.4
+ },
+ "/tra-2031-koyo-eksenel-rulman-pulu-88294": {
+  "B": 0.81,
+  "D": 49.2,
+  "d": 31.75
+ },
+ "/tra-2233-koyo-eksenel-rulman-pulu-88295": {
+  "B": 0.81,
+  "D": 52.37,
+  "d": 34.93
+ },
+ "/tra-3648-koyo-eksenel-rulman-pulu-88297": {
+  "B": 0.81,
+  "D": 76.2,
+  "d": 57.15
+ },
+ "/tra-6074-koyo-eksenel-rulman-pulu-88298": {
+  "B": 0.81,
+  "D": 117.48,
+  "d": 95.25
+ },
+ "/tra-916-koyo-eksenel-rulman-pulu-88299": {
+  "B": 0.81,
+  "D": 25.4,
+  "d": 14.27
+ },
+ "/trb-1828-koyo-eksenel-rulman-pulu-88303": {
+  "B": 1.6,
+  "D": 44.45,
+  "d": 28.58
+ },
+ "/trb-3648-koyo-eksenel-rulman-pulu-79148": {
+  "B": 1.6,
+  "D": 76.2,
+  "d": 57.15
+ },
+ "/trb-4052-koyo-eksenel-rulman-pulu-88307": {
+  "B": 1.6,
+  "D": 82.55,
+  "d": 63.5
+ },
+ "/trb-4860-koyo-eksenel-rulman-pulu-79149": {
+  "B": 1.6,
+  "D": 95.25,
+  "d": 76.2
+ },
+ "/trc-815-koyo-eksenel-rulman-pulu-88309": {
+  "B": 2.41,
+  "D": 23.8,
+  "d": 12.7
+ },
+ "/trd-2233-koyo-eksenel-rulman-pulu-88311": {
+  "B": 3.2,
+  "D": 52.37,
+  "d": 34.93
+ },
+ "/trd-3244-koyo-eksenel-rulman-pulu-79151": {
+  "B": 3.2,
+  "D": 69.85,
+  "d": 50.8
+ },
+ "/tre-1625-koyo-eksenel-rulman-pulu-88312": {
+  "B": 3.99,
+  "D": 39.67,
+  "d": 25.4
+ }
+}
