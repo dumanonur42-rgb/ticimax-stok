@@ -59,9 +59,24 @@
   "D": 142,
   "force": true
  },
+ "/mb39-bms-rulman-emniyet-pulu-mb-pul-91335": {
+  "B": 2.5,
+  "D": 220,
+  "force": true
+ },
  "/mb4-a-fag-rulman-emniyet-pulu-85554": {
   "B": 1.2,
   "D": 36,
+  "force": true
+ },
+ "/mb42-bms-rulman-emniyet-pulu-mb-pul-91337": {
+  "B": 3,
+  "D": 238,
+  "force": true
+ },
+ "/mb46-bms-rulman-emniyet-pulu-mb-pul-91339": {
+  "B": 3,
+  "D": 260,
   "force": true
  },
  "/mb5-a-fag-rulman-emniyet-pulu-85555": {

@@ -533,6 +533,12 @@
   "M": "M190x3.00",
   "force": true
  },
+ "/km39-bms-rulman-somunu-m195x3-91255": {
+  "B": 28.5,
+  "D": 245,
+  "M": "M195x3",
+  "force": true
+ },
  "/km40-bms-rulman-somunu-m200x3-91256": {
   "B": 29.0,
   "D": 250.0,
@@ -741,6 +747,12 @@
   "B": 32.0,
   "D": 164.0,
   "M": "M140x2",
+  "force": true
+ },
+ "/kmt29-bms-rulman-somunu-91291": {
+  "B": 32,
+  "D": 169,
+  "M": "M145x2",
   "force": true
  },
  "/kmt30-bms-rulman-somunu-m150x2-91292": {

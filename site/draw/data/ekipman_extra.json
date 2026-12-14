@@ -1,0 +1,61 @@
+{
+ "/doublehook-km9-15-set-fag-sokme-seti-85354": {
+  "X": "117–118",
+  "Yy": "83–128",
+  "Z": "30",
+  "type": "set"
+ },
+ "/fittingtool-alu10-50-fag-rulman-cakma-seti-61047": {
+  "H": 130,
+  "L": 437,
+  "W": 379,
+  "type": "case"
+ },
+ "/heater100-fag-rulman-isitici-85460": {
+  "H": 392,
+  "L": 702,
+  "W": 256,
+  "type": "heater"
+ },
+ "/hydnut110-e-fag-hidrolik-somun-61270": {
+  "B": 43,
+  "D": 180,
+  "M": "M110x2",
+  "type": "hydnut"
+ },
+ "/locknut-hook-km0-1-fag-kancali-somun-anahtari-61317": {
+  "Dmax": 20,
+  "Dmin": 16,
+  "L": 110,
+  "T": 3,
+  "type": "hook"
+ },
+ "/locknut-hook-km10-11-fag-kancali-somun-anahtari-61318": {
+  "Dmax": 75,
+  "Dmin": 68,
+  "L": 240,
+  "T": 7,
+  "type": "hook"
+ },
+ "/locknut-hook-km15-16-fag-kancali-somun-anahtari-61319": {
+  "Dmax": 100,
+  "Dmin": 95,
+  "L": 280,
+  "T": 8,
+  "type": "hook"
+ },
+ "/locknut-hook-km18-20-fag-kancali-somun-anahtari-61320": {
+  "Dmax": 130,
+  "Dmin": 120,
+  "L": 335,
+  "T": 10,
+  "type": "hook"
+ },
+ "/puller-hyd80-fag-rulman-montaj-ve-sokme-aletleri-85587": {
+  "depth": 210,
+  "force": 80,
+  "span": 250,
+  "stroke": 82,
+  "type": "puller"
+ }
+}
