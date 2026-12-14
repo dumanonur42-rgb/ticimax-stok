@@ -19,6 +19,7 @@ function dims(ctx){
       else o[k]=n;
     }
   });
+  var dd=ctx.data||{};["d","D","L"].forEach(function(k){if(o[k]==null&&dd[k]>0)o[k]=dd[k]});
   return !bad&&o.d>0&&o.D>o.d&&o.L>0?o:null;
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}

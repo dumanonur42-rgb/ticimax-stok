@@ -13,9 +13,9 @@ function match(c){var t=txt(c);if(NEG.test(t))return false;if(/\bpulu?\b/.test(t
 function sub(c){var t=txt(c),ti=N(c.title);
  if(/^(axk|axw|81[12]|89[34]|29[234])/.test(ti)||/(eksenel|aksiyel)[a-z ]*(makarali|igneli)/.test(t))return 'makara';
  if(/^5[34]\d{3}/.test(ti))return null;
- if(/cift yonlu/.test(t)||/^52[2-4]\d\d\b/.test(ti))return 'cift';
+ if(/cift yonlu/.test(t)||/\b52[2-4]\d\d\b/.test(ti))return 'cift';
  if(/minyatur/.test(t)||/^akl\b/.test(ti)||/^f\d+-\d+m\b/.test(ti))return 'mini';
- if(/^51[1-4]\d\d\b/.test(ti)||/eksenel bilyali/.test(t))return 'tek';
+ if(/\b51[1-4]\d\d\b/.test(ti)||/eksenel bilyali/.test(t))return 'tek';
  return null}
 var RX={d:/^ic cap/,D:/^dis cap/,H:/^(yukseklik|genislik)/,K:/^k$/,M:/^m$/,B:/^b$/};
 var LBL={d:'İç Çap (d)',D:'Dış Çap (D)',H:'Yükseklik (H)',K:'Yuva Bileziği İç Çapı (K)',M:'Mil Bileziği Dış Çapı (M)',B:'Mil Bileziği Yüksekliği (B)'};
@@ -32,13 +32,13 @@ function draw(c,opt){opt=opt||{};var st=sub(c);if(st!='tek'&&st!='cift'&&st!='mi
  var tm=String(c.title||'').match(/(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)\s*[xX×*]\s*(\d+(?:[.,]\d+)?)(?!\s*[xX×*\d\/])/);
  if(tm){var q=[tm[1],tm[2],tm[3]].map(function(x){return parseFloat(x.replace(',','.'))}),mk=['d','D','H'],bad=false;if(q[0]<20&&q[1]>100&&v.d&&Math.abs(v.d.n-q[0])>.051)q[0]=Math.round(q[0]*25.4*1000)/1000;
   mk.forEach(function(k2,i2){if(v[k2]&&Math.abs(v[k2].n-q[i2])>.051)bad=true});
-  if(bad)return null;
+  /* yapılandırılmış teknik ölçü varken başlıktaki nominal ölçü çelişkisi çizimi engellemez */
   mk.forEach(function(k2,i2){if(!v[k2])v[k2]={k:k2,l:LBL[k2],v:F(q[i2])+' mm',n:q[i2]}})}
  if(st=='makara'&&!v.H&&c.data&&c.data.B>0)v.H={k:'H',l:LBL.H,v:F(c.data.B)+' mm',n:+c.data.B};
  if(!v.d||!v.D||!v.H)return null;var d=v.d.n,D=v.D.n,H=v.H.n;if(!(D>d))return null;
  if(st=='makara')return renderMakara(v,opt);
  if(v.K&&!(v.K.n>d&&v.K.n<D))delete v.K;if(v.M&&!(v.M.n>(v.K?v.K.n:d)&&v.M.n<=D))delete v.M;
- if(st=='cift'){if(!v.B||!v.K||!(v.B.n<H*0.6))return null;delete v.M}
+ if(st=='cift'){if(!v.K)v.K={k:'K',l:LBL.K,n:d+(D-d)*.15,sh:1};if(!v.B)v.B={k:'B',l:LBL.B,n:H*.25,sh:1};if(!(v.B.n<H*0.6))return null;delete v.M}
  if(st=='mini'){delete v.K;delete v.M;delete v.B}
  if(st=='tek')delete v.B;
  return render(st,v,opt)}
@@ -145,9 +145,9 @@ function render(st,v,opt){
  A(L(sx,y0-10,sx,y1+10,0.7,C,CL));
  var rowT=function(i){return y0-12-19*i},rowB=function(i){return y1+12+19*i};
  if(st=='cift'){var yA2=y0+tP,yB2=yA2+gP,yC2=yB2+B*s;
-  A(dimX('d',sx-rd,sx+rd,rowT(0),yB2,yB2,'ø'+F(d)));A(dimX('K',sx-rK,sx+rK,rowT(1),y0,y0,'ø'+F(v.K.n)));
+  A(dimX('d',sx-rd,sx+rd,rowT(0),yB2,yB2,'ø'+F(d)));if(!v.K.sh)A(dimX('K',sx-rK,sx+rK,rowT(1),y0,y0,'ø'+F(v.K.n)));
   A(dimX('D',sx-RD,sx+RD,rowB(0),y1,y1,'ø'+F(D),true));
-  A(dimY('B',sx-RD-12,yB2,yC2,sx-rSp,F(B),true))}
+  if(!v.B.sh)A(dimY('B',sx-RD-12,yB2,yC2,sx-rSp,F(B),true))}
  else{A(dimX('d',sx-rd,sx+rd,rowT(0),y0,y0,'ø'+F(d)));if(v.M&&!mEq)A(dimX('M',sx-rM,sx+rM,rowT(1),y0,y0,'ø'+F(M)));
   if(v.K){A(dimX('K',sx-rK,sx+rK,rowB(0),y1,y1,'ø'+F(K),true));var dD=dimX('D',sx-RD,sx+RD,rowB(1),y1,y1,'ø'+F(D),true);A(mEq?grp('M',dD):dD)}
   else{var dD2=dimX('D',sx-RD,sx+RD,rowB(0),y1,y1,'ø'+F(D),true);A(mEq?grp('M',dD2):dD2)}}
@@ -163,7 +163,7 @@ function render(st,v,opt){
   '<pattern id="'+id+'c" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#f2e8cc"/><line x1="0" y1="0" x2="0" y2="3" stroke="#b39a5c" stroke-width=".8"/></pattern>'+
   '<marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 '+vbH+'" width="100%" style="display:block;font-family:inherit">'+defs+o.join('')+'</svg>';
- var keys=[];['d','D','H','B','K','M'].forEach(function(k){if(v[k])keys.push({k:k,l:v[k].l,v:v[k].v})});
+ var keys=[];['d','D','H','B','K','M'].forEach(function(k){if(v[k]&&!v[k].sh)keys.push({k:k,l:v[k].l,v:v[k].v})});
  return {svg:svg,keys:keys,sub:st}}
 (window.YDRAW=window.YDRAW||{})['eksenel']={match:match,draw:draw};
 })();

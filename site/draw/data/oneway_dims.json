@@ -1,0 +1,62 @@
+{
+ "/hf081412-bms-tek-yonlu-rulman-92193": {
+  "B": 12,
+  "D": 14,
+  "d": 8
+ },
+ "/hf173512-bms-tek-yonlu-rulman-92194": {
+  "B": 12,
+  "D": 35,
+  "d": 17
+ },
+ "/hf173516-bms-tek-yonlu-rulman-92195": {
+  "B": 16,
+  "D": 35,
+  "d": 17
+ },
+ "/hf2520-ntn-tek-yonlu-rulman-90464": {
+  "B": 20,
+  "D": 32,
+  "d": 25
+ },
+ "/hfl1226-bms-tek-yonlu-rulman-92196": {
+  "B": 26,
+  "D": 18,
+  "d": 12
+ },
+ "/hfz040708-l025-ina-tek-yonlu-sac-kovanli-makarali-rulman-64994": {
+  "B": 12.7,
+  "D": 11.113,
+  "d": 6.35
+ },
+ "/rc061008-bms-tek-yonlu-rulman-92199": {
+  "B": 12.7,
+  "D": 15.875,
+  "d": 9.525
+ },
+ "/rc081208-bms-tek-yonlu-rulman-92200": {
+  "B": 12.7,
+  "D": 19.05,
+  "d": 12.7
+ },
+ "/rc162110-bms-tek-yonlu-rulman-92201": {
+  "B": 15.875,
+  "D": 33.338,
+  "d": 25.4
+ },
+ "/rcb101416-bms-tek-yonlu-rulman-92202": {
+  "B": 25.4,
+  "D": 22.225,
+  "d": 15.875
+ },
+ "/rcb121616-bms-tek-yonlu-rulman-92203": {
+  "B": 25.4,
+  "D": 25.4,
+  "d": 19.05
+ },
+ "/rcb162117-bms-tek-yonlu-rulman-92204": {
+  "B": 26.987,
+  "D": 33.338,
+  "d": 25.4
+ }
+}
