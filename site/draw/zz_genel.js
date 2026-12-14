@@ -26,6 +26,7 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  if(/\begf\d/.test(ti))return 'fburc';
  if(/saplamali kam makarasi/.test(ti))return 'kam';
  if(/kam makarasi|track roller/.test(ti)&&/\b(natr|natv|nutr|nntr|nast|sto|lr)\d/.test(ti))return 'zarf';
+ if(/kam (ve destek )?makarasi|track roller/.test(ti)&&/\b(cf|krve?|nukr|nutr)\s?-?\d/.test(ti))return 'kam';
  if(/kaymali burc|kaymali yatak|sliding bush|plain bush/.test(a))return 'zarf';
  if(/mafsal rulmani/.test(ti)&&/\bge\d/.test(ti))return 'zarf';
  if(/gergi rulmani|forklift rulmani/.test(ti))return 'zarf';

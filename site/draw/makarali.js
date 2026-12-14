@@ -8,7 +8,7 @@ function fmt(x){return String(Math.round(x*100)/100).replace('.',',')}
 /* ürün sayfasından ölçü: önce Ürün Özellikleri, sonra ön yazı; iki kaynak çelişirse ölçü yok sayılır */
 function pick(ctx,res){var out=NaN,bad=false;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){var l=up(it.l);for(var i=0;i<res.length;i++){if(res[i].test(l)){var n=numf(ctx,it.v);if(ok(n)){if(ok(out)&&Math.abs(out-n)>1e-6)bad=true;else out=n}return}}})});return bad?NaN:out}
 function triple(ctx){var t=null;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){if(/OLCU/.test(up(it.l))&&!t){var m=String(it.v).replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)/);if(m)t=[+m[1],+m[2],+m[3]]}})});return t}
-var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^\(?D\)?$/],RE_D=[/^DIS CAP/],RE_B=[/^GENISLIK/,/^EN \(B\)/,/^YUKSEKLIK/];
+var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^IGNE TAKIM CAPI/,/^FW\b/,/^\(?D\)?$/],RE_D=[/^DIS CAP/],RE_B=[/^GENISLIK/,/^EN \(B\)/,/^YUKSEKLIK/];
 function basic(ctx){
  var dt=ctx.data||{};
  var d=pick(ctx,RE_d),D=pick(ctx,RE_D),B=pick(ctx,RE_B),t=triple(ctx);
@@ -24,12 +24,14 @@ function model(ctx){var t=up(ctx.title)+' '+up((ctx.path||'').replace(/[-\/]/g,'
 function subtype(ctx){
  var all=up((ctx.crumbs||[]).join(' / ')+' '+ctx.title),m=model(ctx);
  if(/KONIK|KAM MAKARA|KECE|ZINCIR|LINEER|YATAKLI|KAPLIN|TANE BILYA|BILYA\b|MANSON|SEGMAN|BURC|SOMUN|PUL\b/.test(all.replace(/\bKONIK DELIK(?:LI)?\b/g,'')))return null;
+ if(/\bZAR[NF]\s?-?\d/.test(m)||/\bNAXR\s?\d/.test(m))return 'nkxr';
+ if(/\bNAXK\s?\d/.test(m))return 'nkx';
  if(/OYNAK MAKARALI/.test(all)){if(/\b(222|223|230|231|232|240|241)\d{2}\b/.test(m)||/\b(213|222|223|230|231|232|233|238|239|240|241|248|249)(\d{2}|\/\d{3,4})[A-Z][A-Z0-9]*\b/.test(m))return 'sf';return null}
  if(/SILINDIRIK MAKARALI/.test(all)){var s=m.match(/\b(NUP|NJ|NU|NN|N)\s?-?\d{3,5}/);return s?('cy_'+s[1].toLowerCase()):null}
  if(/IGNELI/.test(all)){
   if(/\bRAXP?Z?\s?-?\d{3}/.test(m)||/\bRAXPZ\b/.test(m))return 'rax';
-  if(/\bNKXR\s?\d/.test(m))return 'nkxr';
-  if(/\bNKX\s?\d/.test(m))return 'nkx';
+  if(/\bZAR[NF]\s?-?\d/.test(m)||/\bNAXR\s?\d/.test(m)||/\bNKXR\s?\d/.test(m))return 'nkxr';
+  if(/\bNAXK\s?\d/.test(m)||/\bNKX\s?\d/.test(m))return 'nkx';
   if(/\bNX\s?\d/.test(m))return 'nx';
   if(/\bNKIA\s?\d/.test(m))return 'nkia';
   if(/\bNKIB\s?\d/.test(m))return 'nkib';
