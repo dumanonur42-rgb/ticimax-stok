@@ -25,8 +25,9 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  if(/yatak rulmani|yatakli rulman inserti|insert ball bearing/.test(ti)&&!/unitesi|govde|flansli|ayakli|gergi/.test(ti)){var dd=ctx.data||{},hc=dd.C>0||(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği|^C\b/.test(x.l)});return hc?'insert':'zarf'}
  if(/\begf\d/.test(ti))return 'fburc';
  if(/saplamali kam makarasi/.test(ti))return 'kam';
- if(/kam makarasi|track roller/.test(ti)&&/\b(natr|natv|nutr|nntr|nast|sto|lr)\d/.test(ti))return 'zarf';
+ if(/kam makarasi|track roller/.test(ti)&&/\b(natr|natv|nutr|nntr|nast|sto|lr)\s?\d/.test(ti))return 'zarf';
  if(/kam (ve destek )?makarasi|track roller/.test(ti)&&/\b(cf|krve?|nukr|nutr)\s?-?\d/.test(ti))return 'kam';
+ if(/forklift/.test(a)&&(ctx.data||{}).d>0)return 'zarf';
  if(/kaymali burc|kaymali yatak|sliding bush|plain bush/.test(a))return 'zarf';
  if(/mafsal rulmani/.test(ti)&&/\bge\d/.test(ti))return 'zarf';
  if(/gergi rulmani|forklift rulmani/.test(ti))return 'zarf';

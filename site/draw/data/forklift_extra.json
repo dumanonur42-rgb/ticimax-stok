@@ -1,0 +1,57 @@
+{
+ "/4454-cnjdb-forklift-rulmani-530x625x42-82786": {
+  "B": 42,
+  "D": 530,
+  "d": 62.5
+ },
+ "/760211nt3-wanda-forklift-rulmani-81457": {
+  "B": 32,
+  "D": 111.5,
+  "d": 55
+ },
+ "/cgm5207ppa-wanda-forklift-zincir-makara-rulmani-81702": {
+  "B": 49.5,
+  "D": 105,
+  "d": 35
+ },
+ "/cra160-1w-wanda-forklift-kombine-makara-rulmani-81732": {
+  "B": 75,
+  "D": 160,
+  "d": 60
+ },
+ "/cra625-1w-wanda-forklift-kombine-makara-rulmani-90530": {
+  "B": 42,
+  "D": 62.5,
+  "d": 30
+ },
+ "/mg30a2-12-wanda-forklift-direk-mast-makara-rulmani-90578": {
+  "B": 28.7,
+  "D": 79.5,
+  "d": 30
+ },
+ "/sl18-2916c3-wanda-forklift-rulmani-90708": {
+  "B": 19,
+  "D": 110,
+  "d": 80
+ },
+ "/sl18-2922c3-wanda-forklift-rulmani-90709": {
+  "B": 24,
+  "D": 150,
+  "d": 110
+ },
+ "/sl18-2928c3-wanda-forklift-rulmani-90710": {
+  "B": 30,
+  "D": 190,
+  "d": 140
+ },
+ "/sl18-2930c3-wanda-forklift-rulmani-90711": {
+  "B": 36,
+  "D": 210,
+  "d": 150
+ },
+ "/sl18-2934c3-wanda-forklift-rulmani-90712": {
+  "B": 36,
+  "D": 230,
+  "d": 170
+ }
+}
