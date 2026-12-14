@@ -967,15 +967,16 @@ function schematic(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9
  var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 238" width="100%" style="display:block">'+defs+g+'</svg>',keys:keys}}
 function plate(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd',id=(opt&&opt.id)||'flp';
- var tt=String(ctx.title||'').replace(/,/g,'.'),m=tt.match(/\b(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\b/),A=m?+m[1]:0,WW=m?+m[2]:0,z=td(ctx),qtip=/\bAP\d+-?Q\b/i.test(tt);
+ var tt=String(ctx.title||'').replace(/,/g,'.'),m=tt.match(/\b(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\b/),A=m?+m[1]:0,WW=m?+m[2]:0,z=td(ctx),qtip=/-Q\b/i.test(tt);
  var rat=A&&WW?A/WW:1,w=rat>1.35?200:(!A&&!qtip?110:150),h=rat>1.35?86:(!A&&!qtip?160:150),x=105-w/2,y=118-h/2,g='';
  function rr(cx,cy,r,fill){return '<circle cx="'+R(cx)+'" cy="'+R(cy)+'" r="'+R(r)+'" fill="'+fill+'" stroke="'+L+'" stroke-width="1.3"/>'}
  g+='<rect x="'+R(x)+'" y="'+R(y)+'" width="'+R(w)+'" height="'+R(h)+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.7"/>';
  var rO=Math.min(w,h)*.3,rI=z&&z.d>0&&z.D>z.d?rO*z.d/z.D:Math.min(w,h)*.24;
  if(z&&z.D>0)g+=rr(105,118,rO,'url(#'+id+'h)');
  g+=rr(105,118,rI,'#fff');
- var hs=qtip?[[x+w*.17,y+h*.18],[x+w*.83,y+h*.18],[x+w*.17,y+h*.82],[x+w*.83,y+h*.82]]:[[x+w*.18,y+h*.11],[x+w*.82,y+h*.11],[x+w*.18,y+h*.32],[x+w*.82,y+h*.32],[x+w*.18,y+h*.68],[x+w*.82,y+h*.68],[x+w*.18,y+h*.89],[x+w*.82,y+h*.89]];
+ var hs=qtip?[[x+w*.17,y+h*.18],[x+w*.83,y+h*.18],[x+w*.17,y+h*.82],[x+w*.83,y+h*.82]]:[[x+w*.18,y+h*.09],[x+w*.82,y+h*.09],[x+w*.18,y+h*.29],[x+w*.82,y+h*.29],[x+w*.18,y+h*.71],[x+w*.82,y+h*.71],[x+w*.18,y+h*.91],[x+w*.82,y+h*.91]];
  hs.forEach(function(q){g+=rr(q[0],q[1],7,'#fff')});
+ if(!qtip&&!A){g+=rr(105,y+h*.09,4,'#fff')+rr(105,y+h*.91,4,'#fff')}
  var sx=318,sy=76,sw=22,sh=86;g+='<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.5"/>';
  g+='<line x1="'+R(x-18)+'" y1="118" x2="'+R(x+w+18)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
  var keys=[];if(A){g+=hd(id,dim,'L',x,x+w,210,f(A));keys.push({k:'L',l:'Plaka Uzunluğu',v:f(A)+' mm'})}
