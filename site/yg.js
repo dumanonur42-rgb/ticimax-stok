@@ -28,8 +28,11 @@ var order=specs.filter(function(s){return s.k}).sort(function(a,b){return 'dDB'.
 function f(n){return String(n).replace('.',',')}
 var drawModules=window.YDRAW||{},moduleMatched=false;
 function pickDraw(){ydrawMod=null;ydrawResult=null;ydrawBig='';var matched=false;
-Object.keys(drawModules).sort().some(function(k){var m=drawModules[k];if(!m||typeof m.match!='function')return false;try{if(m.match(ctx)){ydrawMod=m;matched=true;return true}}catch(e){}return false});
-if(matched){hasDraw=false;try{ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'});if(!(ydrawResult&&ydrawResult.svg)&&drawModules.zz_genel&&ydrawMod!==drawModules.zz_genel&&drawModules.zz_genel.match(ctx)){ydrawMod=drawModules.zz_genel;ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'})}if(ydrawResult&&ydrawResult.svg){var red=ydrawMod.draw(ctx,{dim:'#d0101e',id:'yd2'});if(red&&red.svg){ydrawBig=red.svg;hasDraw=true}}}catch(e){ydrawResult=null;hasDraw=false}}
+Object.keys(drawModules).sort().forEach(function(k){var m=drawModules[k];if(!m||typeof m.match!='function')return;try{if(m.match(ctx))matched=true}catch(e){}});
+if(matched){hasDraw=false;Object.keys(drawModules).sort().some(function(k){var m=drawModules[k];if(!m||typeof m.match!='function')return false;try{if(!m.match(ctx))return false;var res=m.draw(ctx,{dim:'#0a2350',id:'yd1'});if(res&&res.svg){ydrawMod=m;ydrawResult=res;return true}}catch(e){}return false});
+if(!(ydrawResult&&ydrawResult.svg)&&drawModules.zz_genel&&drawModules.zz_genel.match(ctx)){try{ydrawMod=drawModules.zz_genel;ydrawResult=ydrawMod.draw(ctx,{dim:'#0a2350',id:'yd1'})}catch(e){ydrawResult=null}}
+if(ydrawResult&&ydrawResult.svg){try{var red=ydrawMod.draw(ctx,{dim:'#d0101e',id:'yd2'});if(red&&red.svg){ydrawBig=red.svg;hasDraw=true}}catch(e){}}
+if(!hasDraw)ydrawResult=null}
 return matched}
 moduleMatched=pickDraw();
 // çizim çıkmadıysa açıklamadaki teknik tablo satırları (etiket | değer) da okunur; yalnızca sayfada yazan değerler

@@ -1,0 +1,43 @@
+{
+ "/dg20pb-durbal-mafsal-rulmani-92761": {
+  "B": 25,
+  "C": 18,
+  "D": 40,
+  "d": 20
+ },
+ "/gx17s-bms-mafsal-rulmani-92066": {
+  "D": 47.0,
+  "T": 16.0,
+  "d": 17.0
+ },
+ "/gx20s-bms-mafsal-rulmani-92067": {
+  "D": 55.0,
+  "T": 20.0,
+  "d": 20.0
+ },
+ "/gx25s-bms-mafsal-rulmani-92068": {
+  "D": 62.0,
+  "T": 22.5,
+  "d": 25.0
+ },
+ "/gx35s-bms-mafsal-rulmani-92069": {
+  "D": 90.0,
+  "T": 28.0,
+  "d": 35.0
+ },
+ "/gx40s-bms-mafsal-rulmani-92070": {
+  "D": 105.0,
+  "T": 32.0,
+  "d": 40.0
+ },
+ "/gx45s-bms-mafsal-rulmani-92071": {
+  "D": 120.0,
+  "T": 36.5,
+  "d": 45.0
+ },
+ "/gx50s-bms-mafsal-rulmani-92072": {
+  "D": 130.0,
+  "T": 42.5,
+  "d": 50.0
+ }
+}

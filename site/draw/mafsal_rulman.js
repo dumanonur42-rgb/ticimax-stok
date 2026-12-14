@@ -1,7 +1,7 @@
 /* Küresel mafsal rulmanı (GE/GEG/GEZ): ön görünüş + kesit. Yazılan ölçüler doğrulanmış ürün verisidir. */
 (function(){
 function N(s){return String(s||'').replace(/İ/g,'i').replace(/I/g,'i').toLowerCase().replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ').trim()}
-function match(ctx){var t=N((ctx.crumbs||[]).join('|')+' '+(ctx.title||'')),ti=N(ctx.title||'');return /mafsal rulman/.test(t)&&/\b(geg|gez|ge)\s?\d/.test(ti)&&!/rot basi|rot başı|rod end/.test(t)}
+function match(ctx){var t=N((ctx.crumbs||[]).join('|')+' '+(ctx.title||'')),ti=N(ctx.title||'');return /mafsal rulman/.test(t)&&/\b(dg|geg|gez|ge)\s?\d/.test(ti)&&!/rot basi|rot başı|rod end/.test(t)}
 function f(n){return String(Math.round(n*1000)/1000).replace('.',',')}
 function rr(n){return Math.round(n*10)/10}
 function vals(ctx){var x=ctx.data||{};if(!(x.d>0&&x.D>x.d&&x.B>0))return null;return x}
