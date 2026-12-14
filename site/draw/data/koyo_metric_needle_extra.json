@@ -1,0 +1,105 @@
+{
+ "/bk2526-ntn-igneli-rulman-90141": {
+  "B": 26.0,
+  "D": 32.0,
+  "d": 25.0
+ },
+ "/hks32x39x37-1-3as-ntn-igneli-rulman-90171": {
+  "B": 37.333,
+  "D": 39.0,
+  "d": 32.0,
+  "force": 1
+ },
+ "/ir25x30x30-ntn-igneli-rulman-ic-bilezigi-90191": {
+  "B": 30.0,
+  "D": 30.0,
+  "d": 25.0
+ },
+ "/jr5x8x12ir5x8x12-koyo-igneli-rulman-ic-bilezigi-87438": {
+  "B": 12.0,
+  "D": 8.0,
+  "d": 5.0
+ },
+ "/k17x21x15-ntn-igneli-rulman-90199": {
+  "B": 15.0,
+  "D": 21.0,
+  "d": 17.0
+ },
+ "/k5x9x13tn-koyo-igneli-kafes-87558": {
+  "B": 13.0,
+  "D": 9.0,
+  "d": 5.0
+ },
+ "/k60x66x228x2px1-ntn-igneli-rulman-90202": {
+  "B": 22.8,
+  "D": 66.0,
+  "d": 60.0,
+  "force": 1
+ },
+ "/k61x66x20a-ntn-igneli-rulman-90203": {
+  "B": 20.0,
+  "D": 66.0,
+  "d": 61.0,
+  "force": 1
+ },
+ "/k90x97x248x-ntn-igneli-rulman-90204": {
+  "B": 24.8,
+  "D": 97.0,
+  "d": 90.0,
+  "force": 1
+ },
+ "/kmj30x37x20s-ntn-igneli-rulman-90215": {
+  "B": 20.0,
+  "D": 37.0,
+  "d": 30.0,
+  "force": 1
+ },
+ "/kmj42x50x188xs-ntn-igneli-rulman-90216": {
+  "B": 18.8,
+  "D": 50.0,
+  "d": 42.0,
+  "force": 1
+ },
+ "/kmj85x92x188x-ntn-igneli-rulman-90217": {
+  "B": 18.8,
+  "D": 92.0,
+  "d": 85.0,
+  "force": 1
+ },
+ "/kv55x60x30s-ntn-igneli-rulman-90224": {
+  "B": 30.0,
+  "D": 60.0,
+  "d": 55.0,
+  "force": 1
+ },
+ "/na4901a2rsc3-koyo-igneli-rulman-87642": {
+  "B": 14.0,
+  "D": 24.0,
+  "d": 12.0
+ },
+ "/na49102rs-koyo-igneli-rulman-87650": {
+  "B": 23.0,
+  "D": 72.0,
+  "d": 50.0
+ },
+ "/na69-32r-ntn-igneli-rulman-90257": {
+  "B": 36.0,
+  "D": 52.0,
+  "d": 32.0
+ },
+ "/nkj09-12a-koyo-igneli-rulman-87828": {
+  "B": 12.0,
+  "D": 19.0,
+  "d": 9.0
+ },
+ "/nkj60-25ac3-koyo-igneli-rulman-87843": {
+  "B": 25.0,
+  "D": 82.0,
+  "d": 60.0
+ },
+ "/pk222x285x317-ntn-igneli-rulman-90469": {
+  "B": 31.7,
+  "D": 28.5,
+  "d": 22.2
+ }
+}
