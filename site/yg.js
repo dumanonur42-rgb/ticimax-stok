@@ -47,6 +47,9 @@ if(moduleMatched){
  if(ydrawResult){var keyLabels={};var moduleKeys=(ydrawResult.keys||[]).filter(function(s){return s&&s.k&&s.l&&s.v!=null}).map(function(s){keyLabels[String(s.l).trim().toLowerCase()]=true;var v=String(s.v),n=num(s.v);return{k:s.k,l:s.l,v:s.v,n:n,u:/mm/i.test(v)?'mm':'',moduleKey:true,moduleNumeric:/^\s*-?\d+(?:[.,]\d+)?\s*(?:mm)?\s*$/i.test(v)}});
   var extraSpecs=specs.filter(function(s){return !s.k&&!keyLabels[String(s.l).trim().toLowerCase()]});
   order=moduleKeys.concat(extraSpecs);
+  var td=document.querySelector('#divTabOzellikler .teknikDetay');
+  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(x.textContent.trim().toLowerCase()==String(s.l).trim().toLowerCase())ex=true});if(ex)return;
+   var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')},dv=document.createElement('div');dv.className='teknikDetayItem ydim';dv.innerHTML='<div class="t1">'+esc(s.l)+'</div><div class="t2"><span>'+esc(s.v)+'</span></div>';td.appendChild(dv)});
  }else if(moduleMatched){order=specs.filter(function(s){return !s.k})}
 }
 // --- ikonlar
