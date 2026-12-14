@@ -4,7 +4,24 @@
 function nz(s){return String(s==null?'':s).replace(/[İIı]/g,'i').toLowerCase().replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ').trim()}
 function f(n){return String(Math.round(n*100)/100).replace('.',',')}
 function R(n){return Math.round(n*10)/10}
-function td(ctx){var d=ctx.data||{};if(d.d>0&&d.D>0&&(d.B>0||d.C>0))return d;var z={};((ctx.specs||[]).concat(ctx.onyazi||[])).forEach(function(q){var l=nz(q.l),v=parseFloat(String(q.v).replace(',','.'));if(!(v>0))return;if(l=='ic cap (d)')z.d=z.d||v;if(l=='dis cap (d)')z.D=z.D||v;if(l=='genislik (b)')z.B=z.B||v;if(l=='genislik (c)')z.C=z.C||v;if(l=='genislik (c/b)'){var cbm=String(q.v).replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);if(cbm){z.C=+cbm[1];z.B=+cbm[2]}}});if(z.d>0&&z.D>0&&(z.B>0||z.C>0))return z;var tt=String(ctx.title||'').replace(/,/g,'.');var sm=tt.match(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/);if(sm)return {C1:+sm[1],B:+sm[2],d:+sm[3],D:+sm[4],C:+sm[5]};var cb=tt.match(/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?!\d)/);if(cb)return {d:+cb[1],D:+cb[2],C:+cb[3],B:+cb[4]};var m=tt.match(/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/);if(m)return {d:+m[1],D:+m[2],B:+m[3],C:+m[3]};return null}
+function dimText(ctx){var v='';((ctx.specs||[]).concat(ctx.onyazi||[])).forEach(function(q){if(v)return;var l=nz(q.l);if(/^olcu( bilgisi|ler|ler \(tedarikci notu\))?( \(.*\))?$/.test(l)&&/\d/.test(q.v))v=String(q.v)});return v}
+function parseDimText(v){
+ var t=String(v||'').replace(/,/g,'.').replace(/[×*X]/g,'x').replace(/mm/ig,' '),m=t.match(/^\s*(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*(?:x\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*)+)/);
+ if(!m)return null;
+ var gs=m[1].split('x').map(function(g){return g.split('/').map(function(x){return parseFloat(x)}).filter(function(x){return x>0})}).filter(function(g){return g.length});if(gs.length<3)return null;
+ var z={raw:String(v||'')},g0=gs[0],g1=gs[1],g2=gs[2],g3=gs[3]||[];
+ z.d=Math.min.apply(null,g0);z.D=Math.max.apply(null,g1);if(g1.length>1)z.D1=Math.min.apply(null,g1);
+ if(g2.length>1){
+  if(gs.length==3){z.C=g2[0];z.B=g2[1]}
+  else{z.C=g2[0];z.C1=g2[1];if(g3[0]>0)z.B=g3[0]}
+ }else{
+  if(gs.length==3){z.B=g2[0];z.C=g2[0]}
+  else if(g1.length>1){z.C=g2[0];if(g3[0]>0)z.B=g3[0]}
+ }
+ if(!(z.d>0&&z.D>z.d&&(z.B>0||z.C>0)&&z.D<600&&(z.B||0)<250&&(z.C||0)<250))return null;
+ return z;
+}
+function td(ctx){var d=ctx.data||{};if(d.d>0&&d.D>0&&(d.B>0||d.C>0))return d;var z={};((ctx.specs||[]).concat(ctx.onyazi||[])).forEach(function(q){var l=nz(q.l),v=parseFloat(String(q.v).replace(',','.'));if(!(v>0))return;if(l=='ic cap (d)')z.d=z.d||v;if(l=='dis cap (d)')z.D=z.D||v;if(l=='genislik (b)')z.B=z.B||v;if(l=='genislik (c)')z.C=z.C||v;if(l=='genislik (c/b)'){var cbm=String(q.v).replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);if(cbm){z.C=+cbm[1];z.B=+cbm[2]}}});if(z.d>0&&z.D>0&&(z.B>0||z.C>0))return z;var pd=parseDimText(dimText(ctx));if(pd)return pd;var tt=String(ctx.title||'').replace(/,/g,'.');var sm=tt.match(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/);if(sm)return {C1:+sm[1],B:+sm[2],d:+sm[3],D:+sm[4],C:+sm[5]};var cb=tt.match(/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?!\d)/);if(cb)return {d:+cb[1],D:+cb[2],C:+cb[3],B:+cb[4]};var m=tt.match(/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/);if(m)return {d:+m[1],D:+m[2],B:+m[3],C:+m[3]};return null}
 function match(ctx){var a=nz((ctx.crumbs||[]).join(' | ')+' '+(ctx.title||''));return /forklift|mast makara|zincir makara/.test(a)}
 function T(x,y,s,dim,anc,rot){return '<text x="'+R(x)+'" y="'+R(y)+'" fill="'+dim+'" font-size="12" font-weight="700" text-anchor="'+(anc||'middle')+'"'+(rot?' transform="rotate(-90 '+R(x)+' '+R(y)+')"':'')+' stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="inherit">'+s+'</text>'}
 function line(x1,y1,x2,y2,dim,w,m,id){return '<line x1="'+R(x1)+'" y1="'+R(y1)+'" x2="'+R(x2)+'" y2="'+R(y2)+'" stroke="'+dim+'" stroke-width="'+(w||1)+'"'+(m?' marker-start="url(#'+id+'a)" marker-end="url(#'+id+'a)"':'')+'/>'}
@@ -27,7 +44,7 @@ function schematic(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9
   g+='<path d="M'+(x+22)+','+(y+22)+'h66l16,13v38l-16,13h-66z" fill="#fff" stroke="'+L+'" stroke-width="1.2"/>';
  }
  g+='<line x1="'+(x-16)+'" y1="118" x2="'+(x+w+18)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
- var keys=[];if(pd){g+='<g class="hl" data-k="d">'+T(cx,cy+4,'Ø'+f(pd),dim)+'</g>';keys.push({k:'d',l:'İç Çap (d)',v:f(pd)+' mm'})}
+ var keys=[],raw=dimText(ctx);function xe(q){return String(q).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};if(raw){var rt=raw.length>72?raw.slice(0,69)+'…':raw;g+='<g class="hl" data-k="OLCU"><text x="230" y="18" fill="'+dim+'" font-size="10" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="inherit">ÖLÇÜ: '+xe(rt)+'</text></g>';keys.push({k:'OLCU',l:'Ölçü bilgisi',v:raw})}if(pd){g+='<g class="hl" data-k="d">'+T(cx,cy+4,'Ø'+f(pd),dim)+'</g>';keys.push({k:'d',l:'İç Çap (d)',v:f(pd)+' mm'})}
  if(pD){g+=vd(id,dim,'D',204,cy-70,cy+70,'Ø'+f(pD),line(cx+70,cy-70,210,cy-70,dim,.6)+line(cx+70,cy+70,210,cy+70,dim,.6));keys.push({k:'D',l:'Dış Çap (D)',v:f(pD)+' mm'})}
  g+='<text x="112" y="218" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">ÖN GÖRÜNÜŞ</text><text x="326" y="218" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">KESİT · ŞEMATİK</text>';
  var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
