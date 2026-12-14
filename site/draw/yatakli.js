@@ -83,7 +83,7 @@ function grp(ctx){var s=series(ctx),g=s?s.s:null,t=norm(ctx.title),dt=ctx.data||
     }
     else if(/AYAKLI|PILLOW BLOCK|YATAKLI RULMAN/.test(t))g='UCP';
   }
-  if(g==='UKP'||g==='UCPX')g='UCP';else if(g==='UKF'||g==='UCFX')g='UCF';else if(g==='UKFL'||g==='UCFA'||g==='UCFB'||g==='UCHA')g='UCFL';else if(g==='UKFC'||g==='UCFCX')g='UCFC';else if(g==='UCC')g='CART';else if(g==='UKT'||g==='UCTX')g='UCT';else if(g==='SSKP')g='KP';else if(g==='SBPP'||g==='PP')g='UCP';else if(g==='SSKFL')g='KFL';else if(g==='PSFT')g=/^INA /.test(t)?'PSFTX':'UCFL';else if(g==='USFD')g='UCFL';else if(g==='PSF')g='UCF';else if(g==='MCS')g='CART';else if(g==='SBPFL'||g==='SBPFT'||g==='SBPF')g='PFL';
+  if(g==='UKP'||g==='UCPX')g='UCP';else if(g==='UKF'||g==='UCFX')g='UCF';else if(g==='UKFL'||g==='UCFA'||g==='UCFB'||g==='UCHA')g='UCFL';else if(g==='UKFC'||g==='UCFCX')g='UCFC';else if(g==='UCC')g='CART';else if(g==='UKT'||g==='UCTX')g='UCT';else if(g==='SSKP')g='KP';else if(g==='SBPP'||g==='PP')g='UCP';else if(g==='SSKFL')g='KFL';else if(g==='PSFT')g=/^INA /.test(t)?'PSFTX':'UCFL';else if(g==='USFD')g='UCFL';else if(g==='PSF')g='UCF';else if(g==='MCS')g='CART';else if(g==='SBPFL')g='UCFL';else if(g==='SBPFT'||g==='SBPF')g='PFL';
   return g&&REQ[g]?g:null}
 /* ölçüleri topla: data (fotoğraf tablosu) + sayfa özelliği "Mil Çapı"; çelişki varsa çizim yok */
 function dims(ctx,g){

@@ -999,5 +999,122 @@
   "N": 14,
   "S": 9,
   "d": 40
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-201-16952": {
+  "A": 14,
+  "A1": 4,
+  "B": 22,
+  "H": 81,
+  "J": 63.5,
+  "L": 59,
+  "N": 7,
+  "S": 6,
+  "d": 12,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-202-16953": {
+  "A": 14,
+  "A1": 4,
+  "B": 22,
+  "H": 81,
+  "J": 63.5,
+  "L": 59,
+  "N": 7,
+  "S": 6,
+  "d": 15,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-203-16954": {
+  "A": 14,
+  "A1": 4,
+  "B": 22,
+  "H": 81,
+  "J": 63.5,
+  "L": 59,
+  "N": 7,
+  "S": 6,
+  "d": 17,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-204-16955": {
+  "A": 16,
+  "A1": 4,
+  "B": 25,
+  "H": 90,
+  "J": 71.5,
+  "L": 67,
+  "N": 9,
+  "S": 7,
+  "d": 20,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-205-16956": {
+  "A": 18,
+  "A1": 4,
+  "B": 27,
+  "H": 95,
+  "J": 76,
+  "L": 71,
+  "N": 9,
+  "S": 7.5,
+  "d": 25,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-206-16957": {
+  "A": 18,
+  "A1": 5,
+  "B": 30,
+  "H": 113,
+  "J": 90.5,
+  "L": 84,
+  "N": 11,
+  "S": 8,
+  "d": 30,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-207-16958": {
+  "A": 20,
+  "A1": 5,
+  "B": 32,
+  "H": 122,
+  "J": 100,
+  "L": 94,
+  "N": 11,
+  "S": 8.5,
+  "d": 35,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-208-16959": {
+  "A": 23,
+  "A1": 7,
+  "B": 34,
+  "H": 147,
+  "J": 119,
+  "L": 106,
+  "N": 13.5,
+  "S": 9,
+  "d": 40,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-209-16960": {
+  "A": 23,
+  "B": 36,
+  "H": 150,
+  "J": 120.5,
+  "L": 116,
+  "S": 9.5,
+  "d": 45,
+  "force": true
+ },
+ "/ymn-sac-yatakli-rulman-sbpfl-210-16961": {
+  "A": 25,
+  "A1": 8,
+  "B": 38,
+  "H": 157,
+  "J": 127,
+  "L": 125,
+  "S": 10,
+  "d": 50,
+  "force": true
  }
 }
