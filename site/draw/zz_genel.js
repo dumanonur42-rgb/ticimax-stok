@@ -45,7 +45,7 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title),dd=ctx.data||{};
  return null}
 var MAP={halka:{d:/^(ic cap|igne dizisi ic capi)( \(d\))?$/,D:/^(dis cap|igne dizisi dis capi|yuvarlanma yolu capi)( \([df]\))?$/,B:/^(genislik|yukseklik|kalinlik|uzunluk|kafes genisligi)( \(b\))?$/},
  zarf:{d:/^(ic cap|igne dizisi ic capi|igne alti capi|igne ic cember capi|delik capi|mil pulu ic capi|pul ic capi)$/,D:/^(dis cap|igne dizisi dis capi|yuvarlanma yolu capi|igne dis cember capi|pul dis capi|govde pulu dis capi)$/,B:/^(genislik|yukseklik|kalinlik|uzunluk|kafes genisligi|ic bilezik genisligi|dis bilezik genisligi|pul kalinligi|et kalinligi|genislik\/yukseklik)$/},
- teker:{D:/^teker capi$/,W:/^teker genisligi$/,H:/^(toplam|tum) yukseklik$/},
+ teker:{D:/^teker(le?k)? capi$/,W:/^teker(le?k)? genisligi$/,H:/^(toplam|tum) yukseklik$/},
  takim:{d:/^cap$/,L:/^boy$/,l:/^helis boyu$/},
  silindir:{d:/^piston capi$/,s:/^strok$/},
  hortum:{d:/^ic cap$/,D:/^dis cap$/},
