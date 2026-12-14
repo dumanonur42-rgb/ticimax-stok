@@ -948,8 +948,17 @@ function schematic(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9
  var tt=String(ctx.title||''),pd=0,pD=0,mm=tt.match(/\bMG(\d+(?:\.\d+)?)/i);if(mm)pd=+mm[1];mm=tt.match(/\bCRA(\d+(?:\.\d+)?)/i);if(mm)pD=+mm[1];mm=tt.match(/\bSR\d+[A-Z](\d+(?:\.\d+)?)-/i);if(mm)pD=+mm[1];
  var g='',cx=112,cy=118;g+=rr(cx,cy,70,'url(#'+id+'h)',1.7)+rr(cx,cy,48,'#fff',1.3)+rr(cx,cy,30,'url(#'+id+'h)',1.3)+rr(cx,cy,17,'#fff',1.2);
  g+='<line x1="30" y1="118" x2="194" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
- var x=268,y=68,w=116,h=100;g+='<path d="M'+x+','+y+'h'+(w-22)+'l22,18v64l-22,18h-'+(w-22)+'z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6" stroke-linejoin="round"/>';
- g+='<path d="M'+(x+22)+','+(y+22)+'h66l16,13v38l-16,13h-66z" fill="#fff" stroke="'+L+'" stroke-width="1.2"/>';
+ var x=268,y=68,w=116,h=100,ttu=tt.toUpperCase();
+ if(/\bCRA/.test(ttu)){
+  g+='<rect x="272" y="91" width="112" height="66" rx="5" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6"/><rect x="292" y="72" width="72" height="20" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/><path d="M310,72v-27h36v27z" fill="#fff" stroke="'+L+'" stroke-width="1.4"/><circle cx="328" cy="55" r="8" fill="url(#'+id+'h)" stroke="'+L+'"/>';
+ }else if(/\bSR/.test(ttu)){
+  g+='<path d="M270,86h88l24,18v50l-24,18h-88z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6"/><rect x="313" y="165" width="24" height="43" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/><path d="M313,175h24M313,185h24M313,195h24" stroke="'+L+'" stroke-width=".8"/>';
+ }else if(/\b\d+TA/.test(ttu)){
+  g+='<rect x="274" y="72" width="104" height="94" rx="5" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6"/><rect x="218" y="109" width="216" height="20" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/><rect x="206" y="99" width="34" height="40" fill="#fff" stroke="'+L+'" stroke-width="1.4"/><rect x="412" y="99" width="34" height="40" fill="#fff" stroke="'+L+'" stroke-width="1.4"/><circle cx="223" cy="119" r="8" fill="#fff" stroke="'+L+'"/><circle cx="429" cy="119" r="8" fill="#fff" stroke="'+L+'"/>';
+ }else{
+  g+='<path d="M'+x+','+y+'h'+(w-22)+'l22,18v64l-22,18h-'+(w-22)+'z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  g+='<path d="M'+(x+22)+','+(y+22)+'h66l16,13v38l-16,13h-66z" fill="#fff" stroke="'+L+'" stroke-width="1.2"/>';
+ }
  g+='<line x1="'+(x-16)+'" y1="118" x2="'+(x+w+18)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
  var keys=[];if(pd){g+='<g class="hl" data-k="d">'+T(cx,cy+4,'Ø'+f(pd),dim)+'</g>';keys.push({k:'d',l:'İç Çap (d)',v:f(pd)+' mm'})}
  if(pD){g+=vd(id,dim,'D',204,cy-70,cy+70,'Ø'+f(pD),line(cx+70,cy-70,210,cy-70,dim,.6)+line(cx+70,cy+70,210,cy+70,dim,.6));keys.push({k:'D',l:'Dış Çap (D)',v:f(pD)+' mm'})}
