@@ -7,7 +7,7 @@ var C='#16203a',VW=460,VH=250,ID,DIM,HA1,HA2;
 function r1(v){return Math.round(v*10)/10}
 function f(n){return String(Math.round(n*100)/100).replace('.',',')}
 function norm(s){return String(s||'').replace(/[ıİi]/g,'I').replace(/[şŞ]/g,'S').replace(/[ğĞ]/g,'G').replace(/[üÜ]/g,'U').replace(/[öÖ]/g,'O').replace(/[çÇ]/g,'C').toUpperCase()}
-var SER='UCPX|UCFX|UCTX|UCFCX|UCPA|UCPH|UCFL|UCFC|UCC|UCFA|UCFB|UCHA|UCFS|UCP|UCF|UCT|UKFL|UKFC|UKP|UKF|UKT|SSKFL|SSKP|KFL|KP|SNH|SNL|SN|SBPFL|SBPFT|SBPF|SBPP|UC|UK';
+var SER='UCPX|UCFX|UCTX|UCFCX|UCPA|UCPH|UCFL|UCFC|UCC|UCFA|UCFB|UCHA|UCFS|UCP|UCF|UCT|UKFL|UKFC|UKP|UKF|UKT|SSKFL|SSKP|KFL|KP|SNH|SNL|SN|USFD|PSFT|PSF|MCS|SBPFL|SBPFT|SBPF|SBPP|PFL|PP|UC|UK';
 var SRE=new RegExp('(?:^|[^A-Z])('+SER+')\\s*-?\\s*(\\d{2,4})(?![0-9])');
 function sv(list,re){for(var i=0;i<(list||[]).length;i++)if(re.test(norm(list[i].l)))return list[i].v;return null}
 function spec(ctx,re){return sv(ctx.specs,re)||sv(ctx.onyazi,re)}
@@ -22,7 +22,7 @@ function isFam(ctx){
   if(/V[ -]?YATAK|MANYETIK|LINEER|KAPLIN|KECE|KONIK|IGNELI|EKSENEL|ZINCIR|BURC|SEGMAN|MANSON|\bEGF\d/.test(t))return false;
   return /YATAKLI RULMAN|RULMAN YATAG/.test(t+' | '+cr);
 }
-var TIP={UCC:'cart',CART:'cart',HANG:'hang',PFL:'pfl',KF:'fsq',UCP:'pil',KP:'pil',SSKP:'pil',UCPA:'pil',UCPH:'pil',UKP:'pil',UCF:'fsq',UCFS:'fsq',UKF:'fsq',UCFL:'fov',KFL:'fov',SSKFL:'fov',UKFL:'fov',UCFC:'frd',UKFC:'frd',UCT:'tak',UKT:'tak'};
+var TIP={UCC:'cart',CART:'cart',HANG:'hang',PFL:'pfl',KF:'fsq',UCP:'pil',KP:'pil',SSKP:'pil',UCPA:'pil',UCPH:'pil',UKP:'pil',UCF:'fsq',UCFS:'fsq',UKF:'fsq',UCFL:'fov',KFL:'fov',SSKFL:'fov',UKFL:'fov',UCFC:'frd',UKFC:'frd',UCT:'tak',UKT:'tak',SBPFL:'pfl',SBPFT:'pfl',SBPF:'pfl',SBPP:'pil'};
 /* her alt tip için gerekli ölçüler (yoksa çizim yok) */
 var REQ={CART:['d','L','A','B'],HANG:['d','L','H','H1','A','B'],PFL:['d','H','J','A','B'],KF:['d','L','J'],UCP:['d','H','H2','L','J','A','N','B'],UCPA:['d','H','H2','L','J','A','B'],UCPH:['d','H','H2','L','J','A','B'],KP:['d','H','L','J'],UCF:['d','L','J','A','B'],UCFS:['d','L','J','H3','B'],UCFL:['d','H','L','J','A','B'],KFL:['d','H','J','L'],UCFC:['d','L','J','H3','B'],UCT:['d','A','H','H2','L','L1','N','B']};
 var LBL={
@@ -38,7 +38,7 @@ var LBL={
  HANG:{d:'Mil Çapı (d)',L:'Gövde Dış Çapı (L)',H:'Toplam Yükseklik (H)',H1:'Merkez - Üst (H1)',A:'Gövde Genişliği (A)',A1:'Flanş Genişliği (A1)',B:'İç Bilezik Genişliği (B)',S:'Vida - Bilezik Ucu (S)'},
  PFL:{d:'Mil Çapı (d)',H:'Flanş Ölçüsü (H)',H2:'Minimum Gövde Açıklığı (H2)',J:'Delik Bölüm Dairesi (J)',N:'Bağlantı Deliği (N)',A:'Toplam Derinlik (A)',A1:'Sac Kalınlığı (A1)',B:'İç Bilezik Genişliği (B)',S:'Vida - Bilezik Ucu (S)'}
 };
-LBL.UCPA=LBL.UCP;LBL.UCPH=LBL.UCP;LBL.UCFS=Object.assign({},LBL.UCF,{H3:'Pilot Çapı (H3)'});
+LBL.UCPA=LBL.UCP;LBL.UCPH=LBL.UCP;LBL.SBPP=LBL.UCP;LBL.SBPFL=LBL.PFL;LBL.SBPFT=LBL.PFL;LBL.SBPF=LBL.PFL;LBL.UCFS=Object.assign({},LBL.UCF,{H3:'Pilot Çapı (H3)'});
 /* seri kodu tanınmayan RHP yatakları: ölçüler ürün açıklamasındaki katalog tablosunda harfle yazılı (L, H, J, H2, A1);
    harflerin anlamı tipe göre değişir, tip ürün adından okunur */
 var PG=[[/PILLOW BLOCK YATAKLI RULMAN/,'KP'],[/IKI DELIKLI FLANSLI YATAKLI RULMAN/,'KFL'],[/DORT DELIKLI FLANSLI YATAKLI RULMAN/,'KF']];
@@ -70,15 +70,17 @@ function grp(ctx){var s=series(ctx),g=s?s.s:null,t=norm(ctx.title),dt=ctx.data||
     else if(/\b(SLC|MSC)\s*[-]?\d/.test(t))g='CART';
     else if(/\bSCHB?\s*[-]?\d/.test(t))g='HANG';
     else if(/\bSLF[ET]\s*[-]?\d/.test(t))g='PFL';
+    else if(/\bRA\s*[-]?\d/.test(t))g='UCFC';
     else if(/GERGI|TAKE.?UP/.test(t))g='UCT';
     else if(/FLANSLI|FLANSLU|FLANGE/.test(t)){
-      if(dt.Z>0||dt.H3>0||/KARTUS|YUVARLIK/.test(t))g='UCFC';
-      else if(/IKI DELIKLI|OVAL|UCGEN|SA[cC]/.test(t)||dt.n===2||(dt.H>0&&dt.L>0&&dt.H>dt.L*1.35))g='UCFL';
+      if(dt.Z>0||dt.H3>0||dt.n===4||/KARTUS|YUVARLIK/.test(t))g='UCFC';
+      else if(/UCGEN|TRIANGLE/.test(t))g='PFL';
+      else if(/IKI DELIKLI|OVAL|SA[cC]/.test(t)||dt.n===2||(dt.H>0&&dt.L>0&&dt.H>dt.L*1.35))g='UCFL';
       else g='UCF';
     }
     else if(/AYAKLI|PILLOW BLOCK|YATAKLI RULMAN/.test(t))g='UCP';
   }
-  if(g==='UKP'||g==='UCPX')g='UCP';else if(g==='UKF'||g==='UCFX')g='UCF';else if(g==='UKFL'||g==='UCFA'||g==='UCFB'||g==='UCHA')g='UCFL';else if(g==='UKFC'||g==='UCFCX')g='UCFC';else if(g==='UCC')g='CART';else if(g==='UKT'||g==='UCTX')g='UCT';else if(g==='SSKP')g='KP';else if(g==='SSKFL')g='KFL';
+  if(g==='UKP'||g==='UCPX')g='UCP';else if(g==='UKF'||g==='UCFX')g='UCF';else if(g==='UKFL'||g==='UCFA'||g==='UCFB'||g==='UCHA')g='UCFL';else if(g==='UKFC'||g==='UCFCX')g='UCFC';else if(g==='UCC')g='CART';else if(g==='UKT'||g==='UCTX')g='UCT';else if(g==='SSKP')g='KP';else if(g==='SBPP'||g==='PP')g='UCP';else if(g==='SSKFL')g='KFL';else if(g==='PSFT')g='UCFL';else if(g==='USFD')g='UCFL';else if(g==='PSF')g='UCF';else if(g==='MCS')g='CART';else if(g==='SBPFL'||g==='SBPFT'||g==='SBPF')g='PFL';
   return g&&REQ[g]?g:null}
 /* ölçüleri topla: data (fotoğraf tablosu) + sayfa özelliği "Mil Çapı"; çelişki varsa çizim yok */
 function dims(ctx,g){

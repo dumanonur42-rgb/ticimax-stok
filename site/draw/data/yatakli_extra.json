@@ -1,0 +1,808 @@
+{
+ "/nsk-f-uc205lp99-pillow-block-yatakli-rulman-25-mm-104331": {
+  "B": 34.1,
+  "C": 17,
+  "D": 52,
+  "d": 25
+ },
+ "/nsk-f-uc206lp99-pillow-block-yatakli-rulman-30-mm-104333": {
+  "B": 38.1,
+  "C": 19,
+  "D": 62,
+  "d": 30
+ },
+ "/nsk-f-uc207lp99-pillow-block-yatakli-rulman-35-mm-104335": {
+  "B": 42.9,
+  "C": 20,
+  "D": 72,
+  "d": 35
+ },
+ "/nsk-f-uc208lp99-pillow-block-yatakli-rulman-40-mm-104337": {
+  "B": 49.2,
+  "C": 21,
+  "D": 80,
+  "d": 40
+ },
+ "/nsk-mcs70-kartus-yatakli-rulman-70-mm-104159": {
+  "A": 50.8,
+  "A1": 69.8,
+  "B": 74.63,
+  "L": 158.775,
+  "S": 30.23,
+  "d": 70
+ },
+ "/nsk-msf1035-30k-dort-delikli-flansli-yatakli-rulman-30-mm-103910": {
+  "A": 31.4,
+  "B": 42.88,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "d": 30
+ },
+ "/nsk-msf1035k-dort-delikli-flansli-yatakli-rulman-30-mm-103911": {
+  "A": 31.4,
+  "B": 42.88,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "d": 30
+ },
+ "/nsk-psf25cr-dort-delikli-flansli-yatakli-rulman-25-mm-104315": {
+  "A": 27.9,
+  "B": 34,
+  "J": 70,
+  "L": 95,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/nsk-psf25lp99-pillow-block-yatakli-rulman-25-mm-104338": {
+  "A": 27.9,
+  "B": 34,
+  "J": 70,
+  "L": 95,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/nsk-psf30cr-dort-delikli-flansli-yatakli-rulman-30-mm-104316": {
+  "A": 31.5,
+  "B": 38.1,
+  "J": 83,
+  "L": 107.5,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/nsk-psf30lp99-pillow-block-yatakli-rulman-30-mm-104339": {
+  "A": 31.5,
+  "B": 38.1,
+  "J": 83,
+  "L": 107.5,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/nsk-psf35cr-dort-delikli-flansli-yatakli-rulman-35-mm-104317": {
+  "A": 34.8,
+  "B": 42.9,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/nsk-psf35lp99-pillow-block-yatakli-rulman-35-mm-104340": {
+  "A": 34.8,
+  "B": 42.9,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/nsk-psf40cr-dort-delikli-flansli-yatakli-rulman-40-mm-104318": {
+  "A": 37.5,
+  "B": 49.2,
+  "J": 102,
+  "L": 130.5,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/nsk-psf40lp99-pillow-block-yatakli-rulman-40-mm-104341": {
+  "A": 37.5,
+  "B": 49.2,
+  "J": 102,
+  "L": 130.5,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/nsk-psft20cr-iki-delikli-flansli-yatakli-rulman-20-mm-104319": {
+  "A": 26.5,
+  "B": 31,
+  "H": 113.3,
+  "J": 90,
+  "L": 64.1,
+  "M": 10,
+  "S": 12.7,
+  "d": 20
+ },
+ "/nsk-psft25cr-iki-delikli-flansli-yatakli-rulman-25-mm-104320": {
+  "A": 29.1,
+  "B": 34,
+  "H": 130.3,
+  "J": 99,
+  "L": 68.4,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/nsk-psft25lp99-pillow-block-yatakli-rulman-25-mm-104342": {
+  "A": 29.1,
+  "B": 34,
+  "H": 130.3,
+  "J": 99,
+  "L": 68.4,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/nsk-psft30cr-iki-delikli-flansli-yatakli-rulman-30-mm-104321": {
+  "A": 30.5,
+  "B": 38.1,
+  "H": 148.3,
+  "J": 117,
+  "L": 80.1,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/nsk-psft30lp99-pillow-block-yatakli-rulman-30-mm-104343": {
+  "A": 30.5,
+  "B": 38.1,
+  "H": 148.3,
+  "J": 117,
+  "L": 80.1,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/nsk-psft35cr-iki-delikli-flansli-yatakli-rulman-35-mm-104322": {
+  "A": 32.8,
+  "B": 42.9,
+  "H": 163.3,
+  "J": 130,
+  "L": 90.1,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/nsk-psft35lp99-pillow-block-yatakli-rulman-35-mm-104344": {
+  "A": 32.8,
+  "B": 42.9,
+  "H": 163.3,
+  "J": 130,
+  "L": 90.1,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/nsk-psft40cr-iki-delikli-flansli-yatakli-rulman-40-mm-104323": {
+  "A": 37.5,
+  "B": 49.2,
+  "H": 175.3,
+  "J": 144,
+  "L": 100.1,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/nsk-psft40lp99-pillow-block-yatakli-rulman-40-mm-104345": {
+  "A": 37.5,
+  "B": 49.2,
+  "H": 175.3,
+  "J": 144,
+  "L": 100.1,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/pfl204-bms-sac-yatakli-rulman-92155": {
+  "A": 16,
+  "A1": 4,
+  "B": 31,
+  "H": 90,
+  "J": 71.5,
+  "L": 67,
+  "N": 9,
+  "S": 7.5,
+  "d": 20
+ },
+ "/pfl205-bms-sac-yatakli-rulman-92156": {
+  "A": 18,
+  "A1": 4,
+  "B": 31,
+  "H": 95,
+  "J": 76,
+  "L": 71,
+  "N": 9,
+  "S": 7.5,
+  "d": 25
+ },
+ "/pfl206-bms-sac-yatakli-rulman-92157": {
+  "A": 19,
+  "A1": 5,
+  "B": 35.7,
+  "H": 113,
+  "J": 90.5,
+  "L": 84,
+  "N": 11,
+  "S": 9,
+  "d": 30
+ },
+ "/pp207-bms-sac-yatakli-rulman-92172": {
+  "A": 42,
+  "B": 32,
+  "H": 39.7,
+  "H2": 78,
+  "J": 106,
+  "L": 129,
+  "N": 11.5,
+  "d": 35
+ },
+ "/pp208-bms-sac-yatakli-rulman-92173": {
+  "A": 46,
+  "B": 34,
+  "H": 43.7,
+  "H2": 86.5,
+  "J": 120,
+  "L": 148,
+  "N": 11.5,
+  "d": 40
+ },
+ "/rhp-14al-sac-ucgen-flansli-yatakli-rulman-1-14-inc-105479": {
+  "A": 10,
+  "A1": 5,
+  "B": 42.88,
+  "H": 122.2,
+  "J": 100,
+  "N": 10.5,
+  "d": 31.75
+ },
+ "/rhp-1516dec-sac-flansli-yatakli-rulman-1-1516-inc-105434": {
+  "A": 10.5,
+  "A1": 8,
+  "B": 51.6,
+  "J": 127,
+  "L": 155.6,
+  "N": 13.5,
+  "d": 49.2125,
+  "n": 4
+ },
+ "/rhp-msf1035-1.18k-dort-delikli-flansli-yatakli-rulman-1-18-inc-104530": {
+  "A": 31.4,
+  "B": 42.88,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "d": 28.575
+ },
+ "/rhp-msf1035-1.316k-dort-delikli-flansli-yatakli-rulman-1-316-inc-104532": {
+  "A": 31.4,
+  "B": 42.88,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "d": 30.1625
+ },
+ "/rhp-msf1035-30k-dort-delikli-flansli-yatakli-rulman-30-mm-104527": {
+  "A": 31.4,
+  "B": 42.88,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "d": 30
+ },
+ "/rhp-sf25-dort-delikli-flansli-yatakli-rulman-25-mm-104370": {
+  "A": 27.9,
+  "B": 34,
+  "J": 70,
+  "L": 95,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/rhp-sf25a-dort-delikli-flansli-yatakli-rulman-25-mm-104371": {
+  "A": 27.9,
+  "B": 34,
+  "J": 70,
+  "L": 95,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/rhp-sf25dec-dort-delikli-flansli-yatakli-rulman-25-mm-104373": {
+  "A": 27.9,
+  "B": 34,
+  "J": 70,
+  "L": 95,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/rhp-sf25ec-dort-delikli-flansli-yatakli-rulman-25-mm-104372": {
+  "A": 27.9,
+  "B": 34,
+  "J": 70,
+  "L": 95,
+  "M": 10,
+  "S": 14.3,
+  "d": 25
+ },
+ "/rhp-sf30-dort-delikli-flansli-yatakli-rulman-30-mm-104384": {
+  "A": 31.5,
+  "B": 38.1,
+  "J": 83,
+  "L": 107.5,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/rhp-sf30a-dort-delikli-flansli-yatakli-rulman-30-mm-104385": {
+  "A": 31.5,
+  "B": 38.1,
+  "J": 83,
+  "L": 107.5,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/rhp-sf30dec-dort-delikli-flansli-yatakli-rulman-30-mm-104387": {
+  "A": 31.5,
+  "B": 38.1,
+  "J": 83,
+  "L": 107.5,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/rhp-sf30ec-dort-delikli-flansli-yatakli-rulman-30-mm-104386": {
+  "A": 31.5,
+  "B": 38.1,
+  "J": 83,
+  "L": 107.5,
+  "M": 10,
+  "S": 15.9,
+  "d": 30
+ },
+ "/rhp-sf35-dort-delikli-flansli-yatakli-rulman-35-mm-104398": {
+  "A": 34.8,
+  "B": 42.9,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/rhp-sf35a-dort-delikli-flansli-yatakli-rulman-35-mm-104399": {
+  "A": 34.8,
+  "B": 42.9,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/rhp-sf35dec-dort-delikli-flansli-yatakli-rulman-35-mm-104401": {
+  "A": 34.8,
+  "B": 42.9,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/rhp-sf35ec-dort-delikli-flansli-yatakli-rulman-35-mm-104400": {
+  "A": 34.8,
+  "B": 42.9,
+  "J": 92,
+  "L": 117.5,
+  "M": 12,
+  "S": 17.5,
+  "d": 35
+ },
+ "/rhp-sf40-dort-delikli-flansli-yatakli-rulman-40-mm-104411": {
+  "A": 37.5,
+  "B": 49.2,
+  "J": 102,
+  "L": 130.5,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/rhp-sf40a-dort-delikli-flansli-yatakli-rulman-40-mm-104412": {
+  "A": 37.5,
+  "B": 49.2,
+  "J": 102,
+  "L": 130.5,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/rhp-sf40dec-dort-delikli-flansli-yatakli-rulman-40-mm-104414": {
+  "A": 37.5,
+  "B": 49.2,
+  "J": 102,
+  "L": 130.5,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/rhp-sf40ec-dort-delikli-flansli-yatakli-rulman-40-mm-104413": {
+  "A": 37.5,
+  "B": 49.2,
+  "J": 102,
+  "L": 130.5,
+  "M": 12,
+  "S": 19,
+  "d": 40
+ },
+ "/rshea30-n-ina-ayakli-yatakli-rulman-67714": {
+  "A": 40,
+  "B": 48.5,
+  "H": 42.9,
+  "H2": 82,
+  "J": 76.2,
+  "L": 98,
+  "d": 30
+ },
+ "/rshea35-n-ina-ayakli-yatakli-rulman-67715": {
+  "A": 45,
+  "B": 51.3,
+  "H": 47.6,
+  "H2": 93,
+  "J": 82.6,
+  "L": 103,
+  "d": 35
+ },
+ "/rshea40-n-ina-ayakli-yatakli-rulman-67716": {
+  "A": 48,
+  "B": 56.5,
+  "H": 49.2,
+  "H2": 99,
+  "J": 88.9,
+  "L": 116,
+  "d": 40
+ },
+ "/sbpfl-204-kmb-sac-yatakli-rulman-93013": {
+  "A": 16,
+  "A1": 4,
+  "B": 31,
+  "H": 90,
+  "J": 71.5,
+  "L": 67,
+  "N": 9,
+  "S": 7.5,
+  "d": 20
+ },
+ "/sbpfl205-bms-yatakli-rulman-92205": {
+  "A": 18,
+  "A1": 4,
+  "B": 27,
+  "H": 95,
+  "J": 76,
+  "L": 71,
+  "N": 9,
+  "S": 7.5,
+  "d": 25
+ },
+ "/sbpp203-bms-yatakli-rulman-92206": {
+  "A": 25,
+  "B": 22,
+  "H": 22.2,
+  "H2": 43.8,
+  "J": 68,
+  "L": 86,
+  "N": 9.5,
+  "d": 17
+ },
+ "/sucfl204-white-bms-plastik-govdeli-paslanmaz-yatakli-rulman-92181": {
+  "A": 15,
+  "B": 31,
+  "H": 113,
+  "J": 90,
+  "L": 60,
+  "M": 10,
+  "S": 12.7,
+  "d": 20
+ },
+ "/sucfl205-white-bms-plastik-govdeli-paslanmaz-yatakli-rulman-92182": {
+  "A": 16,
+  "B": 34.1,
+  "H": 130,
+  "J": 99,
+  "L": 68,
+  "M": 14,
+  "S": 14.3,
+  "d": 25
+ },
+ "/tfe60-xl-ina-flansli-yatakli-rulman-68640": {
+  "A": 33,
+  "A1": 16,
+  "B": 77.9,
+  "H3": 140,
+  "J": 165,
+  "L": 195,
+  "M": 14,
+  "d": 60
+ },
+ "/uc210-30-koyo-yatak-rulmani-insert-88095": {
+  "B": 51.6,
+  "C": 20,
+  "D": 90,
+  "d": 50
+ },
+ "/uc210-bms-yatakli-rulman-92183": {
+  "B": 51.6,
+  "C": 20,
+  "D": 90,
+  "d": 50
+ },
+ "/uc210-fag-yatak-rulmani-63219": {
+  "B": 51.6,
+  "C": 20,
+  "D": 90,
+  "d": 50
+ },
+ "/uc210g2-snr-rulman-yatagi-ve-insert-90431": {
+  "B": 51.6,
+  "C": 20,
+  "D": 90,
+  "d": 50
+ },
+ "/ucfa201-j7-fag-gergi-tipi-yatakli-rulman-63246": {
+  "A": 25.5,
+  "B": 31,
+  "H": 98,
+  "J": 78,
+  "L": 60,
+  "d": 12
+ },
+ "/ucfa202-j7-fag-gergi-tipi-yatakli-rulman-63247": {
+  "A": 25.5,
+  "B": 31,
+  "H": 98,
+  "J": 78,
+  "L": 60,
+  "d": 15
+ },
+ "/ucfa203-j7-fag-gergi-tipi-yatakli-rulman-63248": {
+  "A": 25.5,
+  "B": 31,
+  "H": 98,
+  "J": 78,
+  "L": 60,
+  "d": 17
+ },
+ "/ucfa204-j7-fag-gergi-tipi-yatakli-rulman-63249": {
+  "A": 25.5,
+  "B": 31,
+  "H": 98,
+  "J": 78,
+  "L": 60,
+  "d": 20
+ },
+ "/ucfa205-j7-fag-gergi-tipi-yatakli-rulman-63250": {
+  "A": 27,
+  "B": 34.1,
+  "H": 125,
+  "J": 98,
+  "L": 68,
+  "d": 25
+ },
+ "/ucfa206-j7-fag-gergi-tipi-yatakli-rulman-63251": {
+  "A": 31,
+  "B": 38.1,
+  "H": 144,
+  "J": 117,
+  "L": 80,
+  "d": 30
+ },
+ "/ucfa207-j7-fag-gergi-tipi-yatakli-rulman-63252": {
+  "A": 34,
+  "B": 42.9,
+  "H": 161,
+  "J": 130,
+  "L": 90,
+  "d": 35
+ },
+ "/ucfa208-j7-fag-gergi-tipi-yatakli-rulman-63253": {
+  "A": 36,
+  "B": 49.2,
+  "H": 175,
+  "J": 144,
+  "L": 100,
+  "d": 40
+ },
+ "/ucfa209-j7-fag-gergi-tipi-yatakli-rulman-63254": {
+  "A": 38,
+  "B": 49.2,
+  "H": 181,
+  "J": 148,
+  "L": 108,
+  "d": 45
+ },
+ "/ucfa210-j7-fag-gergi-tipi-yatakli-rulman-63255": {
+  "A": 37.5,
+  "B": 51.6,
+  "H": 190,
+  "J": 157,
+  "L": 115,
+  "d": 50
+ },
+ "/ucfa211-j7-fag-gergi-tipi-yatakli-rulman-63256": {
+  "A": 43,
+  "B": 55.6,
+  "H": 219,
+  "J": 184,
+  "L": 130,
+  "d": 55
+ },
+ "/ucfc205-j7-fag-flansli-yatakli-rulman-63261": {
+  "A": 27,
+  "A1": 7,
+  "B": 34,
+  "H3": 70,
+  "J": 90,
+  "L": 115,
+  "S": 14.3,
+  "d": 25
+ },
+ "/ucfc205-snr-yatakli-rulman-90446": {
+  "A": 27,
+  "A1": 7,
+  "B": 34,
+  "H3": 70,
+  "J": 90,
+  "L": 115,
+  "S": 14.3,
+  "d": 25
+ },
+ "/ucfc218-j7-fag-flansli-yatakli-rulman-63274": {
+  "A": 68,
+  "A1": 20,
+  "B": 96,
+  "H3": 190,
+  "J": 220,
+  "L": 265,
+  "S": 39.7,
+  "d": 90
+ },
+ "/ucfc218-snr-yatakli-rulman-90459": {
+  "A": 68,
+  "A1": 20,
+  "B": 96,
+  "H3": 190,
+  "J": 220,
+  "L": 265,
+  "S": 39.7,
+  "d": 90
+ },
+ "/ucfs-314-sdp-yatakli-rulman-92888": {
+  "A": 61,
+  "A1": 25,
+  "B": 78,
+  "H3": 185,
+  "J": 178,
+  "L": 226,
+  "M": 25,
+  "S": 33,
+  "d": 70
+ },
+ "/ucfs-316-sdp-yatakli-rulman-92889": {
+  "A": 68,
+  "A1": 27,
+  "B": 86,
+  "H3": 210,
+  "J": 196,
+  "L": 250,
+  "M": 31,
+  "S": 34,
+  "d": 80
+ },
+ "/ucfs316-koyo-yatakli-rulman-88141": {
+  "A": 68,
+  "A1": 27,
+  "B": 86,
+  "H3": 210,
+  "J": 196,
+  "L": 250,
+  "M": 31,
+  "S": 34,
+  "d": 80
+ },
+ "/uct-316-sdp-yatakli-rulman-92891": {
+  "A": 102,
+  "B": 86,
+  "H": 230,
+  "H2": 150,
+  "L": 282,
+  "L1": 174,
+  "N": 53,
+  "S": 34,
+  "d": 80
+ },
+ "/uct316-koyo-yatakli-rulman-88185": {
+  "A": 102,
+  "B": 86,
+  "H": 230,
+  "H2": 150,
+  "L": 282,
+  "L1": 174,
+  "N": 53,
+  "S": 34,
+  "d": 80
+ },
+ "/usfd203-snr-sac-yatakli-rulman-90478": {
+  "A": 15,
+  "B": 22,
+  "H": 81,
+  "J": 63.5,
+  "L": 58.7,
+  "N": 6.5,
+  "S": 6,
+  "d": 17
+ },
+ "/usfd204-snr-sac-yatakli-rulman-90479": {
+  "A": 17,
+  "B": 25,
+  "H": 90.5,
+  "J": 71.4,
+  "L": 66.5,
+  "N": 9,
+  "S": 7,
+  "d": 20
+ },
+ "/usfd205-snr-sac-yatakli-rulman-90480": {
+  "A": 17.5,
+  "B": 27,
+  "H": 97,
+  "J": 76.2,
+  "L": 71,
+  "N": 9,
+  "S": 7.5,
+  "d": 25
+ },
+ "/usfd206-snr-sac-yatakli-rulman-90481": {
+  "A": 20.5,
+  "B": 30,
+  "H": 112.5,
+  "J": 90.5,
+  "L": 84,
+  "N": 11,
+  "S": 8,
+  "d": 30
+ },
+ "/usfd207-snr-sac-yatakli-rulman-90482": {
+  "A": 22,
+  "B": 32,
+  "H": 126,
+  "J": 100,
+  "L": 94,
+  "N": 11,
+  "S": 8.5,
+  "d": 35
+ },
+ "/usfd208-snr-sac-yatakli-rulman-90483": {
+  "A": 24,
+  "B": 34,
+  "H": 148,
+  "J": 119,
+  "L": 104,
+  "N": 14,
+  "S": 9,
+  "d": 40
+ }
+}
