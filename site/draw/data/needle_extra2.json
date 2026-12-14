@@ -1,4 +1,40 @@
 {
+ "/202-xl-krr-ina-sabit-bilyali-rulman-15x35x144-63447": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 15
+ },
+ "/203-xl-krr-ah02-c5-ina-sabit-bilyali-rulman-162x40x183-63450": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
+ "/203-xl-krr-ah02-ina-sabit-bilyali-rulman-162x40x183-63449": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
+ "/203-xl-krr-ah05-ina-sabit-bilyali-rulman-13x40x183-63451": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
+ "/203-xl-krr-ina-sabit-bilyali-rulman-17x40x183-63448": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
+ "/203-xl-npp-b-ina-kuresel-dis-bilezikli-sabit-bilyali-rulman-17x40x12-63452": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
  "/ba-2820-sls-igneli-rulman-93143": {
   "B": 31.75,
   "D": 53.975,
@@ -13,6 +49,16 @@
   "B": 19.05,
   "D": 28.575,
   "d": 22.225
+ },
+ "/db-69881-koyo-igneli-rulman-88241": {
+  "B": 30.48,
+  "D": 76.028,
+  "d": 43.32
+ },
+ "/fh-600-187-koyo-igneli-rulman-78877": {
+  "B": 3.0,
+  "D": 89.5,
+  "d": 64.5
  },
  "/hk-0508-sls-sac-kovanli-igneli-rulman-93163": {
   "B": 8,
@@ -58,6 +104,72 @@
   "B": 19.43,
   "D": 19.05,
   "d": 12.7
+ },
+ "/na-2030-sls-igneli-rulman-93443": {
+  "B": 22,
+  "D": 52,
+  "d": 30
+ },
+ "/na201-koyo-igneli-rulman-87605": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 12
+ },
+ "/na202-koyo-igneli-rulman-87606": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 15
+ },
+ "/na2020-koyo-igneli-rulman-87607": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 15
+ },
+ "/na2025-koyo-igneli-rulman-87608": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 15
+ },
+ "/na203-koyo-igneli-rulman-87609": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
+ "/na2035-koyo-igneli-rulman-87610": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 17
+ },
+ "/na4004-bms-igneli-rulman-92129": {
+  "B": 22,
+  "D": 42,
+  "d": 20
+ },
+ "/na4005-bms-igneli-rulman-92130": {
+  "B": 22,
+  "D": 47,
+  "d": 25
+ },
+ "/na4006-bms-igneli-rulman-92131": {
+  "B": 25,
+  "D": 55,
+  "d": 30
+ },
+ "/na4016-bms-igneli-rulman-92140": {
+  "B": 45,
+  "D": 125,
+  "d": 80
+ },
+ "/na4017-bms-igneli-rulman-92141": {
+  "B": 45,
+  "D": 130,
+  "d": 85
  },
  "/na69-28-arashi-igneli-rulman-92706": {
   "B": 30,
@@ -108,5 +220,16 @@
   "B": 36,
   "D": 125,
   "d": 95
+ },
+ "/rna2025-koyo-igneli-rulman-88017": {
+  "B": 43.5,
+  "C": 17,
+  "D": 47,
+  "d": 15
+ },
+ "/rna2060d9821-koyo-igneli-rulman-88018": {
+  "B": 28,
+  "D": 90,
+  "d": 72.6
  }
 }

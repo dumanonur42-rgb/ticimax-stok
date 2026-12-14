@@ -1,4 +1,74 @@
 {
+ "/ccyr4-s-bms-kam-makarasi-destek-makarasi-92190": {
+  "B": 58.7375,
+  "D": 101.6,
+  "d": 31.75
+ },
+ "/ccyr6-s-bms-kam-makarasi-destek-makarasi-92191": {
+  "B": 85.725,
+  "D": 152.4,
+  "d": 57.15
+ },
+ "/grw-608601947-2zf-profilli-rulman-makarasi-8x11-mm-98949": {
+  "B": 12.5,
+  "D": 34,
+  "d": 8
+ },
+ "/grw-608601947-2zf-profilli-rulman-makarasi-8x11-mm-98950": {
+  "B": 12.5,
+  "D": 34,
+  "d": 8
+ },
+ "/grw-608602024-2zf-profilli-rulman-makarasi-8x11-mm-98948": {
+  "B": 12.5,
+  "D": 37,
+  "d": 8
+ },
+ "/grw-608602030-2zf-profilli-rulman-makarasi-8x11-mm-98946": {
+  "B": 11,
+  "D": 34,
+  "d": 8
+ },
+ "/grw-608602030-2zf-profilli-rulman-makarasi-8x11-mm-98947": {
+  "B": 11,
+  "D": 34,
+  "d": 8
+ },
+ "/grw-687601935-2z-profilli-rulman-makarasi-5x7-mm-98944": {
+  "B": 8.5,
+  "D": 22,
+  "d": 5
+ },
+ "/grw-687601935-2z-profilli-rulman-makarasi-5x7-mm-98945": {
+  "B": 8.5,
+  "D": 22,
+  "d": 5
+ },
+ "/grw-687601938-2z-profilli-rulman-makarasi-5x7-mm-98943": {
+  "B": 8.5,
+  "D": 27,
+  "d": 5
+ },
+ "/grw-687602057-2z-profilli-rulman-makarasi-5x7-mm-98942": {
+  "B": 8.5,
+  "D": 25,
+  "d": 5
+ },
+ "/grw-687603282-2rz-profilli-rulman-makarasi-5x7-mm-98940": {
+  "B": 8,
+  "D": 27,
+  "d": 5
+ },
+ "/grw-687603282-2z-profilli-rulman-makarasi-5x7-mm-98941": {
+  "B": 8,
+  "D": 27,
+  "d": 5
+ },
+ "/kr-42-pp-sls-kam-ve-destek-makarasi-93441": {
+  "B": 20,
+  "D": 42,
+  "d": 18
+ },
  "/lr208-2rs-ina-kam-makarasi-saplamasiz-tip-66086": {
   "B": 18,
   "D": 80,
@@ -49,6 +119,21 @@
   "D": 19,
   "d": 7
  },
+ "/nukr120xh-3as-ntn-kam-makarasi-rulmani-90311": {
+  "B": 53,
+  "D": 120,
+  "d": 42
+ },
+ "/nukr150h-3as-ntn-kam-makarasi-rulmani-90312": {
+  "B": 63,
+  "D": 150,
+  "d": 52
+ },
+ "/nukrt35-3as-ntn-kam-makarasi-rulmani-90323": {
+  "B": 19.5,
+  "D": 35,
+  "d": 16
+ },
  "/nutr-30-sls-kam-ve-destek-makarasi-93522": {
   "B": 29,
   "D": 62,
@@ -68,5 +153,10 @@
   "B": 23,
   "D": 90,
   "d": 40
+ },
+ "/zl206-drs-ina-kam-makarasi-saplamali-tip-68788": {
+  "B": 38.7,
+  "D": 72,
+  "d": 30
  }
 }
