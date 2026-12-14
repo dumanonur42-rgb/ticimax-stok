@@ -12,9 +12,9 @@ var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^\(?D\)?$/],RE_D=[/^DIS CAP/],RE_B=
 function basic(ctx){
  var dt=ctx.data||{};
  var d=pick(ctx,RE_d),D=pick(ctx,RE_D),B=pick(ctx,RE_B),t=triple(ctx);
- if(t){if(!ok(d))d=t[0];else if(Math.abs(d-t[0])>1e-6)return null;
-  if(!ok(D))D=t[1];else if(Math.abs(D-t[1])>1e-6)return null;
-  if(!ok(B))B=t[2];else if(Math.abs(B-t[2])>1e-6)return null}
+ if(t){if(!ok(d))d=t[0];else if(Math.abs(d-t[0])>.11)return null;
+  if(!ok(D))D=t[1];else if(Math.abs(D-t[1])>.11)return null;
+  if(!ok(B))B=t[2];else if(Math.abs(B-t[2])>.11)return null}
  if(!ok(d)&&ok(dt.d))d=dt.d;if(!ok(D)&&ok(dt.D))D=dt.D;if(!ok(B)&&ok(dt.B))B=dt.B;
  if(!ok(d)||!ok(D)||!ok(B)||D<=d)return null;return {d:d,D:D,B:B}}
 function lab(ctx,res,def){var r=def;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){var l=up(it.l);for(var i=0;i<res.length;i++)if(res[i].test(l)&&r===def)r=String(it.l).trim()})});return r}
@@ -35,6 +35,8 @@ function subtype(ctx){
   if(/\bNKIB\s?\d/.test(m))return 'nkib';
   if(/\bNKIS\s?\d/.test(m)||/\bNKI\s?\d/.test(m)||/\bNA\s?-?\d{4}/.test(m))return 'ir';
   if(/\bRNA\s?-?\d{4}/.test(m)||/\bNKS\s?\d/.test(m)||/\bNK\s?\d/.test(m))return 'nk';
+  if(/\bWJ-?\d{6}/.test(m))return 'nk';
+  if(/\b(?:B|M|BA)-?\d{3,6}[A-Z0-9]*/.test(m))return 'hk';
   if(/\bHK\s?-?\d{4}/.test(m))return 'hk';
   if(/\bBK\s?-?\d{4}/.test(m))return 'bk';
  }
