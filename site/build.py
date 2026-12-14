@@ -8,7 +8,9 @@ def read(name):
 draw_data={}
 data_files=sorted((ROOT/'draw'/'data').glob('*.json'))
 for p in data_files:
-    draw_data.update(json.loads(p.read_text()))
+    for dk,dv in json.loads(p.read_text()).items():
+        if isinstance(dv,dict) and isinstance(draw_data.get(dk),dict):draw_data[dk].update(dv)
+        else:draw_data[dk]=dv
 draw_files=[p for p in sorted((ROOT/'draw').glob('*.js')) if not p.name.startswith('_')]
 draw_prefix=''
 if data_files:
