@@ -967,20 +967,43 @@ function schematic(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9
  var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 238" width="100%" style="display:block">'+defs+g+'</svg>',keys:keys}}
 function plate(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd',id=(opt&&opt.id)||'flp';
- var tt=String(ctx.title||'').replace(/,/g,'.'),m=tt.match(/\b(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\b/),A=m?+m[1]:0,WW=m?+m[2]:0;
- var rat=A&&WW?A/WW:1,w=rat>1.35?200:150,h=rat>1.35?86:150,x=105-w/2,y=118-h/2,g='';
+ var tt=String(ctx.title||'').replace(/,/g,'.'),m=tt.match(/\b(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\b/),A=m?+m[1]:0,WW=m?+m[2]:0,z=td(ctx),qtip=/\bAP\d+-?Q\b/i.test(tt);
+ var rat=A&&WW?A/WW:1,w=rat>1.35?200:(!A&&!qtip?110:150),h=rat>1.35?86:(!A&&!qtip?160:150),x=105-w/2,y=118-h/2,g='';
  function rr(cx,cy,r,fill){return '<circle cx="'+R(cx)+'" cy="'+R(cy)+'" r="'+R(r)+'" fill="'+fill+'" stroke="'+L+'" stroke-width="1.3"/>'}
  g+='<rect x="'+R(x)+'" y="'+R(y)+'" width="'+R(w)+'" height="'+R(h)+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.7"/>';
- g+=rr(105,118,Math.min(w,h)*.24,'#fff');
- [[x+w*.17,y+h*.18],[x+w*.83,y+h*.18],[x+w*.17,y+h*.82],[x+w*.83,y+h*.82]].forEach(function(q){g+=rr(q[0],q[1],7,'#fff')});
+ var rO=Math.min(w,h)*.3,rI=z&&z.d>0&&z.D>z.d?rO*z.d/z.D:Math.min(w,h)*.24;
+ if(z&&z.D>0)g+=rr(105,118,rO,'url(#'+id+'h)');
+ g+=rr(105,118,rI,'#fff');
+ var hs=qtip?[[x+w*.17,y+h*.18],[x+w*.83,y+h*.18],[x+w*.17,y+h*.82],[x+w*.83,y+h*.82]]:[[x+w*.18,y+h*.11],[x+w*.82,y+h*.11],[x+w*.18,y+h*.32],[x+w*.82,y+h*.32],[x+w*.18,y+h*.68],[x+w*.82,y+h*.68],[x+w*.18,y+h*.89],[x+w*.82,y+h*.89]];
+ hs.forEach(function(q){g+=rr(q[0],q[1],7,'#fff')});
  var sx=318,sy=76,sw=22,sh=86;g+='<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.5"/>';
  g+='<line x1="'+R(x-18)+'" y1="118" x2="'+R(x+w+18)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
  var keys=[];if(A){g+=hd(id,dim,'L',x,x+w,210,f(A));keys.push({k:'L',l:'Plaka Uzunluğu',v:f(A)+' mm'})}
  if(WW){g+=vd(id,dim,'W',x+w+30,y,y+h,f(WW));keys.push({k:'W',l:'Plaka Genişliği',v:f(WW)+' mm'})}
+ if(z&&z.d>0){g+='<g class="hl" data-k="d">'+T(105,122,'Ø'+f(z.d),dim)+'</g>';keys.push({k:'d',l:'Delik Çapı (d)',v:f(z.d)+' mm'})}
+ if(z&&z.D>0){g+=vd(id,dim,'D',x+w+26,118-rO,118+rO,'Ø'+f(z.D),line(105+rO,118-rO,x+w+32,118-rO,dim,.6)+line(105+rO,118+rO,x+w+32,118+rO,dim,.6));keys.push({k:'D',l:'Yuva Çapı (D)',v:f(z.D)+' mm'})}
+ if(z&&z.B>0){g+=hd(id,dim,'B',sx,sx+sw,196,f(z.B));keys.push({k:'B',l:'Plaka Kalınlığı (B)',v:f(z.B)+' mm'})}
  g+='<text x="105" y="228" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">ÖN GÖRÜNÜŞ · ŞEMATİK</text><text x="330" y="228" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">KESİT</text>';
  var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 238" width="100%" style="display:block">'+defs+g+'</svg>',keys:keys}}
-function draw(ctx,opt){var z=td(ctx),fl=/mast[- ]flansi/.test(nz((ctx.title||'')+' '+(ctx.path||'')));if(!z)return fl?plate(ctx,opt):schematic(ctx,opt);var d=z.d,D=z.D,B=z.B||z.C,C=z.C||z.B,C1=z.C1,D1=z.D1;if(!(D>d&&B>0))return fl?plate(ctx,opt):schematic(ctx,opt);
+function sideRoller(z,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd',id=(opt&&opt.id)||'flr',d=z.d,D=z.D,B=z.B||z.C;
+ var cx=105,cy=118,ro=68,ri=ro*d/D,g='',x0=258,y0=68,h=100,w=h*B/D,x1=x0+w,y1=y0+h,cxx=(x0+x1)/2;
+ function rr(x,y,r,fill,sw){return '<circle cx="'+R(x)+'" cy="'+R(y)+'" r="'+R(r)+'" fill="'+fill+'" stroke="'+L+'" stroke-width="'+(sw||1.4)+'"/>'}
+ g+=rr(cx,cy,ro,'url(#'+id+'h)',1.7)+rr(cx,cy,ri,'#fff',1.4);
+ g+='<rect x="'+R(cx-11)+'" y="28" width="22" height="180" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/>'+rr(cx,45,8,'#fff',1.2)+rr(cx,190,8,'#fff',1.2);
+ g+='<line x1="25" y1="118" x2="185" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
+ g+='<rect x="'+R(x0)+'" y="'+R(y0)+'" width="'+R(w)+'" height="'+R(h)+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6"/>';
+ g+='<rect x="'+R(cxx-14)+'" y="28" width="28" height="'+R(y0-28)+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/><rect x="'+R(cxx-14)+'" y="'+R(y1)+'" width="28" height="'+R(208-y1)+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.4"/>';
+ g+=rr(cxx,45,8,'#fff',1.2)+rr(cxx,190,8,'#fff',1.2)+'<path d="M'+R(cxx+13)+',187l18,11l9,-6" fill="none" stroke="'+L+'" stroke-width="4" stroke-linecap="round"/>';
+ g+='<line x1="'+R(x0-15)+'" y1="118" x2="'+R(x1+15)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
+ g+=vd(id,dim,'D',196,cy-ro,cy+ro,'Ø'+f(D),line(cx+ro,cy-ro,202,cy-ro,dim,.6)+line(cx+ro,cy+ro,202,cy+ro,dim,.6));
+ g+='<g class="hl" data-k="d">'+T(cx,cy+4,'Ø'+f(d),dim)+'</g>';
+ g+=hd(id,dim,'B',x0,x1,222,f(B));
+ g+='<text x="105" y="238" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">ÖN GÖRÜNÜŞ · ŞEMATİK</text><text x="'+R(cxx)+'" y="238" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">YAN GÖRÜNÜŞ</text>';
+ var keys=[{k:'d',l:'İç Çap (d)',v:f(d)+' mm'},{k:'D',l:'Dış Çap (D)',v:f(D)+' mm'},{k:'B',l:'Makara Genişliği (B)',v:f(B)+' mm'}];
+ var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
+ return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="100%" style="display:block">'+defs+g+'</svg>',keys:keys}}
+function draw(ctx,opt){var z=td(ctx),fl=/mast[- ]flansi/.test(nz((ctx.title||'')+' '+(ctx.path||'')));if(fl)return plate(ctx,opt);if(!z)return schematic(ctx,opt);var d=z.d,D=z.D,B=z.B||z.C,C=z.C||z.B,C1=z.C1,D1=z.D1;if(!(D>d&&B>0))return fl?plate(ctx,opt):schematic(ctx,opt);if(/\bC\d+(?:\.\d+)?X/i.test(String(ctx.title||'')))return sideRoller(z,opt);
  var id=(opt&&opt.id)||'fl',dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd';C=C||B;
  var sc=Math.min(165/D,170/Math.max(B,C)),R0=D*sc/2,r=d*sc/2,w=B*sc,cw=C*sc,cy=118,cx=245,x0=cx-w/2,x1=cx+w/2,xc0=cx-cw/2,xc1=cx+cw/2;
  var R1=D1?D1*sc/2:R0*.82,cw1=C1?C1*sc/2:cw*.75,o=[];
@@ -998,8 +1021,8 @@ function draw(ctx,opt){var z=td(ctx),fl=/mast[- ]flansi/.test(nz((ctx.title||'')
  o.push('<line x1="'+R(x0-14)+'" y1="'+R(cy)+'" x2="'+R(x1+14)+'" y2="'+R(cy)+'" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>');
  // ölçüler
  var dims='';
- dims+=hd(id,dim,'B',x0,x1,cy+R0+30,f(B),cy+R0+3);
- if(Math.abs(C-B)>.01)dims+=hd(id,dim,'C',xc0,xc1,cy-R0-18,f(C),cy-R0-3);
+ dims+=hd(id,dim,'B',x0,x1,cy+R0+30,f(B),cy+R0+25);
+ if(Math.abs(C-B)>.01)dims+=hd(id,dim,'C',xc0,xc1,cy-R0-18,f(C),cy-R0-23);
  dims+=vd(id,dim,'D',x1+46,cy-R0,cy+R0,'Ø'+f(D),line(x1+2,cy-R0,x1+52,cy-R0,dim,.6)+line(x1+2,cy+R0,x1+52,cy+R0,dim,.6));
  dims+=vd(id,dim,'d',x0-30,cy-r,cy+r,'Ø'+f(d),line(x0-2,cy-r,x0-36,cy-r,dim,.6)+line(x0-2,cy+r,x0-36,cy+r,dim,.6));
  if(D1)dims+=vd(id,dim,'D1',x0-62,cy-R1,cy+R1,'Ø'+f(D1),line(x0-2,cy-R1,x0-68,cy-R1,dim,.6)+line(x0-2,cy+R1,x0-68,cy+R1,dim,.6));
