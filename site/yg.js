@@ -48,7 +48,8 @@ if(moduleMatched){
   var extraSpecs=specs.filter(function(s){return !s.k&&!keyDefs.some(function(q){return sameDim(s.l,q.k,q.l)})});
   order=moduleKeys.concat(extraSpecs);
   var td=document.querySelector('#divTabOzellikler .teknikDetay');
-  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(sameDim(x.textContent,s.k,s.l)){ex=true;if(ctx.data&&ctx.data.force){var it=x.parentNode,vv=it&&it.querySelector('.t2 span');x.textContent=s.l;if(vv&&vv.textContent.trim()!=String(s.v).trim())vv.textContent=s.v}}});if(ex)return;
+  if(td){var mc=null,mb=null;moduleKeys.forEach(function(z){if(z.k=='C')mc=z;if(z.k=='B')mb=z});if(mc&&mb&&/Toplam Saplama Boyu/.test(mb.l)&&num(mb.v)>num(mc.v)+.5)[].forEach.call(td.querySelectorAll('.teknikDetayItem'),function(it){var a=it.querySelector('.t1'),b=it.querySelector('.t2 span');if(a&&b&&/^Geni[şs]lik \(B\)$/i.test(a.textContent.trim())&&Math.abs(num(b.textContent)-num(mc.v))<.051)a.textContent=mc.l})}
+  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(sameDim(x.textContent,s.k,s.l)){ex=true;{var it=x.parentNode,vv=it&&it.querySelector('.t2 span');x.textContent=s.l;if(vv&&vv.textContent.trim()!=String(s.v).trim())vv.textContent=s.v}}});if(ex)return;
    var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')},dv=document.createElement('div');dv.className='teknikDetayItem ydim';dv.innerHTML='<div class="t1">'+esc(s.l)+'</div><div class="t2"><span>'+esc(s.v)+'</span></div>';td.appendChild(dv)});
  }else if(moduleMatched){order=specs.filter(function(s){return !s.k})}
 }
