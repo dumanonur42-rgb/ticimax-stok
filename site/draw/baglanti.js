@@ -257,14 +257,14 @@ function drawBurc(ctx,opt){
  o+=arc(r,pt(fx,cy,r,ka),1,0)+' L'+n1(fx+kw/2)+','+n1(cy-r-kd)+' L'+n1(fx-kw/2)+','+n1(cy-r-kd)+' L'+P2(pt(fx,cy,r,-ka))+arc(r,pt(fx,cy,r,sa+sgi-360),0,0)+'z';
  g.path(o,FACE);
  g.cross(fx,cy,R+9);g.cutV(fx,cy-R,cy+R);
- g.dimD(fx,cy,r,-30,'Ø'+f(d),'d',.42);
+ g.dimD(fx,cy,r,-30,'Ø'+f(d),'d',.42);g.dimD(fx,cy,R,28,'Ø'+f(D),'D',.5);
  var sx=clamp(312-w/2,246,384-w),xe=sx+w,Rs=R-w*Math.tan(4*PI/180);
  g.hatch('M'+n1(sx)+','+n1(cy-R)+'L'+n1(xe)+','+n1(cy-Rs)+'V'+n1(cy-r-kd)+'H'+n1(sx)+'z M'+n1(sx)+','+n1(cy+r)+'H'+n1(xe)+'V'+n1(cy+Rs)+'L'+n1(sx)+','+n1(cy+R)+'z');
  g.ln(sx,cy-r,xe,cy-r,'v');
  g.ln(sx-10,cy,xe+10,cy,'c');
- g.ext(xe+3,cy-r,xe+28,cy-r);g.ext(xe+3,cy+r,xe+28,cy+r);g.dimV(xe+22,cy-r,cy+r,'Ø'+f(d),'d',1);
+ g.ext(xe+3,cy-r,xe+28,cy-r);g.ext(xe+3,cy+r,xe+28,cy+r);g.dimV(xe+22,cy-r,cy+r,'Ø'+f(d),'d',1);g.ext(sx,cy-R-3,sx,cy-R-18);g.ext(xe,cy-Rs-3,xe,cy-Rs-18);g.dimH(sx,xe,cy-Math.max(R,Rs)-12,f(L),'L',1);
  g.title(fx,234,'ÖN GÖRÜNÜŞ');g.title(sx+w/2,234,'KESİT A-A');
- return {svg:g.svg(244),keys:[keyv('d','Mil Çapı (d)',f(d)+' mm')]}}
+ return {svg:g.svg(244),keys:[keyv('d','Mil Çapı (d)',f(d)+' mm'),keyv('D','Dış Çap (D)',f(D)+' mm'),keyv('L','Boy (L)',f(L)+' mm')]}}
 
 /* ---------- kama DIN 6885 ---------- */
 function drawKama(ctx,opt){

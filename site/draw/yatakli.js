@@ -18,8 +18,9 @@ function series(ctx){
   return m?{s:m[1],n:m[2]}:null;
 }
 function isFam(ctx){
-  var t=norm(ctx.title),cr=norm((ctx.crumbs||[]).join(' | '));
-  if(/V[ -]?YATAK|MANYETIK|LINEER|KAPLIN|KECE|KONIK|IGNELI|EKSENEL|ZINCIR|BURC|SEGMAN|MANSON|\bEGF\d/.test(t))return false;
+  var t=norm(ctx.title),cr=norm((ctx.crumbs||[]).join(' | ')),dd=(ctx&&ctx.data)||{};
+  if(dd.C>0&&!(dd.H>0)&&!(dd.L>0))return false;
+  if(/V[ -]?YATAK|MANYETIK|LINEER|KAPLIN|KECE|KONIK|IGNELI|EKSENEL|ZINCIR|BURC|SEGMAN|MANSON|INSERTI|\bEGF\d/.test(t))return false;
   return /YATAKLI RULMAN|RULMAN YATAG/.test(t+' | '+cr);
 }
 var TIP={UCC:'cart',CART:'cart',HANG:'hang',PFL:'pfl',FB:'fb',KF:'fsq',UCP:'pil',KP:'pil',SSKP:'pil',UCPA:'pil',UCPH:'pil',UKP:'pil',UCF:'fsq',UCFS:'fsq',UKF:'fsq',UCFL:'fov',KFL:'fov',SSKFL:'fov',UKFL:'fov',UCFC:'frd',UKFC:'frd',UCT:'tak',UKT:'tak',PSFTX:'psftx',MSTS:'msts',SBPFL:'pfl',SBPFT:'pfl',SBPF:'pfl',SBPP:'pil'};
@@ -72,7 +73,7 @@ function grp(ctx){var s=series(ctx),g=s?s.s:null,t=norm(ctx.title),dt=ctx.data||
     else if(dt.n===3||/\b(RATR|RATRY|GRA|GRRY|RAY|RRY)\s*[-]?\d/.test(t))g='PFL';
     else if(/\b(SLC|MSC)\s*[-]?\d/.test(t))g='CART';
     else if(/\bSCHB?\s*[-]?\d/.test(t))g='HANG';
-    else if(/\bSLF[ET]\s*[-]?\d/.test(t))g='PFL';
+    else if(/\bSLF[ETL]\s*[-]?\d/.test(t))g='PFL';
     else if(/\bRA\s*[-]?\d/.test(t))g='UCFC';
     else if(/\bFLAN\d{2}-MST/.test(t))g='MSTS';
     else if(/GERGI|TAKE.?UP/.test(t))g='UCT';

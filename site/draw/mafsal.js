@@ -142,7 +142,7 @@ function nmbdraw(ctx,opt){var o=nmbdims(ctx);if(!o)return null;opt=opt||{};var d
  function G(k,z){return '<g class="hl" data-k="'+k+'">'+z+'</g>'}
  function hd(k,x1,x2,y,lab){A(G(k,arr(x1,y,x2,y)+tx((x1+x2)/2,y-5,lab)))}
  function vd(k,x,y1,y2,lab){A(G(k,arr(x,y1,x,y2)+tx(x-6,(y1+y2)/2,lab,'middle',1)))}
- var cx=112,cy=126,sc=132/o.d2,R=o.d2/2*sc,ri=o.d/2*sc,rb=ri+(R-ri)*.42,xrod=cx+R*.42,end=o.d<14?334:390,rw=Math.max(7,ri*.42),neck=xrod+24;
+ var cx=125,cy=126,sc=132/o.d2,R=o.d2/2*sc,ri=o.d/2*sc,rb=ri+(R-ri)*.42,xrod=cx+R*.42,end=o.d<14?334:390,rw=Math.max(7,ri*.42),neck=xrod+24;
  /* ön görünüş: küresel göz + dişli saplama; saplama boyu ölçüsüz/şematik */
  A(ci(cx,cy,R,'#fff',1.7)+ci(cx,cy,rb,'none',1,'')+ci(cx,cy,ri,'#fff',1.6));
  A(ln(cx-R-9,cy,cx+R+9,cy,.7,' stroke-dasharray="12 3 2 3" opacity=".65"')+ln(cx,cy-R-9,cx,cy+R+9,.7,' stroke-dasharray="12 3 2 3" opacity=".65"'));
@@ -150,7 +150,7 @@ function nmbdraw(ctx,opt){var o=nmbdims(ctx);if(!o)return null;opt=opt||{};var d
  A('<path d="'+p+'" fill="#fff" stroke="'+C+'" stroke-width="1.5" stroke-linejoin="round"/>');
  if(o.male){for(var x=neck+4;x<end-2;x+=4)A(ln(x,yt+1,x+2.5,yb-1,.7,' opacity=".55"'))}else{A(ln(end-4,cy-rw*.45,neck+10,cy-rw*.45,.9,' stroke-dasharray="4 2" opacity=".75"')+ln(end-4,cy+rw*.45,neck+10,cy+rw*.45,.9,' stroke-dasharray="4 2" opacity=".75"'))}
  /* genişlik kesiti: B iç bilezik, H gövde */
- var bx=328,by=54,scw=Math.min(110/o.B,90/o.H),bw=o.B*scw,hw=o.H*scw;
+ var bx=328,by=70,scw=Math.min(110/o.B,90/o.H),bw=o.B*scw,hw=o.H*scw;
  A('<rect x="'+r1(bx-bw/2)+'" y="'+r1(by-13)+'" width="'+r1(bw)+'" height="26" fill="url(#'+id+'h)" stroke="'+C+'" stroke-width="1.2"/><rect x="'+r1(bx-hw/2)+'" y="'+r1(by-20)+'" width="'+r1(hw)+'" height="40" fill="#fff" stroke="'+C+'" stroke-width="1.2"/>');
  hd('B',bx-bw/2,bx+bw/2,by-25,f(o.B)+' mm');hd('H',bx-hw/2,bx+hw/2,by+32,f(o.H)+' mm');
  vd('d',cx-R-17,cy-ri,cy+ri,'Ø'+f(o.d));vd('d2',cx-R-43,cy-R,cy+R,'Ø'+f(o.d2));
