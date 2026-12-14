@@ -1,4 +1,18 @@
 {
+ "/6-mm-nimet-krom-kapli-induksiyonlu-mil": {
+  "Lm": 1000,
+  "dr": 6
+ },
+ "/ff2010-0-2-ina-duz-kafes-85589": {
+  "Dw": 2,
+  "L": 32,
+  "b": 10
+ },
+ "/ff2515-0-2-ina-duz-kafes-85590": {
+  "Dw": 2.5,
+  "L": 45,
+  "b": 15
+ },
  "/kgha20-pp-ina-yatakli-lineer-rulman-65757": {
   "H": 48.5,
   "L": 39,
@@ -19,5 +33,29 @@
   "W": 108,
   "dr": 40,
   "h": 45
+ },
+ "/lfl32-sf-ina-lineer-araba-66041": {
+  "H": 30,
+  "L": 90,
+  "W": 80
+ },
+ "/pagba50-pp-as-ina-lineer-kaymali-yatak-66899": {
+  "H": 98,
+  "L": 100,
+  "W": 130,
+  "dr": 50,
+  "h": 50
+ },
+ "/pagbao50-pp-as-ina-lineer-kaymali-yatak-66900": {
+  "H": 92.8,
+  "L": 100,
+  "W": 130,
+  "dr": 50,
+  "h": 50
+ },
+ "/rus38206-gr3-10-15-ina-lineer-makarali-rulman-unitesi-67862": {
+  "H": 38,
+  "L": 206,
+  "W": 52
  }
 }
