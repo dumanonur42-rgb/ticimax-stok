@@ -15,8 +15,8 @@ function defs(id,dim){return '<defs><pattern id="'+id+'h" width="5" height="5" p
 var LABELS={p:'Adım (p)',b1:'İç Genişlik (b1)',d3:'Makara Çapı (d3)',d1:'Pim Çapı (d1)',h:'Plaka Yüksekliği (h)',n:'Sıra Sayısı',pt:'Sıralar Arası Mesafe (pt)',bore:'Pim Delik Çapı'};
 var ALIASES={p:['Adım (p)','Hatve'],b1:['İç Genişlik (b1)','İç Genişlik (asgari)'],d3:['Makara Çapı (d3)','Makara Çapı (azami)'],d1:['Pim Çapı (d1)','Pim Çapı (azami)'],h:['Plaka Yüksekliği (h)','Plaka Yüksekliği (azami)'],n:['Sıra Sayısı'],pt:['Sıralar Arası Mesafe (pt)','Sıralar Arası Mesafe'],bore:['Pim Delik Çapı']};
 /* ISO 606/DIN 8187 B serisi standart makaralı zincir ana ölçüleri: p,b1,d3,d1,h,pt (mm). */
-var ISO={'06B':[9.525,5.72,6.35,3.28,8.2,10.24],'08B':[12.7,7.75,8.51,4.45,11.8,13.92],'10B':[15.875,9.65,10.16,5.08,14.7,16.59],'12B':[19.05,11.68,12.07,5.72,16.1,19.46],'16B':[25.4,17.02,15.88,8.28,21,31.88],'20B':[31.75,19.56,19.05,10.19,26.4,36.45],'24B':[38.1,25.4,25.4,14.63,33.4,48.36],'28B':[44.45,30.99,27.94,15.9,37,59.56],'32B':[50.8,30.99,29.21,17.81,42.2,68.55]};
-function isoCode(ctx){var m=String(ctx.title||'').toUpperCase().match(/(?:^|[^A-Z0-9])(0[468]B|1[026]B|2[048]B|32B)(?:-(\d))?/);return m?m[1]:null}
+var ISO={'04B':[6,2.8,4,1.85,5,0],'05B':[8,3,5,2.31,7.1,0],'06B':[9.525,5.72,6.35,3.28,8.2,10.24],'08B':[12.7,7.75,8.51,4.45,11.8,13.92],'10B':[15.875,9.65,10.16,5.08,14.7,16.59],'12B':[19.05,11.68,12.07,5.72,16.1,19.46],'16B':[25.4,17.02,15.88,8.28,21,31.88],'20B':[31.75,19.56,19.05,10.19,26.4,36.45],'24B':[38.1,25.4,25.4,14.63,33.4,48.36],'28B':[44.45,30.99,27.94,15.9,37,59.56],'32B':[50.8,30.99,29.21,17.81,42.2,68.55]};
+function isoCode(ctx){var m=String(ctx.title||'').toUpperCase().match(/(?:^|[^A-Z0-9])(0[4568]B|1[026]B|2[048]B|32B)(?:-(\d))?/);return m?m[1]:null}
 function labKey(label){for(var kk in LABELS)if(LABELS[kk]==label)return kk;return label}
 function isoVal(ctx,label){var c=isoCode(ctx),q=c&&ISO[c],ix={p:0,b1:1,d3:2,d1:3,h:4,pt:5}[labKey(label)];return q&&ix!=null?q[ix]:NaN}
 function normLab(x){return norm(x).replace(/\s*\((azami|asgari|min|max)\)/g,'')}
