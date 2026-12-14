@@ -12,15 +12,32 @@ function hd(id,dim,k,x1,x2,y,lab,ly){return '<g class="hl" data-k="'+k+'">'+line
 function vd(id,dim,k,x,y1,y2,lab,ex){return '<g class="hl" data-k="'+k+'">'+(ex||'')+line(x,y1,x,y2,dim,1.1,1,id)+T(x-5,(y1+y2)/2,lab,dim,'middle',1)+'</g>'}
 function schematic(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd',id=(opt&&opt.id)||'fls';
  function rr(x,y,r,fill,sw){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+L+'" stroke-width="'+(sw||1.5)+'"/>'}
+ var tt=String(ctx.title||''),pd=0,pD=0,mm=tt.match(/\bMG(\d+(?:\.\d+)?)/i);if(mm)pd=+mm[1];mm=tt.match(/\bCRA(\d+(?:\.\d+)?)/i);if(mm)pD=+mm[1];mm=tt.match(/\bSR\d+[A-Z](\d+(?:\.\d+)?)-/i);if(mm)pD=+mm[1];
  var g='',cx=112,cy=118;g+=rr(cx,cy,70,'url(#'+id+'h)',1.7)+rr(cx,cy,48,'#fff',1.3)+rr(cx,cy,30,'url(#'+id+'h)',1.3)+rr(cx,cy,17,'#fff',1.2);
  g+='<line x1="30" y1="118" x2="194" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
  var x=268,y=68,w=116,h=100;g+='<path d="M'+x+','+y+'h'+(w-22)+'l22,18v64l-22,18h-'+(w-22)+'z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6" stroke-linejoin="round"/>';
  g+='<path d="M'+(x+22)+','+(y+22)+'h66l16,13v38l-16,13h-66z" fill="#fff" stroke="'+L+'" stroke-width="1.2"/>';
  g+='<line x1="'+(x-16)+'" y1="118" x2="'+(x+w+18)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
+ var keys=[];if(pd){g+='<g class="hl" data-k="d">'+T(cx,cy+4,'Ø'+f(pd),dim)+'</g>';keys.push({k:'d',l:'İç Çap (d)',v:f(pd)+' mm'})}
+ if(pD){g+=vd(id,dim,'D',204,cy-70,cy+70,'Ø'+f(pD),line(cx+70,cy-70,210,cy-70,dim,.6)+line(cx+70,cy+70,210,cy+70,dim,.6));keys.push({k:'D',l:'Dış Çap (D)',v:f(pD)+' mm'})}
  g+='<text x="112" y="218" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">ÖN GÖRÜNÜŞ</text><text x="326" y="218" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">KESİT · ŞEMATİK</text>';
- var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern></defs>';
- return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 238" width="100%" style="display:block">'+defs+g+'</svg>',keys:[]}}
-function draw(ctx,opt){var z=td(ctx);if(!z)return schematic(ctx,opt);var d=z.d,D=z.D,B=z.B||z.C,C=z.C||z.B,C1=z.C1,D1=z.D1;if(!(D>d&&B>0))return schematic(ctx,opt);
+ var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
+ return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 238" width="100%" style="display:block">'+defs+g+'</svg>',keys:keys}}
+function plate(ctx,opt){var dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd',id=(opt&&opt.id)||'flp';
+ var tt=String(ctx.title||'').replace(/,/g,'.'),m=tt.match(/\b(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\b/),A=m?+m[1]:0,WW=m?+m[2]:0;
+ var rat=A&&WW?A/WW:1,w=rat>1.35?200:150,h=rat>1.35?86:150,x=105-w/2,y=118-h/2,g='';
+ function rr(cx,cy,r,fill){return '<circle cx="'+R(cx)+'" cy="'+R(cy)+'" r="'+R(r)+'" fill="'+fill+'" stroke="'+L+'" stroke-width="1.3"/>'}
+ g+='<rect x="'+R(x)+'" y="'+R(y)+'" width="'+R(w)+'" height="'+R(h)+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.7"/>';
+ g+=rr(105,118,Math.min(w,h)*.24,'#fff');
+ [[x+w*.17,y+h*.18],[x+w*.83,y+h*.18],[x+w*.17,y+h*.82],[x+w*.83,y+h*.82]].forEach(function(q){g+=rr(q[0],q[1],7,'#fff')});
+ var sx=318,sy=76,sw=22,sh=86;g+='<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.5"/>';
+ g+='<line x1="'+R(x-18)+'" y1="118" x2="'+R(x+w+18)+'" y2="118" stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>';
+ var keys=[];if(A){g+=hd(id,dim,'L',x,x+w,210,f(A));keys.push({k:'L',l:'Plaka Uzunluğu',v:f(A)+' mm'})}
+ if(WW){g+=vd(id,dim,'W',x+w+30,y,y+h,f(WW));keys.push({k:'W',l:'Plaka Genişliği',v:f(WW)+' mm'})}
+ g+='<text x="105" y="228" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">ÖN GÖRÜNÜŞ · ŞEMATİK</text><text x="330" y="228" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle" opacity=".7" font-family="inherit">KESİT</text>';
+ var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
+ return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 238" width="100%" style="display:block">'+defs+g+'</svg>',keys:keys}}
+function draw(ctx,opt){var z=td(ctx),fl=/mast[- ]flansi/.test(nz((ctx.title||'')+' '+(ctx.path||'')));if(!z)return fl?plate(ctx,opt):schematic(ctx,opt);var d=z.d,D=z.D,B=z.B||z.C,C=z.C||z.B,C1=z.C1,D1=z.D1;if(!(D>d&&B>0))return fl?plate(ctx,opt):schematic(ctx,opt);
  var id=(opt&&opt.id)||'fl',dim=(opt&&opt.dim)||'#0a2350',L='#16203a',HT='#9aa6bd';C=C||B;
  var sc=Math.min(165/D,170/Math.max(B,C)),R0=D*sc/2,r=d*sc/2,w=B*sc,cw=C*sc,cy=118,cx=245,x0=cx-w/2,x1=cx+w/2,xc0=cx-cw/2,xc1=cx+cw/2;
  var R1=D1?D1*sc/2:R0*.82,cw1=C1?C1*sc/2:cw*.75,o=[];
