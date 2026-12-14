@@ -1,0 +1,50 @@
+{
+ "/52401ur-618ur-koyo-eksenel-bilyali-rulman-86853": {
+  "B": 36.512,
+  "C": 26.192,
+  "D": 157.162,
+  "T": 36.512,
+  "d": 101.6,
+  "force": true
+ },
+ "/54x22x11-fb-90-burc-38291": {
+  "B": 1.1,
+  "D": 54,
+  "d": 22,
+  "force": true
+ },
+ "/bilya-3-4-tane-bilya-92910": {
+  "Dw": 19.05,
+  "force": true
+ },
+ "/cpm2412-asal-rulman-426075x37-82610": {
+  "B": 37,
+  "D": 60.75,
+  "d": 42,
+  "force": true
+ },
+ "/honda-spacy-110-sanziman-rulmani-6022-ddu-nsk-23156": {
+  "B": 12,
+  "D": 44,
+  "d": 22,
+  "force": true
+ },
+ "/honda-vision-110-nsc110-sanziman-rulmani-6022-ddu-nsk-23197": {
+  "B": 12,
+  "D": 44,
+  "d": 22,
+  "force": true
+ },
+ "/pap2020p10-bms-kaymali-burc-92151": {
+  "B": 20,
+  "D": 23,
+  "d": 20,
+  "force": true
+ },
+ "/vli200414-n-zt-rl1-ina-doner-tabla-rulmani-68680": {
+  "B": 56,
+  "D": 516,
+  "d": 325,
+  "force": true
+ }
+}

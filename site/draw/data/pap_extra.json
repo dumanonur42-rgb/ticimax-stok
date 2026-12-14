@@ -1,0 +1,493 @@
+{
+ "/pap-0404-p10-sls-pap-p10-kaymali-burc-93525": {
+  "B": 4.0,
+  "D": 5.5,
+  "d": 4.0
+ },
+ "/pap-0405-p10-sls-pap-p10-kaymali-burc-93526": {
+  "B": 5.0,
+  "D": 5.5,
+  "d": 4.0
+ },
+ "/pap-10035-p10-sls-pap-p10-kaymali-burc-93527": {
+  "B": 35.0,
+  "D": 105.0,
+  "d": 100.0
+ },
+ "/pap-10090-p20-sls-pap-p20-kaymali-burc-93528": {
+  "B": 90.0,
+  "D": 105.0,
+  "d": 100.0
+ },
+ "/pap-10540-p10-sls-pap-p10-kaymali-burc-93529": {
+  "B": 40.0,
+  "D": 110.0,
+  "d": 105.0
+ },
+ "/pap-10560-p10-sls-pap-p10-kaymali-burc-93530": {
+  "B": 60.0,
+  "D": 110.0,
+  "d": 105.0
+ },
+ "/pap-110100-p10-sls-pap-p10-kaymali-burc-93531": {
+  "B": 100.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-110110-p10-sls-pap-p10-kaymali-burc-93532": {
+  "B": 110.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-110115-p10-sls-pap-p10-kaymali-burc-93533": {
+  "B": 115.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11035-p10-sls-pap-p10-kaymali-burc-93534": {
+  "B": 35.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11050-p10-sls-pap-p10-kaymali-burc-93535": {
+  "B": 50.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11060-p10-sls-pap-p10-kaymali-burc-93536": {
+  "B": 60.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11060-p20-sls-pap-p20-kaymali-burc-93537": {
+  "B": 60.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11070-p10-sls-pap-p10-kaymali-burc-93538": {
+  "B": 70.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11080-p10-sls-pap-p10-kaymali-burc-93539": {
+  "B": 80.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-11090-p10-sls-pap-p10-kaymali-burc-93540": {
+  "B": 90.0,
+  "D": 115.0,
+  "d": 110.0
+ },
+ "/pap-115115-p10-sls-pap-p10-kaymali-burc-93541": {
+  "B": 115.0,
+  "D": 120.0,
+  "d": 115.0
+ },
+ "/pap-11550-p10-sls-pap-p10-kaymali-burc-93542": {
+  "B": 50.0,
+  "D": 120.0,
+  "d": 115.0
+ },
+ "/pap-12020-p10-sls-pap-p10-kaymali-burc-93543": {
+  "B": 20.0,
+  "D": 125.0,
+  "d": 120.0
+ },
+ "/pap-12060-p10-sls-pap-p10-kaymali-burc-93544": {
+  "B": 60.0,
+  "D": 125.0,
+  "d": 120.0
+ },
+ "/pap-12060-p20-sls-pap-p20-kaymali-burc-93545": {
+  "B": 60.0,
+  "D": 125.0,
+  "d": 120.0
+ },
+ "/pap-12070-p10-sls-pap-p10-kaymali-burc-93546": {
+  "B": 70.0,
+  "D": 125.0,
+  "d": 120.0
+ },
+ "/pap-12080-p10-sls-pap-p10-kaymali-burc-93547": {
+  "B": 80.0,
+  "D": 125.0,
+  "d": 120.0
+ },
+ "/pap-12535-p10-sls-pap-p10-kaymali-burc-93548": {
+  "B": 35.0,
+  "D": 130.0,
+  "d": 125.0
+ },
+ "/pap-12550-p10-sls-pap-p10-kaymali-burc-93549": {
+  "B": 50.0,
+  "D": 130.0,
+  "d": 125.0
+ },
+ "/pap-12560-p10-sls-pap-p10-kaymali-burc-93550": {
+  "B": 60.0,
+  "D": 130.0,
+  "d": 125.0
+ },
+ "/pap-12570-p10-sls-pap-p10-kaymali-burc-93551": {
+  "B": 70.0,
+  "D": 130.0,
+  "d": 125.0
+ },
+ "/pap-13035-p10-sls-pap-p10-kaymali-burc-93552": {
+  "B": 35.0,
+  "D": 135.0,
+  "d": 130.0
+ },
+ "/pap-13040-p10-sls-pap-p10-kaymali-burc-93553": {
+  "B": 40.0,
+  "D": 135.0,
+  "d": 130.0
+ },
+ "/pap-13070-p10-sls-pap-p10-kaymali-burc-93554": {
+  "B": 70.0,
+  "D": 135.0,
+  "d": 130.0
+ },
+ "/pap-14042-p10-sls-pap-p10-kaymali-burc-93555": {
+  "B": 42.0,
+  "D": 145.0,
+  "d": 140.0
+ },
+ "/pap-14060-p10-sls-pap-p10-kaymali-burc-93556": {
+  "B": 60.0,
+  "D": 145.0,
+  "d": 140.0
+ },
+ "/pap-15070-p10-sls-pap-p10-kaymali-burc-93557": {
+  "B": 70.0,
+  "D": 155.0,
+  "d": 150.0
+ },
+ "/pap-160150-p10-sls-pap-p10-kaymali-burc-93558": {
+  "B": 150.0,
+  "D": 165.0,
+  "d": 160.0
+ },
+ "/pap-16060-p10-sls-pap-p10-kaymali-burc-93559": {
+  "B": 60.0,
+  "D": 165.0,
+  "d": 160.0
+ },
+ "/pap-16070-p10-sls-pap-p10-kaymali-burc-93560": {
+  "B": 70.0,
+  "D": 165.0,
+  "d": 160.0
+ },
+ "/pap-16090-p10-sls-pap-p10-kaymali-burc-93561": {
+  "B": 90.0,
+  "D": 165.0,
+  "d": 160.0
+ },
+ "/pap-17050-p10-sls-pap-p10-kaymali-burc-93562": {
+  "B": 50.0,
+  "D": 175.0,
+  "d": 170.0
+ },
+ "/pap-18030-p10-sls-pap-p10-kaymali-burc-93563": {
+  "B": 30.0,
+  "D": 185.0,
+  "d": 180.0
+ },
+ "/pap-1812-p10-sls-pap-p10-kaymali-burc-93564": {
+  "B": 12.0,
+  "D": 20.0,
+  "d": 18.0
+ },
+ "/pap-1815-p10-sls-pap-p10-kaymali-burc-93565": {
+  "B": 15.0,
+  "D": 20.0,
+  "d": 18.0
+ },
+ "/pap-200150-p10-sls-pap-p10-kaymali-burc-93566": {
+  "B": 150.0,
+  "D": 205.0,
+  "d": 200.0
+ },
+ "/pap-200200-p10-sls-pap-p10-kaymali-burc-93567": {
+  "B": 200.0,
+  "D": 205.0,
+  "d": 200.0
+ },
+ "/pap-220100-p10-sls-pap-p10-kaymali-burc-93568": {
+  "B": 100.0,
+  "D": 225.0,
+  "d": 220.0
+ },
+ "/pap-22060-p10-sls-pap-p10-kaymali-burc-93569": {
+  "B": 60.0,
+  "D": 225.0,
+  "d": 220.0
+ },
+ "/pap-23050-p10-sls-pap-p10-kaymali-burc-93570": {
+  "B": 50.0,
+  "D": 235.0,
+  "d": 230.0
+ },
+ "/pap-23080-p10-sls-pap-p10-kaymali-burc-93571": {
+  "B": 80.0,
+  "D": 235.0,
+  "d": 230.0
+ },
+ "/pap-2415-p10-sls-pap-p10-kaymali-burc-93572": {
+  "B": 15.0,
+  "D": 27.0,
+  "d": 24.0
+ },
+ "/pap-25060-p10-sls-pap-p10-kaymali-burc-93573": {
+  "B": 60.0,
+  "D": 255.0,
+  "d": 250.0
+ },
+ "/pap-2530-p10-sls-pap-p10-kaymali-burc-93574": {
+  "B": 30.0,
+  "D": 28.0,
+  "d": 25.0
+ },
+ "/pap-270100-p10-sls-pap-p10-kaymali-burc-93575": {
+  "B": 100.0,
+  "D": 275.0,
+  "d": 270.0
+ },
+ "/pap-270150-p10-sls-pap-p10-kaymali-burc-93576": {
+  "B": 150.0,
+  "D": 275.0,
+  "d": 270.0
+ },
+ "/pap-280100-p10-sls-pap-p10-kaymali-burc-93577": {
+  "B": 100.0,
+  "D": 285.0,
+  "d": 280.0
+ },
+ "/pap-28080-p10-sls-pap-p10-kaymali-burc-93578": {
+  "B": 80.0,
+  "D": 285.0,
+  "d": 280.0
+ },
+ "/pap-2815-p10-sls-pap-p10-kaymali-burc-93579": {
+  "B": 15.0,
+  "D": 32.0,
+  "d": 28.0
+ },
+ "/pap-300100-p10-sls-pap-p10-kaymali-burc-93580": {
+  "B": 100.0,
+  "D": 305.0,
+  "d": 300.0
+ },
+ "/pap-300150-p10-sls-pap-p10-kaymali-burc-93581": {
+  "B": 150.0,
+  "D": 305.0,
+  "d": 300.0
+ },
+ "/pap-30080-p10-sls-pap-p10-kaymali-burc-93582": {
+  "B": 80.0,
+  "D": 305.0,
+  "d": 300.0
+ },
+ "/pap-3035-p10-sls-pap-p10-kaymali-burc-93583": {
+  "B": 35.0,
+  "D": 34.0,
+  "d": 30.0
+ },
+ "/pap-3515-p10-sls-pap-p10-kaymali-burc-93584": {
+  "B": 15.0,
+  "D": 39.0,
+  "d": 35.0
+ },
+ "/pap-3525-p10-sls-pap-p10-kaymali-burc-93585": {
+  "B": 25.0,
+  "D": 39.0,
+  "d": 35.0
+ },
+ "/pap-3545-p10-sls-pap-p10-kaymali-burc-93586": {
+  "B": 45.0,
+  "D": 39.0,
+  "d": 35.0
+ },
+ "/pap-3550-p10-sls-pap-p10-kaymali-burc-93587": {
+  "B": 50.0,
+  "D": 39.0,
+  "d": 35.0
+ },
+ "/pap-3838-p10-sls-pap-p10-kaymali-burc-93588": {
+  "B": 38.0,
+  "D": 42.0,
+  "d": 38.0
+ },
+ "/pap-4015-p10-sls-pap-p10-kaymali-burc-93589": {
+  "B": 15.0,
+  "D": 44.0,
+  "d": 40.0
+ },
+ "/pap-4025-p20-sls-pap-p20-kaymali-burc-93590": {
+  "B": 25.0,
+  "D": 44.0,
+  "d": 40.0
+ },
+ "/pap-4560-p10-sls-pap-p10-kaymali-burc-93591": {
+  "B": 60.0,
+  "D": 50.0,
+  "d": 45.0
+ },
+ "/pap-4570-p10-sls-pap-p10-kaymali-burc-93592": {
+  "B": 70.0,
+  "D": 50.0,
+  "d": 45.0
+ },
+ "/pap-4580-p10-sls-pap-p10-kaymali-burc-93593": {
+  "B": 80.0,
+  "D": 50.0,
+  "d": 45.0
+ },
+ "/pap-4590-p10-sls-pap-p10-kaymali-burc-93594": {
+  "B": 90.0,
+  "D": 50.0,
+  "d": 45.0
+ },
+ "/pap-5020-p10-sls-pap-p10-kaymali-burc-93595": {
+  "B": 20.0,
+  "D": 55.0,
+  "d": 50.0
+ },
+ "/pap-5525-p10-sls-pap-p10-kaymali-burc-93596": {
+  "B": 25.0,
+  "D": 60.0,
+  "d": 55.0
+ },
+ "/pap-6020-p10-sls-pap-p10-kaymali-burc-93597": {
+  "B": 20.0,
+  "D": 65.0,
+  "d": 60.0
+ },
+ "/pap-6025-p10-sls-pap-p10-kaymali-burc-93598": {
+  "B": 25.0,
+  "D": 65.0,
+  "d": 60.0
+ },
+ "/pap-6030-p10-sls-pap-p10-kaymali-burc-93599": {
+  "B": 30.0,
+  "D": 65.0,
+  "d": 60.0
+ },
+ "/pap-6535-p10-sls-pap-p10-kaymali-burc-93600": {
+  "B": 35.0,
+  "D": 70.0,
+  "d": 65.0
+ },
+ "/pap-7015-p10-sls-pap-p10-kaymali-burc-93601": {
+  "B": 15.0,
+  "D": 75.0,
+  "d": 70.0
+ },
+ "/pap-7035-p10-sls-pap-p10-kaymali-burc-93602": {
+  "B": 35.0,
+  "D": 75.0,
+  "d": 70.0
+ },
+ "/pap-7075-p10-sls-pap-p10-kaymali-burc-93603": {
+  "B": 75.0,
+  "D": 75.0,
+  "d": 70.0
+ },
+ "/pap-7540-p10-sls-pap-p10-kaymali-burc-93604": {
+  "B": 40.0,
+  "D": 80.0,
+  "d": 75.0
+ },
+ "/pap-7550-p10-sls-pap-p10-kaymali-burc-93605": {
+  "B": 50.0,
+  "D": 80.0,
+  "d": 75.0
+ },
+ "/pap-7560-p10-sls-pap-p10-kaymali-burc-93606": {
+  "B": 60.0,
+  "D": 80.0,
+  "d": 75.0
+ },
+ "/pap-7560-p20-sls-pap-p20-kaymali-burc-93607": {
+  "B": 60.0,
+  "D": 80.0,
+  "d": 75.0
+ },
+ "/pap-7590-p10-sls-pap-p10-kaymali-burc-93608": {
+  "B": 90.0,
+  "D": 80.0,
+  "d": 75.0
+ },
+ "/pap-7590-p20-sls-pap-p20-kaymali-burc-93609": {
+  "B": 90.0,
+  "D": 80.0,
+  "d": 75.0
+ },
+ "/pap-8015-p10-sls-pap-p10-kaymali-burc-93610": {
+  "B": 15.0,
+  "D": 85.0,
+  "d": 80.0
+ },
+ "/pap-8020-p10-sls-pap-p10-kaymali-burc-93611": {
+  "B": 20.0,
+  "D": 85.0,
+  "d": 80.0
+ },
+ "/pap-8025-p10-sls-pap-p10-kaymali-burc-93612": {
+  "B": 25.0,
+  "D": 85.0,
+  "d": 80.0
+ },
+ "/pap-8030-p10-sls-pap-p10-kaymali-burc-93613": {
+  "B": 30.0,
+  "D": 85.0,
+  "d": 80.0
+ },
+ "/pap-8035-p10-sls-pap-p10-kaymali-burc-93614": {
+  "B": 35.0,
+  "D": 85.0,
+  "d": 80.0
+ },
+ "/pap-8530-p10-sls-pap-p10-kaymali-burc-93615": {
+  "B": 30.0,
+  "D": 90.0,
+  "d": 85.0
+ },
+ "/pap-8535-p10-sls-pap-p10-kaymali-burc-93616": {
+  "B": 35.0,
+  "D": 90.0,
+  "d": 85.0
+ },
+ "/pap-8540-p10-sls-pap-p10-kaymali-burc-93617": {
+  "B": 40.0,
+  "D": 90.0,
+  "d": 85.0
+ },
+ "/pap-9050-p10-sls-pap-p10-kaymali-burc-93618": {
+  "B": 50.0,
+  "D": 95.0,
+  "d": 90.0
+ },
+ "/pap-9060-p20-sls-pap-p20-kaymali-burc-93619": {
+  "B": 60.0,
+  "D": 95.0,
+  "d": 90.0
+ },
+ "/pap-95100-p10-sls-pap-p10-kaymali-burc-93620": {
+  "B": 100,
+  "D": 100,
+  "d": 95,
+  "force": true
+ },
+ "/pap-9550-p10-sls-pap-p10-kaymali-burc-93621": {
+  "B": 50.0,
+  "D": 100.0,
+  "d": 95.0
+ },
+ "/pap-9560-p10-sls-pap-p10-kaymali-burc-93622": {
+  "B": 60.0,
+  "D": 100.0,
+  "d": 95.0
+ }
+}
