@@ -130,8 +130,37 @@ function gdraw(ctx,opt){var o=gdims(ctx);if(!o)return null;opt=opt||{};var dim=o
  var keys=[{k:'d',l:'Delik Çapı (d)',v:f(o.d)+' mm'},{k:'d2',l:'Göz Dış Çapı (d2)',v:f(o.d2)+' mm'},{k:'L',l:o.weld?'Toplam Kaynak Boyu (l6)':'Toplam Boy',v:f(o.L)+' mm'},{k:'T',l:o.weld?'Göz Merkezi - Kaynak Ucu (h2)':'Diş / Diş Boyu',v:o.weld?f(o.H2)+' mm':tlab}];
  if(o.B)keys.push({k:'B',l:'İç Bilezik Genişliği (B)',v:f(o.B)+' mm'});if(o.C1)keys.push({k:'C1',l:'Gövde Genişliği (C1)',v:f(o.C1)+' mm'});
  return {svg:svg,keys:keys}}
+function nmbdims(ctx){var o={},thr='';(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(x){var l=N(x.l),n=num(x.v);if(/^ic cap/.test(l)&&n>0)o.d=n;if(/^dis cap/.test(l)&&n>0)o.d2=n;if(/^genislik/.test(l)&&n>0)o.B=n;if(/^yukseklik/.test(l)&&n>0)o.H=n;if(/^dis /.test(l)&&/^M\d/.test(String(x.v)))thr=String(x.v)});
+ if(!(o.d>0&&o.d2>o.d&&o.B>0&&o.H>0&&thr))return null;o.thr=thr;o.male=/erkek/.test(N(ctx.title));return o}
+function nmbdraw(ctx,opt){var o=nmbdims(ctx);if(!o)return null;opt=opt||{};var dim=opt.dim||'#0a2350',id=opt.id||'nm',g=[];
+ function A(s){g.push(s)}
+ function ln(x1,y1,x2,y2,w,ex){return '<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+C+'" stroke-width="'+(w||1.3)+'"'+(ex||'')+'/>'}
+ function ci(x,y,r,fill,w){return '<circle cx="'+r1(x)+'" cy="'+r1(y)+'" r="'+r1(Math.max(.5,r))+'" fill="'+(fill||'none')+'" stroke="'+C+'" stroke-width="'+(w||1.3)+'"/>'}
+ function tx(x,y,t,anc,rot){return '<text x="'+r1(x)+'" y="'+r1(y)+'" fill="'+dim+'" font-size="12" font-weight="700" font-family="inherit" text-anchor="'+(anc||'middle')+'" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"'+(rot?' transform="rotate(-90 '+r1(x)+' '+r1(y)+')"':'')+'>'+t+'</text>'}
+ function exl(x1,y1,x2,y2){return '<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+dim+'" stroke-width=".6" opacity=".65"/>'}
+ function arr(x1,y1,x2,y2){return '<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+dim+'" stroke-width="1.05" marker-start="url(#'+id+'a)" marker-end="url(#'+id+'a)"/>'}
+ function G(k,z){return '<g class="hl" data-k="'+k+'">'+z+'</g>'}
+ function hd(k,x1,x2,y,lab){A(G(k,arr(x1,y,x2,y)+tx((x1+x2)/2,y-5,lab)))}
+ function vd(k,x,y1,y2,lab){A(G(k,arr(x,y1,x,y2)+tx(x-6,(y1+y2)/2,lab,'middle',1)))}
+ var cx=112,cy=126,sc=132/o.d2,R=o.d2/2*sc,ri=o.d/2*sc,rb=ri+(R-ri)*.42,xrod=cx+R*.42,end=o.d<14?334:390,rw=Math.max(7,ri*.42),neck=xrod+24;
+ /* ön görünüş: küresel göz + dişli saplama; saplama boyu ölçüsüz/şematik */
+ A(ci(cx,cy,R,'#fff',1.7)+ci(cx,cy,rb,'none',1,'')+ci(cx,cy,ri,'#fff',1.6));
+ A(ln(cx-R-9,cy,cx+R+9,cy,.7,' stroke-dasharray="12 3 2 3" opacity=".65"')+ln(cx,cy-R-9,cx,cy+R+9,.7,' stroke-dasharray="12 3 2 3" opacity=".65"'));
+ var yt=cy-rw,yb=cy+rw,p='M'+r1(cx+R*.2)+','+r1(cy-R*.42)+'L'+r1(neck)+','+r1(yt)+'L'+r1(end)+','+r1(yt)+'L'+r1(end)+','+r1(yb)+'L'+r1(neck)+','+r1(yb)+'L'+r1(cx+R*.2)+','+r1(cy+R*.42)+'Z';
+ A('<path d="'+p+'" fill="#fff" stroke="'+C+'" stroke-width="1.5" stroke-linejoin="round"/>');
+ if(o.male){for(var x=neck+4;x<end-2;x+=4)A(ln(x,yt+1,x+2.5,yb-1,.7,' opacity=".55"'))}else{A(ln(end-4,cy-rw*.45,neck+10,cy-rw*.45,.9,' stroke-dasharray="4 2" opacity=".75"')+ln(end-4,cy+rw*.45,neck+10,cy+rw*.45,.9,' stroke-dasharray="4 2" opacity=".75"'))}
+ /* genişlik kesiti: B iç bilezik, H gövde */
+ var bx=328,by=54,scw=Math.min(110/o.B,90/o.H),bw=o.B*scw,hw=o.H*scw;
+ A('<rect x="'+r1(bx-bw/2)+'" y="'+r1(by-13)+'" width="'+r1(bw)+'" height="26" fill="url(#'+id+'h)" stroke="'+C+'" stroke-width="1.2"/><rect x="'+r1(bx-hw/2)+'" y="'+r1(by-20)+'" width="'+r1(hw)+'" height="40" fill="#fff" stroke="'+C+'" stroke-width="1.2"/>');
+ hd('B',bx-bw/2,bx+bw/2,by-25,f(o.B)+' mm');hd('H',bx-hw/2,bx+hw/2,by+32,f(o.H)+' mm');
+ vd('d',cx-R-17,cy-ri,cy+ri,'Ø'+f(o.d));vd('d2',cx-R-43,cy-R,cy+R,'Ø'+f(o.d2));
+ A(G('G',tx((neck+end)/2,224,o.thr)));
+ A('<text x="'+cx+'" y="18" fill="'+dim+'" font-size="10" font-weight="700" letter-spacing="1.4" text-anchor="middle" opacity=".72" font-family="inherit">ÖN GÖRÜNÜŞ · ŞEMATİK</text><text x="'+bx+'" y="18" fill="'+dim+'" font-size="10" font-weight="700" letter-spacing="1.4" text-anchor="middle" opacity=".72" font-family="inherit">GENİŞLİK KESİTİ</text>');
+ var svg='<svg viewBox="0 0 460 250" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>'+g.join('')+'</svg>';
+ return {svg:svg,keys:[{k:'d',l:'Delik Çapı (d)',v:f(o.d)+' mm'},{k:'d2',l:'Göz Dış Çapı (D)',v:f(o.d2)+' mm'},{k:'B',l:'İç Bilezik Genişliği (B)',v:f(o.B)+' mm'},{k:'H',l:'Gövde Genişliği (H)',v:f(o.H)+' mm'},{k:'G',l:'Diş',v:o.thr}]}
+}
   (window.YDRAW=window.YDRAW || {}).mafsal={
     match:function(ctx) { return !!kind(ctx)||gmatch(ctx); },
-    draw:function(ctx,opt) { if(kind(ctx))return drawOrig(ctx,opt);return gmatch(ctx)?gdraw(ctx,opt):null }
+    draw:function(ctx,opt) { if(kind(ctx))return drawOrig(ctx,opt);return gmatch(ctx)?(gdraw(ctx,opt)||nmbdraw(ctx,opt)):null }
   };
 }());
