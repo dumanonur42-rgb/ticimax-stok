@@ -2077,7 +2077,7 @@ function f(n){return String(Math.round(n*1000)/1000).replace('.',',')}
 function rr(n){return Math.round(n*10)/10}
 function vals(ctx){var x=ctx.data||{};if(!(x.d>0&&x.D>x.d&&(x.T>0||x.B>0)))return null;if(!(x.B>0))x=Object.assign({},x,{B:x.T});return x}
 function draw(ctx,opt){var v=vals(ctx);if(!v)return null;opt=opt||{};var dim=opt.dim||'#0a2350',C='#16203a',HT='#9aa6bd',id=opt.id||'gm';
- var d=v.d,D=v.D,B=v.B,ow=v.C>0?v.C:B*.72,sc=Math.min(122/D,124/B),R=D/2*sc,rd=d/2*sc,fx=112,cy=126,sx=312,w=B*sc,owx=ow*sc,x0=sx-w/2,x1=sx+w/2,ox0=sx-owx/2,ox1=sx+owx/2,y0=cy-R,y1=cy+R;
+ var d=v.d,D=v.D,B=v.B,TW=v.T>0?v.T:B,ow=v.C>0?v.C:B*.72,sc=Math.min(122/D,124/TW),R=D/2*sc,rd=d/2*sc,fx=112,cy=126,sx=312,w=TW*sc,iw=B*sc,owx=ow*sc,x0=sx-w/2,x1=sx+w/2,ix0=sx-iw/2,ix1=sx+iw/2,ox0=sx-owx/2,ox1=sx+owx/2,y0=cy-R,y1=cy+R;
  function T(x,y,t,a){return '<text x="'+rr(x)+'" y="'+rr(y)+'" fill="'+dim+'" font-size="12" font-weight="700" font-family="inherit" text-anchor="'+(a||'middle')+'" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">'+t+'</text>'}
  function L(xa,ya,xb,yb,w2,col,da){return '<line x1="'+rr(xa)+'" y1="'+rr(ya)+'" x2="'+rr(xb)+'" y2="'+rr(yb)+'" stroke="'+(col||C)+'" stroke-width="'+(w2||1.4)+'"'+(da?' stroke-dasharray="'+da+'"':'')+'/>'}
  function ex(xa,ya,xb,yb){return L(xa,ya,xb,yb,.6,dim)}
@@ -2090,15 +2090,16 @@ function draw(ctx,opt){var v=vals(ctx);if(!v)return null;opt=opt||{};var dim=opt
  o.push(L(fx-R-9,cy,fx+R+9,cy,.7,C,'12 3 2 3')+L(fx,cy-R-9,fx,cy+R+9,.7,C,'12 3 2 3'));
  o.push(dx('d',fx-rd,fx+rd,cy,'Ø'+f(d),cy));o.push(dx('D',fx-R,fx+R,cy+R+24,'Ø'+f(D),cy+R));
  /* kesit: iç bilezik tam genişlik, dış bilezik ortada; küresel temas yüzeyi yaylı */
- var inner='<path d="M'+rr(x0)+' '+rr(cy-rd)+' H'+rr(x1)+' V'+rr(cy+rd)+' H'+rr(x0)+' Z" fill="url(#'+id+'h2)" stroke="'+C+'" stroke-width="1.4"/>';
+ var inner='<path d="M'+rr(ix0)+' '+rr(cy-rd)+' H'+rr(ix1)+' V'+rr(cy+rd)+' H'+rr(ix0)+' Z" fill="url(#'+id+'h2)" stroke="'+C+'" stroke-width="1.4"/>';
  var outer='<path d="M'+rr(ox0)+' '+rr(y0)+' H'+rr(ox1)+' V'+rr(cy-rd)+' Q'+rr(sx)+' '+rr(cy-rd-9)+' '+rr(ox0)+' '+rr(cy-rd)+' Z M'+rr(ox0)+' '+rr(cy+rd)+' Q'+rr(sx)+' '+rr(cy+rd+9)+' '+rr(ox1)+' '+rr(cy+rd)+' V'+rr(y1)+' H'+rr(ox0)+' Z" fill="url(#'+id+'h)" stroke="'+C+'" stroke-width="1.4" fill-rule="evenodd"/>';
  o.push(outer+inner);
  o.push(L(x0-10,cy,x1+10,cy,.7,C,'12 3 2 3'));
- o.push(dx('B',x0,x1,y1+24,f(B),y1));
+ if(v.T>0){o.push(dx('B',ix0,ix1,y1+24,f(B),y1));o.push(dx('T',x0,x1,y1+42,f(v.T),y1))}else o.push(dx('B',x0,x1,y1+24,f(B),y1));
  if(v.C>0)o.push(dx('C',ox0,ox1,y0-18,f(v.C),y0));
  o.push('<text x="'+fx+'" y="16" fill="'+dim+'" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle" opacity=".75" font-family="inherit">ÖN GÖRÜNÜŞ</text><text x="'+sx+'" y="16" fill="'+dim+'" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle" opacity=".75" font-family="inherit">KESİT A-A · ŞEMATİK</text>');
  var defs='<defs><pattern id="'+id+'h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><pattern id="'+id+'h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="5" stroke="'+HT+'" stroke-width="1.1"/></pattern><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5z" fill="'+dim+'"/></marker></defs>';
- var keys=[{k:'d',l:'İç Çap (d)',v:f(d)+' mm'},{k:'D',l:'Dış Çap (D)',v:f(D)+' mm'},{k:'B',l:(v.T>0?'Yükseklik (T)':'İç Bilezik Genişliği (B)'),v:f(B)+' mm'}];
+ var keys=[{k:'d',l:'İç Çap (d)',v:f(d)+' mm'},{k:'D',l:'Dış Çap (D)',v:f(D)+' mm'},{k:'B',l:'İç Bilezik Genişliği (B)',v:f(B)+' mm'}];
+ if(v.T>0)keys.push({k:'T',l:'Toplam Yükseklik (T)',v:f(v.T)+' mm'});
  if(v.C>0)keys.push({k:'C',l:'Dış Bilezik Genişliği (C)',v:f(v.C)+' mm'});
  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="100%" style="display:block;font-family:inherit">'+defs+o.join('')+'</svg>',keys:keys}
 }
@@ -2151,10 +2152,10 @@ function fmt(x){return String(Math.round(x*100)/100).replace('.',',')}
 /* ürün sayfasından ölçü: önce Ürün Özellikleri, sonra ön yazı; iki kaynak çelişirse ölçü yok sayılır */
 function pick(ctx,res){var out=NaN,bad=false;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){var l=up(it.l);for(var i=0;i<res.length;i++){if(res[i].test(l)){var n=numf(ctx,it.v);if(ok(n)){if(ok(out)&&Math.abs(out-n)>1e-6)bad=true;else out=n}return}}})});return bad?NaN:out}
 function triple(ctx){var t=null;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){if(/OLCU/.test(up(it.l))&&!t){var m=String(it.v).replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)/);if(m)t=[+m[1],+m[2],+m[3]]}})});return t}
-var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^IGNE TAKIM CAPI/,/^FW\b/,/^\(?D\)?$/],RE_D=[/^DIS CAP/],RE_B=[/^GENISLIK/,/^EN \(B\)/,/^YUKSEKLIK/];
-function basic(ctx){
- var dt=ctx.data||{};
- var d=pick(ctx,RE_d),D=pick(ctx,RE_D),B=pick(ctx,RE_B),t=triple(ctx);
+var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^\(?D\)?$/],RE_FW=[/^IGNE TAKIM CAPI/,/^IGNE ALTI CAPI/,/^FW\b/],RE_D=[/^DIS CAP/],RE_B=[/^GENISLIK/,/^EN \(B\)/,/^YUKSEKLIK/];
+function basic(ctx,useFw){
+ var dt=ctx.data||{},rd=useFw?RE_d.concat(RE_FW):RE_d;
+ var d=pick(ctx,rd),D=pick(ctx,RE_D),B=pick(ctx,RE_B),t=triple(ctx);
  if(t){if(!ok(d))d=t[0];else if(Math.abs(d-t[0])>.11)return null;
   if(!ok(D))D=t[1];else if(Math.abs(D-t[1])>.11)return null;
   if(!ok(B))B=t[2];else if(Math.abs(B-t[2])>.11)return null}
@@ -2253,7 +2254,7 @@ function titles(S,L,secTitle){S.title(L.fx,13,'ÖN GÖRÜNÜŞ');S.title(L.sx+L.
 
 /* ========== İğneli: NK / RNA (iç bileziksiz), NKI / NA / NKIS (iç bilezikli), HK / BK (kovan) ========== */
 function needle(ctx,opt,kind){
- var v=basic(ctx);if(!v)return null;
+ var v=basic(ctx,kind!='ir');if(!v)return null;
  var L=layout(v.D,v.B,2),S=mk(opt,L.H,L.kf),s=L.s,cy=L.cy,R=v.D/2*s,r=v.d/2*s,w=L.w,T=R-r,X=sec(S,L.sx,cy);
  var inner=kind=='ir',cup=kind=='hk'||kind=='bk';
  var ti=inner?T*0.30:0, ri=r+ti;
@@ -2293,7 +2294,7 @@ function needle(ctx,opt,kind){
  front(S,fx,cy,R,rings,rr,pitch,n);
  if(cup){S.fon(fx,cy);S.circ(fx,cy,R-ts*0.5,'none',ts*0.9*S.kf,' stroke="#2b3550" opacity=".35"');S.foff()}
  stdDims(S,L,ctx,v);titles(S,L);
- var lD=lab(ctx,RE_D,'Dış Çap (D)'),ld=lab(ctx,RE_d,inner?'İç Çap (d)':'Mil Çapı (Fw)'),lB=lab(ctx,RE_B,'Genişlik (B)');
+ var lD=lab(ctx,RE_D,'Dış Çap (D)'),ld=lab(ctx,inner?RE_d:RE_FW,inner?'İç Çap (d)':'İğne Takım Çapı (Fw)'),lB=lab(ctx,RE_B,'Genişlik (B)');
  return {svg:S.out(),keys:[{k:'d',l:ld,v:fmt(v.d)+' mm'},{k:'D',l:lD,v:fmt(v.D)+' mm'},{k:'B',l:lB,v:fmt(v.B)+' mm'}]}}
 
 /* ========== Oynak makaralı: 222xx / 223xx / 230xx / 231xx / 232xx / 240xx ========== */
@@ -2484,7 +2485,7 @@ function nkia(ctx,opt,kind){
 /* ========== Kombine iğneli: NKX (iğne + eksenel bilya, kapaklı Z) / NX (kapaksız) / NKXR (iğne + eksenel silindirik makara) ========== */
 function grooveV(bx,rc,rg,xf,toRight){var dx=Math.abs(xf-bx);if(dx>=rg)return [];var t0=Math.acos(dx/rg),o=[],i,N=10;for(i=0;i<=N;i++){var t=-t0+2*t0*i/N;o.push([toRight?bx+rg*Math.cos(t):bx-rg*Math.cos(t),rc+rg*Math.sin(t)])}return o}
 function nkx(ctx,opt,kind){
- var v=basic(ctx);if(!v)return null;
+ var v=basic(ctx,true);if(!v)return null;
  var k2=1.24,L=layout(v.D*k2,v.B,2,80),S=mk(opt,L.H,L.kf),s=L.s,cy=L.cy,R=v.D/2*s,r=v.d/2*s,w=L.w,T=R-r,X=sec(S,L.sx,cy),sx=L.sx,c=1;
  var R2=R*k2,to=Math.max(1.8,T*0.3),ro=R-to,dw=ro-r,cov=kind!='nx'||/\bZ\b/.test(up(ctx.title)+' '+model(ctx)),rol=kind=='nkxr';
  var ax=Math.min(w*0.44,Math.max(w*0.3,(R2-r)*0.62)),ts=cov?Math.max(0.9,Math.min(1.4,ax*0.08)):0;
@@ -4364,11 +4365,11 @@ if(!hasDraw){var tbl=[];[].forEach.call(document.querySelectorAll('#divTabOzelli
  if(tbl.length){var c0=ctx;ctx={path:c0.path,title:c0.title,crumbs:c0.crumbs,specs:rawSpecs.concat(tbl),onyazi:c0.onyazi,num:c0.num,data:c0.data};var m2=pickDraw();if(hasDraw)moduleMatched=m2;else{ctx=c0;ydrawResult=null}}}
 if(moduleMatched){
  if(!hasDraw)ydrawResult=null;
- if(ydrawResult){var canonLab=function(x){return String(x||'').toLowerCase().replace(/[ıi̇]/g,'i').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]+/g,'')};var keyLabels={};var moduleKeys=(ydrawResult.keys||[]).filter(function(s){return s&&s.k&&s.l&&s.v!=null}).map(function(s){keyLabels[canonLab(s.l)]=true;var v=String(s.v),n=num(s.v);return{k:s.k,l:s.l,v:s.v,n:n,u:/mm/i.test(v)?'mm':'',moduleKey:true,moduleNumeric:/^\s*-?\d+(?:[.,]\d+)?\s*(?:mm)?\s*$/i.test(v)}});
-  var extraSpecs=specs.filter(function(s){return !s.k&&!keyLabels[canonLab(s.l)]});
+ if(ydrawResult){var canonTxt=function(x){return String(x||'').toLowerCase().replace(/[ıi̇]/g,'i').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/[^a-z0-9]+/g,'')},stemLab=function(x){return canonTxt(String(x||'').replace(/\([^)]*\)/g,''))},parLab=function(x){var m=String(x||'').match(/\(([^)]*)\)/);return m?canonTxt(m[1]):''},sameDim=function(sl,kk,ml){var ss=stemLab(sl),ms=stemLab(ml),sp=parLab(sl),mp=parLab(ml),ck=canonTxt(kk);if(canonTxt(sl)==canonTxt(ml))return true;if(ss!=ms)return false;if(sp&&mp)return sp==mp;if(sp&&!mp)return sp==ck;if(!sp&&mp)return mp==ck;return true};var keyDefs=[];var moduleKeys=(ydrawResult.keys||[]).filter(function(s){return s&&s.k&&s.l&&s.v!=null}).map(function(s){keyDefs.push({l:s.l,k:s.k});var v=String(s.v),n=num(s.v);return{k:s.k,l:s.l,v:s.v,n:n,u:/mm/i.test(v)?'mm':'',moduleKey:true,moduleNumeric:/^\s*-?\d+(?:[.,]\d+)?\s*(?:mm)?\s*$/i.test(v)}});
+  var extraSpecs=specs.filter(function(s){return !s.k&&!keyDefs.some(function(q){return sameDim(s.l,q.k,q.l)})});
   order=moduleKeys.concat(extraSpecs);
   var td=document.querySelector('#divTabOzellikler .teknikDetay');
-  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(canonLab(x.textContent)==canonLab(s.l))ex=true});if(ex)return;
+  if(td)moduleKeys.forEach(function(s){var ex=false;[].forEach.call(td.querySelectorAll('.t1'),function(x){if(sameDim(x.textContent,s.k,s.l)){ex=true;if(ctx.data&&ctx.data.force){var it=x.parentNode,vv=it&&it.querySelector('.t2 span');x.textContent=s.l;if(vv&&vv.textContent.trim()!=String(s.v).trim())vv.textContent=s.v}}});if(ex)return;
    var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')},dv=document.createElement('div');dv.className='teknikDetayItem ydim';dv.innerHTML='<div class="t1">'+esc(s.l)+'</div><div class="t2"><span>'+esc(s.v)+'</span></div>';td.appendChild(dv)});
  }else if(moduleMatched){order=specs.filter(function(s){return !s.k})}
 }

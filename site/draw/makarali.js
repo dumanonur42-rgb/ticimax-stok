@@ -8,10 +8,10 @@ function fmt(x){return String(Math.round(x*100)/100).replace('.',',')}
 /* ürün sayfasından ölçü: önce Ürün Özellikleri, sonra ön yazı; iki kaynak çelişirse ölçü yok sayılır */
 function pick(ctx,res){var out=NaN,bad=false;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){var l=up(it.l);for(var i=0;i<res.length;i++){if(res[i].test(l)){var n=numf(ctx,it.v);if(ok(n)){if(ok(out)&&Math.abs(out-n)>1e-6)bad=true;else out=n}return}}})});return bad?NaN:out}
 function triple(ctx){var t=null;[ctx.specs||[],ctx.onyazi||[]].forEach(function(list){list.forEach(function(it){if(/OLCU/.test(up(it.l))&&!t){var m=String(it.v).replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)/);if(m)t=[+m[1],+m[2],+m[3]]}})});return t}
-var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^IGNE TAKIM CAPI/,/^FW\b/,/^\(?D\)?$/],RE_D=[/^DIS CAP/],RE_B=[/^GENISLIK/,/^EN \(B\)/,/^YUKSEKLIK/];
-function basic(ctx){
- var dt=ctx.data||{};
- var d=pick(ctx,RE_d),D=pick(ctx,RE_D),B=pick(ctx,RE_B),t=triple(ctx);
+var RE_d=[/^IC CAP/,/^MIL CAP/,/^DELIK CAP/,/^\(?D\)?$/],RE_FW=[/^IGNE TAKIM CAPI/,/^IGNE ALTI CAPI/,/^FW\b/],RE_D=[/^DIS CAP/],RE_B=[/^GENISLIK/,/^EN \(B\)/,/^YUKSEKLIK/];
+function basic(ctx,useFw){
+ var dt=ctx.data||{},rd=useFw?RE_d.concat(RE_FW):RE_d;
+ var d=pick(ctx,rd),D=pick(ctx,RE_D),B=pick(ctx,RE_B),t=triple(ctx);
  if(t){if(!ok(d))d=t[0];else if(Math.abs(d-t[0])>.11)return null;
   if(!ok(D))D=t[1];else if(Math.abs(D-t[1])>.11)return null;
   if(!ok(B))B=t[2];else if(Math.abs(B-t[2])>.11)return null}
@@ -110,7 +110,7 @@ function titles(S,L,secTitle){S.title(L.fx,13,'ÖN GÖRÜNÜŞ');S.title(L.sx+L.
 
 /* ========== İğneli: NK / RNA (iç bileziksiz), NKI / NA / NKIS (iç bilezikli), HK / BK (kovan) ========== */
 function needle(ctx,opt,kind){
- var v=basic(ctx);if(!v)return null;
+ var v=basic(ctx,kind!='ir');if(!v)return null;
  var L=layout(v.D,v.B,2),S=mk(opt,L.H,L.kf),s=L.s,cy=L.cy,R=v.D/2*s,r=v.d/2*s,w=L.w,T=R-r,X=sec(S,L.sx,cy);
  var inner=kind=='ir',cup=kind=='hk'||kind=='bk';
  var ti=inner?T*0.30:0, ri=r+ti;
@@ -150,7 +150,7 @@ function needle(ctx,opt,kind){
  front(S,fx,cy,R,rings,rr,pitch,n);
  if(cup){S.fon(fx,cy);S.circ(fx,cy,R-ts*0.5,'none',ts*0.9*S.kf,' stroke="#2b3550" opacity=".35"');S.foff()}
  stdDims(S,L,ctx,v);titles(S,L);
- var lD=lab(ctx,RE_D,'Dış Çap (D)'),ld=lab(ctx,RE_d,inner?'İç Çap (d)':'Mil Çapı (Fw)'),lB=lab(ctx,RE_B,'Genişlik (B)');
+ var lD=lab(ctx,RE_D,'Dış Çap (D)'),ld=lab(ctx,inner?RE_d:RE_FW,inner?'İç Çap (d)':'İğne Takım Çapı (Fw)'),lB=lab(ctx,RE_B,'Genişlik (B)');
  return {svg:S.out(),keys:[{k:'d',l:ld,v:fmt(v.d)+' mm'},{k:'D',l:lD,v:fmt(v.D)+' mm'},{k:'B',l:lB,v:fmt(v.B)+' mm'}]}}
 
 /* ========== Oynak makaralı: 222xx / 223xx / 230xx / 231xx / 232xx / 240xx ========== */
@@ -341,7 +341,7 @@ function nkia(ctx,opt,kind){
 /* ========== Kombine iğneli: NKX (iğne + eksenel bilya, kapaklı Z) / NX (kapaksız) / NKXR (iğne + eksenel silindirik makara) ========== */
 function grooveV(bx,rc,rg,xf,toRight){var dx=Math.abs(xf-bx);if(dx>=rg)return [];var t0=Math.acos(dx/rg),o=[],i,N=10;for(i=0;i<=N;i++){var t=-t0+2*t0*i/N;o.push([toRight?bx+rg*Math.cos(t):bx-rg*Math.cos(t),rc+rg*Math.sin(t)])}return o}
 function nkx(ctx,opt,kind){
- var v=basic(ctx);if(!v)return null;
+ var v=basic(ctx,true);if(!v)return null;
  var k2=1.24,L=layout(v.D*k2,v.B,2,80),S=mk(opt,L.H,L.kf),s=L.s,cy=L.cy,R=v.D/2*s,r=v.d/2*s,w=L.w,T=R-r,X=sec(S,L.sx,cy),sx=L.sx,c=1;
  var R2=R*k2,to=Math.max(1.8,T*0.3),ro=R-to,dw=ro-r,cov=kind!='nx'||/\bZ\b/.test(up(ctx.title)+' '+model(ctx)),rol=kind=='nkxr';
  var ax=Math.min(w*0.44,Math.max(w*0.3,(R2-r)*0.62)),ts=cov?Math.max(0.9,Math.min(1.4,ax*0.08)):0;
