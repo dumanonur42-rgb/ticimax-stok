@@ -15,6 +15,7 @@ function dims(ctx){
  m=tx.match(/(?:rulman[ıi]?\s+)(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)(?!\s*[x×\d\/])/i);
  if(m){var bb2=vals(m[2]);o.D=num(m[1]);o.B=Math.max.apply(null,bb2);if(bb2.length>1)o.B1=Math.min.apply(null,bb2);return o}
  (ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){var l=nz(s.l),v=String(s.v).replace(' mm','').replace(' MM','');
+  if(/OLCU/.test(l)&&!o.D){var om=v.replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)\s*[x×]\s*(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)/);if(om){o.d=num(om[1]);var q0=vals(om[2]),q00=vals(om[3]);o.D=Math.max.apply(null,q0);if(q0.length>1)o.D1=Math.min.apply(null,q0);o.B=Math.max.apply(null,q00);if(q00.length>1)o.B1=Math.min.apply(null,q00)}}
   if(/DIS CAP/.test(l)&&!o.D){var q=vals(v);o.D=Math.max.apply(null,q);if(q.length>1)o.D1=Math.min.apply(null,q)}
   if(/GENISLIK/.test(l)&&!o.B){var q2=vals(v);o.B=Math.max.apply(null,q2);if(q2.length>1)o.B1=Math.min.apply(null,q2)}
   if(/IC CAP/.test(l)&&!o.d)o.d=num(v)});

@@ -7999,6 +7999,14 @@
   "src": "title",
   "srctok": "SR60R80-2"
  },
+ "/sr67b54-1-wanda-forklift-rulmani-82444": {
+  "B": 67.0,
+  "D": 54.0,
+  "exact": 1,
+  "model": "SR67B54-1",
+  "shape": "srasm",
+  "src": "model-nomenclature"
+ },
  "/sr68n42-2-wanda-forklift-rulmani-82445": {
   "B": 68.0,
   "C": 34.0,

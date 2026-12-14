@@ -108,6 +108,15 @@
   "srctok": "CRA123-11P",
   "srcurl": "https://www.wandabearing.com/index.php?m=content&c=index&a=show&catid=15&id=18"
  },
+ "/cra123-43pw001-wanda-forklift-kombine-makara-rulmani-81722": {
+  "B": 37.0,
+  "D": 123.0,
+  "d": 71.0,
+  "exact": 1,
+  "model": "CRA123-43PW.00.1",
+  "shape": "craStd",
+  "src": "crossbrand-exact-code"
+ },
  "/cra1278-2w-wanda-forklift-kombine-makara-rulmani-81723": {
   "A": 5.0,
   "B": 37.0,
