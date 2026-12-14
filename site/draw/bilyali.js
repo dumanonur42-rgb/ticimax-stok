@@ -7,7 +7,7 @@ function NUM(v){var m=String(v).replace(/,/g,'.').match(/\d+(?:\.\d+)?/);return 
 function f(n){return String(Math.round(n*100)/100).replace('.',',')}
 function fx(n){return Math.round(n*10)/10}
 
-var PDG=/^(6[0-4]\d\d|6[0-4]\d\d\d|16\d\d\d|6[0-9]\d|6[0-4]\/\d+(\.\d+)?|61[89]\d\d|6[789]\d\d|MR\d{2,4}|R\d{1,2}|TMB\d{3})$/,PFL=/^(F|MF|FR|F6\d|F6[0-9]\d|F6[789]\d\d)\d*$/,PSA=/^(1[0-4]\d\d|2[23]\d\d|1[0-3]\d|1[0-3]\d\d\d)K?$/,PAC=/^(7[0-3]\d\d)(B|BE|AC|C|A)?\w*$/,PA2=/^(3[23]\d\d)(A|B)?\w*$/,PDR=/^(4[23]\d\d)(A|B)?\w*$/;
+var PDG=/^(6[0-4]\d\d|6[0-4]\d\d\d|16\d\d\d|6[0-9]\d|6[0-4]\/\d+(\.\d+)?|61[89]\d\d|6[789]\d\d|MR\d{2,4}|R\d{1,2}|TMB\d{3})(?:\/\d+(?:\.\d+)?[A-Z0-9]*)?$/,PFL=/^(F|MF|FR|F6\d|F6[0-9]\d|F6[789]\d\d)\d*$/,PSA=/^(1[0-4]\d\d|2[23]\d\d|1[0-3]\d|1[0-3]\d\d\d)K?$/,PAC=/^(7[0-3]\d\d)(B|BE|AC|C|A)?\w*$/,PA2=/^(3[23]\d\d)(A|B)?\w*$/,PDR=/^(4[23]\d\d)(A|B)?\w*$/;
 function toks(ctx){var a=[];(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(/^(rulman kodu|model|kod)/.test(nz(s.l)))a.push(s.v)});a.push(ctx.title||'');
  var t=[];a.forEach(function(x){String(x).toUpperCase().replace(/[İ]/g,'I').split(/[^A-Z0-9\/.]+/).forEach(function(y){y=y.replace(/^[.\/]+|[.\/]+$/g,'');if(y)t.push(y)})});return t}
 function first(tk,re){for(var i=0;i<tk.length;i++)if(re.test(tk[i]))return tk[i];return null}
@@ -20,6 +20,8 @@ function sub(ctx){var r=sub0(ctx);if(r)return r;
 function sub0(ctx){
  var cr=nz((ctx.crumbs||[]).join(' > ')),ti=nz(ctx.title),all=cr+' | '+ti,tk=toks(ctx);
  if(!/rulman/.test(all))return null;
+ // /16, /22, /26 gibi özel delikli 62/63 serileri sabit bilyalıdır; yanlış kategorilenen kayıtlar bile böyle çizilir
+ if(first(tk,/^6[0-4]0\d\/\d/))return 'sabit';
  if(/eksenel|konik|igneli|makarali|yatak|lineer|tek yonlu|kombine|mafsal|rotil|manson|kece|segman|burc|zincir|disli|gres|kovan|\bpul\b|somun|cektirme|silindirik|masura|kafes rulman/.test(all))return null;
  if(/bilyali/.test(cr)){
   if(/oynak/.test(cr))return 'oynak';
@@ -49,7 +51,7 @@ function dims(ctx){
   else if(/^flans/.test(l)&&/cap/.test(l))put('Df',NUM(v));
   else if(/^flans/.test(l)&&/(kalinl|genisl)/.test(l))put('C',NUM(v));
   else if(/^olcu/.test(l)){var m=v.replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);
-   if(m&&(/ic.*dis.*(en|genislik)|dxdxb|^olcu$/.test(l.replace(/\s/g,'')))){var a=+m[1],b=+m[2],c=+m[3];if(a<b&&c<b){put('d',a);put('D',b);put('B',c)}}}
+   if(m&&(/ic.*dis.*(en|genislik)|dxdxb|^olcu(ler)?(bilgisi)?$/.test(l.replace(/\s/g,'')))){var a=+m[1],b=+m[2],c=+m[3];if(a<b&&c<b){put('d',a);put('D',b);put('B',c)}}}
  });
  var dt=ctx.data||null;if(dt)for(var k in CL)if(dt[k]>0){if(dt.force)o[k]=+dt[k];else put(k,+dt[k])}
  if(dt&&dt.force)bad=false;
@@ -57,7 +59,7 @@ function dims(ctx){
 }
 function cover(ctx){
  // kapak/keçe bilgisi sadece rulman kodunun kendisinden ve ürün özelliklerinden okunur (başlıktaki model adları karışmasın)
- var kod='';(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(!kod&&/^rulman kodu/.test(nz(s.l)))kod=s.v});
+ var kod='';(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(!kod&&/^(rulman kodu|urun kodu|model|kod)/.test(nz(s.l)))kod=s.v});
  var ti=String(ctx.title||'').toUpperCase().replace(/İ/g,'I'),m=null;
  if(!kod){var tk=toks(ctx),k0=first(tk,PDG)||first(tk,PFL)||first(tk,PSA)||first(tk,PAC)||first(tk,PA2)||first(tk,PDR);
   if(k0){var i=ti.indexOf(k0);kod=i>=0?ti.slice(i).replace(/\b(ORS|SKF|FAG|NSK|NTN|KOYO|NMB|YMN|TIMKEN|INA|ZKL|FBJ|URB|SNR|NACHI|ASAHI|RUL|EKONOMIK|MODEL|RULMAN\w*|MINYATUR|FLANSLI|SABIT|BILYALI|OYNAK|ACISAL|TEMASLI|CIFT|SIRALI|MOTOR|TEKER|ON|ARKA)\b.*$/,''):k0}}
