@@ -1,0 +1,323 @@
+{
+ "/tm001-emes-teker-tamir-takimi-56191": {
+  "tm": {
+   "Kod": "TM001",
+   "Boru": "Ø12 × 1,5 × 36 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 50 mm"
+  }
+ },
+ "/tm002-emes-teker-tamir-takimi-56192": {
+  "tm": {
+   "Kod": "TM002",
+   "Boru": "Ø15 × 2 × 45 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 60 mm"
+  }
+ },
+ "/tm003-emes-teker-tamir-takimi-56193": {
+  "tm": {
+   "Kod": "TM003",
+   "Boru": "Ø10 × 1,2 × 28 mm",
+   "Somun": "M6",
+   "Civata": "M6 × 40 mm"
+  }
+ },
+ "/tm004-emes-teker-tamir-takimi-56194": {
+  "tm": {
+   "Kod": "TM004",
+   "Somun": "M8",
+   "Civata": "M8 × 50 mm"
+  }
+ },
+ "/tm005-emes-teker-tamir-takimi-56195": {
+  "tm": {
+   "Kod": "TM005",
+   "Boru": "Ø12 × 1,5 × 29 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 45 mm"
+  }
+ },
+ "/tm006-emes-teker-tamir-takimi-56196": {
+  "tm": {
+   "Kod": "TM006",
+   "Boru": "Ø20 × 3,5 × 51,8 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 70 mm",
+   "Boru Malzemesi": "Plastik"
+  }
+ },
+ "/tm007-emes-teker-tamir-takimi-56197": {
+  "tm": {
+   "Kod": "TM007",
+   "Boru": "Ø12 × 1,5 × 41,5 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 60 mm"
+  }
+ },
+ "/tm008-emes-teker-tamir-takimi-56198": {
+  "tm": {
+   "Kod": "TM008",
+   "Boru": "Ø20 × 3,5 × 62 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 80 mm",
+   "Boru Malzemesi": "Plastik"
+  }
+ },
+ "/tm011-emes-teker-tamir-takimi-56201": {
+  "tm": {
+   "Kod": "TM011",
+   "Boru": "Ø15 × 2 × 51 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 70 mm"
+  }
+ },
+ "/tm013-emes-teker-tamir-takimi-56203": {
+  "tm": {
+   "Kod": "TM013",
+   "Boru": "Ø20 × 2 × 51 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 75 mm"
+  }
+ },
+ "/tm014-emes-teker-tamir-takimi-56204": {
+  "tm": {
+   "Kod": "TM014",
+   "Boru": "Ø15 × 1,2 × 52 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 75 mm"
+  }
+ },
+ "/tm015-emes-teker-tamir-takimi-56205": {
+  "tm": {
+   "Kod": "TM015",
+   "Boru": "Ø12 × 1,5 × 36 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 50 mm",
+   "Malzeme": "İnox"
+  }
+ },
+ "/tm016-emes-teker-tamir-takimi-56206": {
+  "tm": {
+   "Kod": "TM016",
+   "Boru": "Ø12 × 1,5 × 29 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 40 mm"
+  }
+ },
+ "/tm017-emes-teker-tamir-takimi-56207": {
+  "tm": {
+   "Kod": "TM017",
+   "Boru/Uyum": "ED 125X40/150X45 FAT.TEK.MON.BOR.",
+   "Somun": "M12",
+   "Civata": "M12 × 75 mm"
+  }
+ },
+ "/tm018-emes-teker-tamir-takimi-56208": {
+  "tm": {
+   "Kod": "TM018",
+   "Boru": "Ø15 × 2 × 51 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 70 mm"
+  }
+ },
+ "/tm019-emes-teker-tamir-takimi-56209": {
+  "tm": {
+   "Kod": "TM019",
+   "Boru": "Ø15 × 1,2 × 52 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 70 mm"
+  }
+ },
+ "/tm020-emes-teker-tamir-takimi-56210": {
+  "tm": {
+   "Kod": "TM020",
+   "Boru": "Ø15 × 1,2 × 50 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 70 mm"
+  }
+ },
+ "/tm021-emes-teker-tamir-takimi-56211": {
+  "tm": {
+   "Kod": "TM021",
+   "Boru": "Ø20 × 2 × 61 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 85 mm"
+  }
+ },
+ "/tm022-emes-teker-tamir-takimi-56212": {
+  "tm": {
+   "Kod": "TM022",
+   "Somun": "M8",
+   "Civata": "M8 × 55 mm"
+  }
+ },
+ "/tm023-emes-teker-tamir-takimi-56213": {
+  "tm": {
+   "Kod": "TM023",
+   "Boru": "Ø15 × 1,2 × 52 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 75 mm"
+  }
+ },
+ "/tm024-emes-teker-tamir-takimi-56214": {
+  "tm": {
+   "Kod": "TM024",
+   "Boru/Uyum": "ED 100X35 FAT.TEK.MON.BOR.",
+   "Somun": "M10",
+   "Civata": "M10 × 70 mm"
+  }
+ },
+ "/tm025-emes-teker-tamir-takimi-56215": {
+  "tm": {
+   "Kod": "TM025",
+   "Boru": "Ø10 × 1 × 30,5 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 45 mm"
+  }
+ },
+ "/tm026-emes-teker-tamir-takimi-56216": {
+  "tm": {
+   "Kod": "TM026",
+   "Boru/Uyum": "ED 80X30 FAT.TEK.MON.BOR.",
+   "Somun": "M8",
+   "Civata": "M8 × 60 mm"
+  }
+ },
+ "/tm029-emes-teker-tamir-takimi-56219": {
+  "tm": {
+   "Kod": "TM029",
+   "Boru": "Ø8 × 0,8 × 23,5 mm",
+   "Somun": "M6",
+   "Civata": "M6 × 35 mm"
+  }
+ },
+ "/tm031-emes-teker-tamir-takimi-56221": {
+  "tm": {
+   "Kod": "TM031",
+   "Boru": "Ø15 × 1,2 × 52 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 70 mm"
+  }
+ },
+ "/tm032-emes-teker-tamir-takimi-56222": {
+  "tm": {
+   "Kod": "TM032",
+   "Boru": "Ø12 × 1,5 × 41 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 55 mm"
+  }
+ },
+ "/tm035-emes-teker-tamir-takimi-56225": {
+  "tm": {
+   "Kod": "TM035",
+   "Boru/Uyum": "ED 200X50 FAT.TEK.MON.BOR.",
+   "Somun": "M12",
+   "Civata": "M12 × 85 mm"
+  }
+ },
+ "/tm037-emes-teker-tamir-takimi-56227": {
+  "tm": {
+   "Kod": "TM037",
+   "Boru": "Ø15 × 2 × 51 mm",
+   "Somun": "M10",
+   "Civata": "M10 × 70 mm"
+  }
+ },
+ "/tm040-emes-teker-tamir-takimi-56230": {
+  "tm": {
+   "Kod": "TM040",
+   "Boru": "Ø12 × 1,5 × 41,5 mm",
+   "Somun": "M8",
+   "Civata": "M8 × 60 mm"
+  }
+ },
+ "/tm042-emes-teker-tamir-takimi-56231": {
+  "tm": {
+   "Kod": "TM042",
+   "Boru": "Ø8 × 0,8 × 28,5 mm",
+   "Somun": "M6",
+   "Civata": "M6 × 40 mm"
+  }
+ },
+ "/tm047-emes-teker-tamir-takimi-56236": {
+  "tm": {
+   "Kod": "TM047",
+   "Boru": "Ø20 × 2 × 61 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 80 mm"
+  }
+ },
+ "/tm051-emes-teker-tamir-takimi-56240": {
+  "tm": {
+   "Kod": "TM051",
+   "Boru/Uyum": "ED 125-150 (ABP) FAT.TEK.MON.BOR.(6204-Ø20)",
+   "Somun": "M12",
+   "Civata": "M12 × 75 mm"
+  }
+ },
+ "/tm052-emes-teker-tamir-takimi-56241": {
+  "tm": {
+   "Kod": "TM052",
+   "Boru/Uyum": "ED / EA 200 (ABP/ZBZ/ZBP)(6204-Ø20)",
+   "Somun": "M12",
+   "Civata": "M12 × 85 mm"
+  }
+ },
+ "/tm059-emes-teker-tamir-takimi-56248": {
+  "tm": {
+   "Kod": "TM059",
+   "Boru": "Ø20 × 2 × 81,8 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 100 mm"
+  }
+ },
+ "/tm065-emes-teker-tamir-takimi-56254": {
+  "tm": {
+   "Kod": "TM065",
+   "Boru": "Ø20 × 2 × 67,5 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 90 mm"
+  }
+ },
+ "/tm081-emes-teker-tamir-takimi-56270": {
+  "tm": {
+   "Kod": "TM081",
+   "Boru": "Ø20 × 2 × 72,15 mm",
+   "Somun": "M12",
+   "Civata": "M12 × 90 mm"
+  }
+ },
+ "/tm088-emes-teker-tamir-takimi-56277": {
+  "tm": {
+   "Kod": "TM088",
+   "Boru/Uyum": "EH 200X60-220X60 FAT.TEK.MON.BOR.",
+   "Somun": "M16",
+   "Civata": "M16 × 110 mm"
+  }
+ },
+ "/tm089-emes-teker-tamir-takimi-56278": {
+  "tm": {
+   "Kod": "TM089",
+   "Boru/Uyum": "EV/EJ 150X50(VBP-VBV)FAT.TEK.MON.BOR.(6204-Ø20)",
+   "Somun": "M12",
+   "Civata": "M12 × 100 mm"
+  }
+ },
+ "/tm095-emes-teker-tamir-takimi-56283": {
+  "tm": {
+   "Kod": "TM095",
+   "Boru/Uyum": "EV 250X70/300X70 (VBP) FAT.TEK.MON.BOR.(6206-Ø30)",
+   "Somun": "M16",
+   "Civata": "M16 × 120 mm"
+  }
+ },
+ "/tm108-emes-teker-tamir-takimi-56296": {
+  "tm": {
+   "Kod": "TM108",
+   "Boru/Uyum": "EH 170X50 FAT.TEK.MON.BOR.",
+   "Somun": "M12",
+   "Civata": "M12 × 100 mm"
+  }
+ }
+}
