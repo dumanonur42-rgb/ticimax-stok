@@ -18,7 +18,7 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  if(c0=='matkap ve freze')return /matkap uclari|frezeler/.test(c1)?'takim':null;
  if(c0=='pnomatik')return c1=='pnomatik silindirler'?(/cift milli|yatakli|kayar tablali/.test(ti)?null:'silindir'):c1=='pnomatik hortumlar'?'hortum':null;
  if(c1=='makine ayaklari')return /burc|rotil|pabuc|takoz/.test(ti)?null:'ayak';
- if(c0=='rulman'&&/(gergi|adaptor|cektirme) mansonu/.test(ti))return 'manson';
+ if(c0=='rulman'&&/(gergi|adaptor|cektirme|rulman) mansonu/.test(ti))return 'manson';
  if((c1=='kafes ve burclar'||/kaymali burclar/.test(c1))&&/flansli burc/.test(ti))return 'fburc';
  if(/^rhp /.test(ti)&&/yatakli rulman inserti/.test(ti))return 'insert';
  if(/^(ina|fag) /.test(ti)&&/yatak rulmani/.test(ti)&&(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği/.test(x.l)}))return 'insert';

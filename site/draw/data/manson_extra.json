@@ -1,0 +1,687 @@
+{
+ "/ah24172-sh-fag-cektirme-mansonu-84817": {
+  "B": 269.0,
+  "d": 340.0,
+  "force": true
+ },
+ "/ahx2240-bms-cektirme-mansonu-ah-manson-90714": {
+  "B": 118.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx2244-bms-cektirme-mansonu-ah-manson-90715": {
+  "B": 130.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/ahx2308-bms-cektirme-mansonu-ah-manson-90716": {
+  "B": 40.0,
+  "d": 35.0,
+  "force": true
+ },
+ "/ahx2309-bms-cektirme-mansonu-ah-manson-90717": {
+  "B": 44.0,
+  "d": 40.0,
+  "force": true
+ },
+ "/ahx2313-bms-cektirme-mansonu-ah-manson-90721": {
+  "B": 61.0,
+  "d": 60.0,
+  "force": true
+ },
+ "/ahx2332-bms-cektirme-mansonu-ah-manson-90734": {
+  "B": 140.0,
+  "d": 150.0,
+  "force": true
+ },
+ "/ahx2334-bms-cektirme-mansonu-ah-manson-90735": {
+  "B": 146.0,
+  "d": 160.0,
+  "force": true
+ },
+ "/ahx2336-bms-cektirme-mansonu-ah-manson-90736": {
+  "B": 154.0,
+  "d": 170.0,
+  "force": true
+ },
+ "/ahx2338-bms-cektirme-mansonu-ah-manson-90737": {
+  "B": 160.0,
+  "d": 180.0,
+  "force": true
+ },
+ "/ahx2340-bms-cektirme-mansonu-ah-manson-90738": {
+  "B": 170.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx2344-bms-cektirme-mansonu-ah-manson-90739": {
+  "B": 181.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/ahx2348-bms-cektirme-mansonu-ah-manson-90740": {
+  "B": 189.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/ahx2352-bms-cektirme-mansonu-ah-manson-90741": {
+  "B": 205.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/ahx2356-bms-cektirme-mansonu-ah-manson-90742": {
+  "B": 212.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/ahx24020-bms-cektirme-mansonu-ah-manson-90743": {
+  "B": 62.0,
+  "d": 95.0,
+  "force": true
+ },
+ "/ahx24022-bms-cektirme-mansonu-ah-manson-90744": {
+  "B": 73.0,
+  "d": 105.0,
+  "force": true
+ },
+ "/ahx24024-bms-cektirme-mansonu-ah-manson-90745": {
+  "B": 73.0,
+  "d": 115.0,
+  "force": true
+ },
+ "/ahx24026-bms-cektirme-mansonu-ah-manson-90746": {
+  "B": 83.0,
+  "d": 125.0,
+  "force": true
+ },
+ "/ahx24028-bms-cektirme-mansonu-ah-manson-90747": {
+  "B": 83.0,
+  "d": 135.0,
+  "force": true
+ },
+ "/ahx24030-bms-cektirme-mansonu-ah-manson-90748": {
+  "B": 90.0,
+  "d": 145.0,
+  "force": true
+ },
+ "/ahx24032-bms-cektirme-mansonu-ah-manson-90749": {
+  "B": 95.0,
+  "d": 150.0,
+  "force": true
+ },
+ "/ahx24034-bms-cektirme-mansonu-ah-manson-90750": {
+  "B": 106.0,
+  "d": 160.0,
+  "force": true
+ },
+ "/ahx24036-bms-cektirme-mansonu-ah-manson-90751": {
+  "B": 116.0,
+  "d": 170.0,
+  "force": true
+ },
+ "/ahx24038-bms-cektirme-mansonu-ah-manson-90752": {
+  "B": 118.0,
+  "d": 180.0,
+  "force": true
+ },
+ "/ahx24040-bms-cektirme-mansonu-ah-manson-90753": {
+  "B": 127.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx24044-bms-cektirme-mansonu-ah-manson-90754": {
+  "B": 138.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/ahx24048-bms-cektirme-mansonu-ah-manson-90755": {
+  "B": 138.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/ahx24052-bms-cektirme-mansonu-ah-manson-90756": {
+  "B": 162.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/ahx24056-bms-cektirme-mansonu-ah-manson-90757": {
+  "B": 162.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/ahx24060-bms-cektirme-mansonu-ah-manson-90758": {
+  "B": 184.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/ahx24064-bms-cektirme-mansonu-ah-manson-90759": {
+  "B": 184.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/ahx24068-bms-cektirme-mansonu-ah-manson-90760": {
+  "B": 206.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/ahx24122-bms-cektirme-mansonu-ah-manson-90761": {
+  "B": 82.0,
+  "d": 105.0,
+  "force": true
+ },
+ "/ahx24124-bms-cektirme-mansonu-ah-manson-90762": {
+  "B": 93.0,
+  "d": 115.0,
+  "force": true
+ },
+ "/ahx24126-bms-cektirme-mansonu-ah-manson-90763": {
+  "B": 94.0,
+  "d": 125.0,
+  "force": true
+ },
+ "/ahx24128-bms-cektirme-mansonu-ah-manson-90764": {
+  "B": 99.0,
+  "d": 135.0,
+  "force": true
+ },
+ "/ahx24130-bms-cektirme-mansonu-ah-manson-90765": {
+  "B": 115.0,
+  "d": 145.0,
+  "force": true
+ },
+ "/ahx24132-bms-cektirme-mansonu-ah-manson-90766": {
+  "B": 124.0,
+  "d": 150.0,
+  "force": true
+ },
+ "/ahx24134-bms-cektirme-mansonu-ah-manson-90767": {
+  "B": 125.0,
+  "d": 160.0,
+  "force": true
+ },
+ "/ahx24136-bms-cektirme-mansonu-ah-manson-90768": {
+  "B": 134.0,
+  "d": 170.0,
+  "force": true
+ },
+ "/ahx24138-bms-cektirme-mansonu-ah-manson-90769": {
+  "B": 146.0,
+  "d": 180.0,
+  "force": true
+ },
+ "/ahx24140-bms-cektirme-mansonu-ah-manson-90770": {
+  "B": 158.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx24144-bms-cektirme-mansonu-ah-manson-90771": {
+  "B": 170.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/ahx24148-bms-cektirme-mansonu-ah-manson-90772": {
+  "B": 180.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/ahx24152-bms-cektirme-mansonu-ah-manson-90773": {
+  "B": 202.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/ahx24156-bms-cektirme-mansonu-ah-manson-90774": {
+  "B": 202.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/ahx24160-bms-cektirme-mansonu-ah-manson-90775": {
+  "B": 224.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/ahx24164-bms-cektirme-mansonu-ah-manson-90776": {
+  "B": 242.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/ahx24168-bms-cektirme-mansonu-ah-manson-90777": {
+  "B": 269.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/ahx24172-bms-cektirme-mansonu-ah-manson-90778": {
+  "B": 269.0,
+  "d": 340.0,
+  "force": true
+ },
+ "/ahx3032-bms-cektirme-mansonu-ah-manson-90785": {
+  "B": 77.0,
+  "d": 150.0,
+  "force": true
+ },
+ "/ahx3034-bms-cektirme-mansonu-ah-manson-90786": {
+  "B": 85.0,
+  "d": 160.0,
+  "force": true
+ },
+ "/ahx3036-bms-cektirme-mansonu-ah-manson-90787": {
+  "B": 92.0,
+  "d": 170.0,
+  "force": true
+ },
+ "/ahx3038-bms-cektirme-mansonu-ah-manson-90788": {
+  "B": 96.0,
+  "d": 180.0,
+  "force": true
+ },
+ "/ahx3040-bms-cektirme-mansonu-ah-manson-90789": {
+  "B": 102.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx3044-bms-cektirme-mansonu-ah-manson-90790": {
+  "B": 111.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/ahx3048-bms-cektirme-mansonu-ah-manson-90791": {
+  "B": 116.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/ahx3052-bms-cektirme-mansonu-ah-manson-90792": {
+  "B": 128.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/ahx3056-bms-cektirme-mansonu-ah-manson-90793": {
+  "B": 131.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/ahx3060-bms-cektirme-mansonu-ah-manson-90794": {
+  "B": 145.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/ahx3064-bms-cektirme-mansonu-ah-manson-90795": {
+  "B": 149.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/ahx3068-bms-cektirme-mansonu-ah-manson-90796": {
+  "B": 162.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/ahx308-bms-cektirme-mansonu-ah-manson-90797": {
+  "B": 29.0,
+  "d": 35.0,
+  "force": true
+ },
+ "/ahx309-bms-cektirme-mansonu-ah-manson-90798": {
+  "B": 31.0,
+  "d": 40.0,
+  "force": true
+ },
+ "/ahx313-bms-cektirme-mansonu-ah-manson-90807": {
+  "B": 42.0,
+  "d": 60.0,
+  "force": true
+ },
+ "/ahx3132-bms-cektirme-mansonu-ah-manson-90809": {
+  "B": 103.0,
+  "d": 150.0,
+  "force": true
+ },
+ "/ahx3134-bms-cektirme-mansonu-ah-manson-90810": {
+  "B": 104.0,
+  "d": 160.0,
+  "force": true
+ },
+ "/ahx3136-bms-cektirme-mansonu-ah-manson-90811": {
+  "B": 116.0,
+  "d": 170.0,
+  "force": true
+ },
+ "/ahx3138-bms-cektirme-mansonu-ah-manson-90812": {
+  "B": 125.0,
+  "d": 180.0,
+  "force": true
+ },
+ "/ahx314-bms-cektirme-mansonu-ah-manson-90813": {
+  "B": 43.0,
+  "d": 65.0,
+  "force": true
+ },
+ "/ahx3140-bms-cektirme-mansonu-ah-manson-90814": {
+  "B": 134.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx3144-bms-cektirme-mansonu-ah-manson-90815": {
+  "B": 145.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/ahx3148-bms-cektirme-mansonu-ah-manson-90816": {
+  "B": 154.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/ahx315-bms-cektirme-mansonu-ah-manson-90817": {
+  "B": 45.0,
+  "d": 70.0,
+  "force": true
+ },
+ "/ahx3152-bms-cektirme-mansonu-ah-manson-90818": {
+  "B": 172.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/ahx3156-bms-cektirme-mansonu-ah-manson-90819": {
+  "B": 175.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/ahx316-bms-cektirme-mansonu-ah-manson-90820": {
+  "B": 48.0,
+  "d": 75.0,
+  "force": true
+ },
+ "/ahx3160-bms-cektirme-mansonu-ah-manson-90821": {
+  "B": 192.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/ahx3164-bms-cektirme-mansonu-ah-manson-90822": {
+  "B": 209.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/ahx3168-bms-cektirme-mansonu-ah-manson-90823": {
+  "B": 225.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/ahx3172-bms-cektirme-mansonu-ah-manson-90825": {
+  "B": 229.0,
+  "d": 340.0,
+  "force": true
+ },
+ "/ahx3176-bms-cektirme-mansonu-ah-manson-90826": {
+  "B": 232.0,
+  "d": 360.0,
+  "force": true
+ },
+ "/ahx3222-bms-cektirme-mansonu-ah-manson-90833": {
+  "B": 82.0,
+  "d": 105.0,
+  "force": true
+ },
+ "/ahx3224-bms-cektirme-mansonu-ah-manson-90834": {
+  "B": 90.0,
+  "d": 115.0,
+  "force": true
+ },
+ "/ahx3232-bms-cektirme-mansonu-ah-manson-90838": {
+  "B": 124.0,
+  "d": 150.0,
+  "force": true
+ },
+ "/ahx3234-bms-cektirme-mansonu-ah-manson-90839": {
+  "B": 134.0,
+  "d": 160.0,
+  "force": true
+ },
+ "/ahx3236-bms-cektirme-mansonu-ah-manson-90840": {
+  "B": 140.0,
+  "d": 170.0,
+  "force": true
+ },
+ "/ahx3238-bms-cektirme-mansonu-ah-manson-90841": {
+  "B": 145.0,
+  "d": 180.0,
+  "force": true
+ },
+ "/ahx3240-bms-cektirme-mansonu-ah-manson-90842": {
+  "B": 153.0,
+  "d": 190.0,
+  "force": true
+ },
+ "/ahx3244-bms-cektirme-mansonu-ah-manson-90843": {
+  "B": 181,
+  "d": 200,
+  "force": true
+ },
+ "/ahx3248-bms-cektirme-mansonu-ah-manson-90844": {
+  "B": 189,
+  "d": 220,
+  "force": true
+ },
+ "/ahx3252-bms-cektirme-mansonu-ah-manson-90845": {
+  "B": 205,
+  "d": 240,
+  "force": true
+ },
+ "/ahx3256-bms-cektirme-mansonu-ah-manson-90846": {
+  "B": 212,
+  "d": 260,
+  "force": true
+ },
+ "/ahx3260-bms-cektirme-mansonu-ah-manson-90847": {
+  "B": 228.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/ahx3952-bms-cektirme-mansonu-ah-manson-90849": {
+  "B": 94,
+  "d": 240,
+  "force": true
+ },
+ "/aoh24156-252-bms-hidrolik-cektirme-mansonu-aoh-manson-90875": {
+  "B": 202.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/aoh24156-258-bms-hidrolik-cektirme-mansonu-aoh-manson-90876": {
+  "B": 202.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/aoh24156-bms-hidrolik-cektirme-mansonu-aoh-manson-90874": {
+  "B": 202.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/aoh24160-bms-hidrolik-cektirme-mansonu-aoh-manson-90877": {
+  "B": 224.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/aoh24172-bms-hidrolik-cektirme-mansonu-aoh-manson-91343": {
+  "B": 269.0,
+  "d": 340.0,
+  "force": true
+ },
+ "/aoh3044-bms-hidrolik-cektirme-mansonu-aoh-manson-90878": {
+  "B": 111.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/aoh3048-bms-hidrolik-cektirme-mansonu-aoh-manson-90879": {
+  "B": 116.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/aoh3052-bms-hidrolik-cektirme-mansonu-aoh-manson-90880": {
+  "B": 128.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/aoh3060-bms-hidrolik-cektirme-mansonu-aoh-manson-90881": {
+  "B": 145.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/aoh3064-bms-hidrolik-cektirme-mansonu-aoh-manson-90882": {
+  "B": 149.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/aoh3144-bms-hidrolik-cektirme-mansonu-aoh-manson-90883": {
+  "B": 145.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/aoh3148-bms-hidrolik-cektirme-mansonu-aoh-manson-90884": {
+  "B": 154.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/aoh3160-bms-hidrolik-cektirme-mansonu-aoh-manson-91344": {
+  "B": 192.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/aoh3160g-bms-hidrolik-cektirme-mansonu-aoh-manson-91345": {
+  "B": 192.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/aoh3164-bms-hidrolik-cektirme-mansonu-aoh-manson-90885": {
+  "B": 209.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/aoh3168-bms-hidrolik-cektirme-mansonu-aoh-manson-90886": {
+  "B": 225.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/aoh3172-bms-hidrolik-cektirme-mansonu-aoh-manson-91346": {
+  "B": 229.0,
+  "d": 340.0,
+  "force": true
+ },
+ "/aoh3176-bms-hidrolik-cektirme-mansonu-aoh-manson-91347": {
+  "B": 232.0,
+  "d": 360.0,
+  "force": true
+ },
+ "/h2344-bms-gergi-mansonu-h-manson-91144": {
+  "B": 186.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/h2348-bms-gergi-mansonu-h-manson-91145": {
+  "B": 199.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/h2352-bms-gergi-mansonu-h-manson-91146": {
+  "B": 211.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/h2356-bms-gergi-mansonu-h-manson-91147": {
+  "B": 224.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/h2360-bms-gergi-mansonu-h-manson-91148": {
+  "B": 240,
+  "d": 280,
+  "force": true
+ },
+ "/h2364-bms-gergi-mansonu-h-manson-91149": {
+  "B": 258,
+  "d": 300,
+  "force": true
+ },
+ "/h3044-bms-gergi-mansonu-h-manson-91161": {
+  "B": 126.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/h3052-bms-gergi-mansonu-h-manson-91164": {
+  "B": 145.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/h3056-bms-gergi-mansonu-h-manson-91165": {
+  "B": 152.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/h3060-bms-gergi-mansonu-h-manson-91167": {
+  "B": 168.0,
+  "d": 280.0,
+  "force": true
+ },
+ "/h3064-bms-gergi-mansonu-h-manson-91168": {
+  "B": 171.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/h3068-bms-gergi-mansonu-h-manson-91169": {
+  "B": 187.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/h3144-bms-gergi-mansonu-h-manson-91189": {
+  "B": 161.0,
+  "d": 200.0,
+  "force": true
+ },
+ "/h3148-bms-gergi-mansonu-h-manson-91190": {
+  "B": 172.0,
+  "d": 220.0,
+  "force": true
+ },
+ "/h3152-bms-gergi-mansonu-h-manson-91192": {
+  "B": 190.0,
+  "d": 240.0,
+  "force": true
+ },
+ "/h3156-bms-gergi-mansonu-h-manson-91193": {
+  "B": 195.0,
+  "d": 260.0,
+  "force": true
+ },
+ "/h3164-bms-gergi-mansonu-h-manson-91196": {
+  "B": 226.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/h3164-fag-gergi-mansonu-85455": {
+  "B": 226.0,
+  "d": 300.0,
+  "force": true
+ },
+ "/h3168-bms-gergi-mansonu-h-manson-91197": {
+  "B": 254.0,
+  "d": 320.0,
+  "force": true
+ },
+ "/h3172-bms-gergi-mansonu-h-manson-91199": {
+  "B": 259.0,
+  "d": 340.0,
+  "force": true
+ },
+ "/h3176-bms-gergi-mansonu-h-manson-91200": {
+  "B": 264.0,
+  "d": 360.0,
+  "force": true
+ },
+ "/h3952-bms-gergi-mansonu-h-manson-91214": {
+  "B": 116,
+  "d": 240,
+  "force": true
+ },
+ "/h3956-bms-gergi-mansonu-h-manson-91215": {
+  "B": 121,
+  "d": 260,
+  "force": true
+ }
+}

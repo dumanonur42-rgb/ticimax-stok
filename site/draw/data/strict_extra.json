@@ -1,4 +1,30 @@
 {
+ "/33213jr33118jr-set-koyo-konik-makarali-rulman-78666": {
+  "force": true,
+  "s1": {
+   "D": 120,
+   "T": 41,
+   "d": 65
+  },
+  "s2": {
+   "D": 150,
+   "T": 45,
+   "d": 90
+  }
+ },
+ "/33213jrhm218248-10-koyo-konik-makarali-rulman-78667": {
+  "force": true,
+  "s1": {
+   "D": 120,
+   "T": 41,
+   "d": 65
+  },
+  "s2": {
+   "D": 146.975,
+   "T": 40,
+   "d": 89.974
+  }
+ },
  "/43bwd08-ntn-oto-teker-aks-rulmani-90460": {
   "B": 41,
   "D": 79,
