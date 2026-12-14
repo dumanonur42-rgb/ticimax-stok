@@ -10,7 +10,7 @@ function info(ctx){
  if(/rulman kilit somunu/.test(t)||/rulman somunu/.test(t))kind='somun';else if(/emniyet pulu/.test(t))kind='pul';else if(/tespit bilezigi/.test(t)||/\bfrm\d/.test(t)||/\bfe\d+\//.test(t))kind='frm';else if(/segman/.test(t))kind='seg';
  if(!kind)return null;var o={kind:kind},vals=(ctx.specs||[]).concat(ctx.onyazi||[]);
  vals.forEach(function(s){var l=nz(s.l),n=num(s.v);if(!(n>0))return;if(/dis cap/.test(l)&&!o.D)o.D=n;if(/^(genislik|kalinlik|yukseklik)/.test(l)&&!o.B)o.B=n;if(/^dis$/.test(l)&&!o.M)o.M=String(s.v).replace(/\s/g,'');if(/^d1$/.test(l)&&!o.d1)o.d1=n;if(/^d3$/.test(l)&&!o.d3)o.d3=n;if(/^b$/.test(l)&&!o.b)o.b=n});
- if(kind=='somun'){var m=String(ctx.title).match(/(?:M|Tr)(\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?)/i);if(m)o.M=(/tr/i.test(m[0])?'Tr':'M')+m[1];else{var km=String(ctx.title).match(/\bKM(\d{1,2})\b/i);if(km){var n=+km[1],dia=n?5*n+10:10,pit=n<=4?(n<=1?0.75:1):n<=10?1.5:2;if(n==2||n==3||n==4)pit=1;o.M='M'+dia+'x'+String(pit).replace('.',',')}}}
+ if(kind=='somun'){o.kmt=/\bkmt\d/.test(t);var m=String(ctx.title).match(/(?:M|Tr)(\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?)/i);if(m)o.M=(/tr/i.test(m[0])?'Tr':'M')+m[1];else{var km=String(ctx.title).match(/\bKM(\d{1,2})\b/i);if(km){var n=+km[1],dia=n?5*n+10:10,pit=n<=4?(n<=1?0.75:1):n<=10?1.5:2;if(n==2||n==3||n==4)pit=1;o.M='M'+dia+'x'+String(pit).replace('.',',')}}}
  var dd=ctx.data||{};if(dd.D>0)o.D=+dd.D;if(dd.B>0)o.B=+dd.B;if(dd.M)o.M=String(dd.M);
  if(kind=='frm'&&!(o.B>0)){var fm=String(ctx.title).match(/(?:FRM|FE)\d+(?:[.,]\d+)?\/(\d+(?:[.,]\d+)?)/i);if(fm)o.B=parseFloat(fm[1].replace(',','.'))}
  if(kind=='seg')return (o.d1>0&&o.d3>0&&o.B>0&&o.b>0)?o:null;
@@ -38,9 +38,11 @@ function draw(ctx,opt){
   return {svg:ssvg,keys:keys};
  }
  var cx=112,cy=116,R=70,ri=o.kind=='frm'?50:39,g='',keys=[];
+ if(o.kind=='somun'){var tm=String(o.M||'').match(/(?:M|Tr)(\d+(?:[.,]\d+)?)/i);if(tm)ri=Math.max(14,Math.min(R-8,R*parseFloat(tm[1].replace(',','.'))/o.D*.96))}
  g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.6"/><circle cx="'+cx+'" cy="'+cy+'" r="'+ri+'" fill="#fff" stroke="'+L+'" stroke-width="1.4"/>';
- if(o.kind=='somun'){for(var i=0;i<4;i++){var a=Math.PI/2*i+Math.PI/4,x1=cx+(R-5)*Math.cos(a),y1=cy+(R-5)*Math.sin(a),x2=cx+(ri+5)*Math.cos(a),y2=cy+(ri+5)*Math.sin(a);g+=line(x1,y1,x2,y2,'stroke="#fff" stroke-width="6"/>')+line(x1,y1,x2,y2,'stroke="'+L+'" stroke-width="1.1"/>')}
-  for(i=0;i<4;i++){g+=line(cx-ri+i*5,cy-ri,cx+ri+i*5,cy+ri,'stroke="'+L+'" stroke-width=".45" opacity=".5"/>')}}
+ if(o.kind=='somun'){if(o.kmt){for(var si=0;si<3;si++){var aa=Math.PI/2+si*2*Math.PI/3,qx=cx+(R-13)*Math.cos(aa),qy=cy+(R-13)*Math.sin(aa);g+='<circle cx="'+r(qx)+'" cy="'+r(qy)+'" r="7" fill="#fff" stroke="'+L+'" stroke-width="1.2"/><circle cx="'+r(qx)+'" cy="'+r(qy)+'" r="3.2" fill="#c79b32" stroke="'+L+'" stroke-width=".7"/>'}
+   for(si=0;si<3;si++){aa=Math.PI/6+si*2*Math.PI/3;var q1=cx+(R+1)*Math.cos(aa),q2=cy+(R+1)*Math.sin(aa),q3=cx+(R-9)*Math.cos(aa),q4=cy+(R-9)*Math.sin(aa);g+=line(q1,q2,q3,q4,'stroke="#fff" stroke-width="7"/>')+line(q1,q2,q3,q4,'stroke="'+L+'" stroke-width="1"/>')}}else{for(var i=0;i<4;i++){var a=Math.PI/2*i+Math.PI/4,x1=cx+(R-5)*Math.cos(a),y1=cy+(R-5)*Math.sin(a),x2=cx+(ri+5)*Math.cos(a),y2=cy+(ri+5)*Math.sin(a);g+=line(x1,y1,x2,y2,'stroke="#fff" stroke-width="6"/>')+line(x1,y1,x2,y2,'stroke="'+L+'" stroke-width="1.1"/>')}}
+  for(i=1;i<=2;i++){g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r(Math.max(4,ri-i*4.5))+'" fill="none" stroke="'+L+'" stroke-width=".45" opacity=".45"/>'}}
  else if(o.kind=='pul'){g+='<path d="M'+r(cx+R-2)+','+r(cy-12)+'L'+r(cx+R+16)+','+r(cy-4)+'L'+r(cx+R+16)+','+r(cy+13)+'L'+r(cx+R-2)+','+r(cy+7)+'Z" fill="url(#'+id+'h)" stroke="'+L+'" stroke-width="1.3"/>'}
  else if(o.kind=='frm'){g+='<path d="M'+r(cx+R-2)+','+r(cy-7)+'L'+r(cx+R+14)+','+r(cy-9)+'L'+r(cx+R+14)+','+r(cy+9)+'L'+r(cx+R-2)+','+r(cy+7)+'Z" fill="#fff" stroke="'+L+'" stroke-width="1.2"/>'}
  g+=line(cx-R-9,cy,cx+R+22,cy,'stroke="'+L+'" stroke-width=".7" stroke-dasharray="12 3 2 3" opacity=".65"/>');
