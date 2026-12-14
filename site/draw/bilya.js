@@ -49,7 +49,7 @@ Y['bilya']={
   s+='<text x="'+FX+'" y="'+(H-5)+'" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.4" text-anchor="middle" opacity=".7" font-family="inherit">ÖN GÖRÜNÜŞ</text>';
   s+='<text x="'+SX+'" y="'+(H-5)+'" fill="'+L+'" font-size="10" font-weight="700" letter-spacing="1.4" text-anchor="middle" opacity=".7" font-family="inherit">KESİT A-A</text>';
   s+='</svg>';
-  return {svg:s,keys:[{k:'Dw',l:'Bilya Çapı (Dw)',v:f(o.Dw)+' mm'+(o.inc?' ('+o.inc+'″)':'')}]};
+  var keys=[{k:'Dw',l:'Bilya Çapı (Dw)',v:f(o.Dw)+' mm'+(o.inc?' ('+o.inc+'″)':'')}],tt=String(ctx.title||''),gm=tt.match(/\b(G\d+)\b/i),mm=tt.match(/\b(52100|100Cr6|AISI\s*1010|AISI\s*440|AISI\s*420)\b/i);if(mm)keys.push({k:'Mat',l:'Malzeme',v:mm[1].toUpperCase().replace(/\s+/g,' ')});if(gm)keys.push({k:'G',l:'Tolerans Sınıfı',v:gm[1].toUpperCase()});return {svg:s,keys:keys};
  }
 };
 })();
