@@ -11,6 +11,48 @@
   "T": 38.7,
   "d": 60.338
  },
+ "/320-28-bms-konik-makarali-rulman-91928": {
+  "B": 16,
+  "C": 12,
+  "D": 52,
+  "T": 16,
+  "d": 28
+ },
+ "/32904-nsk-konik-makarali-rulman-83211": {
+  "B": 12,
+  "C": 9,
+  "D": 37,
+  "T": 12,
+  "d": 20
+ },
+ "/32905-nsk-konik-makarali-rulman-83212": {
+  "B": 12,
+  "C": 9,
+  "D": 42,
+  "T": 12,
+  "d": 25
+ },
+ "/32915-imb-konik-makarali-rulman-83152": {
+  "B": 20,
+  "C": 16,
+  "D": 105,
+  "T": 20,
+  "d": 75
+ },
+ "/33001-2-koyo-konik-makarali-rulman-78640": {
+  "B": 12,
+  "C": 12,
+  "D": 24,
+  "T": 13,
+  "d": 10
+ },
+ "/33121-imb-konik-makarali-rulman-83163": {
+  "B": 56,
+  "C": 44,
+  "D": 175,
+  "T": 56,
+  "d": 105
+ },
  "/3994-jm511910-koyo-konik-makarali-rulman-78702": {
   "B": 30.162,
   "D": 110,

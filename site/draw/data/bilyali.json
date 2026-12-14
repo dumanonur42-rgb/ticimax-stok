@@ -1,1 +1,2652 @@
-{}
+{
+ "/2230-koyo-oynak-bilyali-rulman-86584": {
+  "B": 73,
+  "D": 270,
+  "d": 150
+ },
+ "/2305sl1c3m-ntn-oynak-bilyali-rulman-90009": {
+  "B": 24,
+  "D": 62,
+  "d": 25
+ },
+ "/2306sl1c3m-ntn-oynak-bilyali-rulman-90013": {
+  "B": 27,
+  "D": 72,
+  "d": 30
+ },
+ "/2308sl1m-ntn-oynak-bilyali-rulman-90014": {
+  "B": 33,
+  "D": 90,
+  "d": 40
+ },
+ "/2309sl1c3m-ntn-oynak-bilyali-rulman-90015": {
+  "B": 36,
+  "D": 100,
+  "d": 45
+ },
+ "/2312sl1m-ntn-oynak-bilyali-rulman-90016": {
+  "B": 46,
+  "D": 130,
+  "d": 60
+ },
+ "/6004llu-22c3-5kqq-ntn-sabit-bilyali-rulman-80716": {
+  "B": 12,
+  "D": 42,
+  "d": 22
+ },
+ "/630374-2rstnc4-art-sabit-bilyali-rulman-92605": {
+  "B": 21,
+  "D": 65,
+  "d": 30
+ },
+ "/63314zz-2as-ntn-sabit-bilyali-rulman-80822": {
+  "B": 35,
+  "D": 150,
+  "d": 70
+ },
+ "/75bar10styndblp4a-nsk-acisal-temasli-rulman-83366": {
+  "B": 36,
+  "D": 115,
+  "d": 75
+ },
+ "/75ber19stsulp3-nsk-acisal-temasli-rulman-83367": {
+  "B": 16,
+  "D": 105,
+  "d": 75
+ },
+ "/arora-beatrix-50-krank-rulmani-6204-zz-ekonomik-model-22717": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/arora-beatrix-50-sanziman-rulmani-6301-zz-ekonomik-model-22721": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-cappucino-125-krank-rulmani-6205-zz-c3-ekonomik-model-22755": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/arora-cappucino-50-new-new-s-krank-rulmani-6204-zz-ekonomik-model-22759": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/arora-cg-100-telcelik-jant-arka-teker-rulmani-6202-2rs-ekonomik-model-22729": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/arora-cg-100-telcelik-jant-arka-teker-rulmani-6302-2rs-ekonomik-model-22725": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/arora-cg-100-telcelik-jant-motor-rulmani-6202-c3-ekonomik-model-22732": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/arora-cg-100-telcelik-jant-on-teker-rulmani-6301-2rs-ekonomik-model-22736": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-cg-50-cg-50-modifiye-arka-teker-rulmani-6202-2rs-ekonomik-model-22744": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/arora-cg-50-cg-50-modifiye-arka-teker-rulmani-6302-2rs-ekonomik-model-22740": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/arora-cg-50-cg-50-modifiye-motor-rulmani-6202-c3-ekonomik-model-22747": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/arora-cg-50-cg-50-modifiye-on-teker-rulmani-6301-2rs-ekonomik-model-22751": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-max-t-max-t-new-arka-teker-rulmani-6203-2rs-ekonomik-model-22763": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/arora-max-t-max-t-new-motor-rulmani-6301-zz-ekonomik-model-22767": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-max-t-max-t-new-on-teker-rulmani-6301-2rs-ekonomik-model-22771": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-safari-125-arka-teker-rulmani-6202-2rs-ekonomik-model-22779": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/arora-safari-125-arka-teker-rulmani-6302-2rs-ekonomik-model-22775": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/arora-safari-125-motor-rulmani-6202-c3-ekonomik-model-22782": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/arora-safari-125-on-teker-rulmani-6301-2rs-ekonomik-model-22786": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-special-alfa-110-arka-teker-rulmani-6203-2rs-ekonomik-model-22790": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/arora-special-alfa-110-motor-rulmani-6301-zz-ekonomik-model-22794": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/arora-special-alfa-110-on-teker-rulmani-6301-2rs-ekonomik-model-22798": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/asya-as-100-arka-teker-rulmani-6203-2rs-ekonomik-model-22802": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/asya-as-100-motor-rulmani-6301-zz-ekonomik-model-22806": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/asya-as-100-on-teker-rulmani-6301-2rs-ekonomik-model-22810": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/asya-elegant-150-krank-rulmani-6205-zz-c3-ekonomik-model-22814": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/asya-elegant-150-sanziman-rulmani-6004-zz-c3-ekonomik-model-22818": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/asya-skyteam-serisi-cubmonkey-arka-teker-rulmani-6203-2rs-ekonomik-model-22822": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/asya-skyteam-serisi-cubmonkey-motor-rulmani-6301-zz-ekonomik-model-22826": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/asya-skyteam-serisi-cubmonkey-on-teker-rulmani-6301-2rs-ekonomik-model-22830": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/bajaj-dominar-400-arka-teker-rulmani-6202-2rs-ekonomik-model-22834": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/bajaj-dominar-400-arka-teker-rulmani-6205-2rs-ekonomik-model-22842": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/bajaj-dominar-400-arka-teker-rulmani-6302-2rs-ekonomik-model-22838": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/bajaj-dominar-400-on-teker-rulmani-6202-2rs-ekonomik-model-22846": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/bajaj-pulsar-150-arka-teker-rulmani-6202-2rs-ekonomik-model-22854": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/bajaj-pulsar-150-arka-teker-rulmani-6302-2rs-ekonomik-model-22850": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/bajaj-pulsar-150-motor-rulmani-6004-zz-c3-ekonomik-model-22858": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/bajaj-pulsar-150-on-teker-rulmani-6301-2rs-ekonomik-model-22862": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/bajaj-pulsar-180-arka-teker-rulmani-6202-2rs-ekonomik-model-22870": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/bajaj-pulsar-180-arka-teker-rulmani-6302-2rs-ekonomik-model-22866": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/bajaj-pulsar-180-motor-rulmani-6004-zz-c3-ekonomik-model-22874": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/bajaj-pulsar-180-on-teker-rulmani-6301-2rs-ekonomik-model-22878": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/bajaj-pulsar-ns200-on-teker-rulmani-6202-2rs-ekonomik-model-22882": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/bajaj-pulsar-ns200-on-teker-rulmani-6301-2rs-ekonomik-model-22886": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/benelli-trk-502-502x-motor-rulmani-6904-zz-ekonomik-model-22889": {
+  "B": 9,
+  "D": 37,
+  "d": 20
+ },
+ "/bood-b1-on-teker-rulmani-608-2rs-nmb-22483": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/bood-b1-on-teker-rulmani-608-zz-ekonomik-model-23988": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/bood-b1-on-teker-rulmani-608-zz-nmb-23987": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/bs3572lleg-gnp4a-2as-tpi-acisal-temasli-rulman-83412": {
+  "B": 15,
+  "D": 72,
+  "d": 35
+ },
+ "/bstu2068llx-gnp4u-ntn-bilyali-vida-destek-hassas-acisal-rulman-90142": {
+  "B": 28,
+  "D": 68,
+  "d": 20
+ },
+ "/bstu30100llx-gnp4u-ntn-bilyali-vida-destek-hassas-acisal-rulman-90143": {
+  "B": 38,
+  "D": 100,
+  "d": 30
+ },
+ "/bstu3080llx-gnp4u-ntn-bilyali-vida-destek-hassas-acisal-rulman-90144": {
+  "B": 28,
+  "D": 80,
+  "d": 30
+ },
+ "/bstu40115llx-gnp4u-ntn-bilyali-vida-destek-hassas-acisal-rulman-90145": {
+  "B": 38,
+  "D": 115,
+  "d": 40
+ },
+ "/cfmoto-250nk-arka-teker-rulmani-6202-2rs-ekonomik-model-22897": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/cfmoto-250nk-arka-teker-rulmani-6302-2rs-ekonomik-model-22893": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/cfmoto-250nk-on-teker-rulmani-6301-2rs-ekonomik-model-22901": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/cfmoto-250sr-arka-teker-rulmani-6202-2rs-ekonomik-model-22909": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/cfmoto-250sr-arka-teker-rulmani-6302-2rs-ekonomik-model-22905": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/cfmoto-250sr-on-teker-rulmani-6301-2rs-ekonomik-model-22913": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/citymate-cm-200-on-teker-rulmani-608-2rs-nmb-22485": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-cm-200-on-teker-rulmani-608-zz-ekonomik-model-23991": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-cm-200-on-teker-rulmani-608-zz-nmb-23990": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-plus-350-on-teker-rulmani-608-2rs-nmb-22487": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-plus-350-on-teker-rulmani-608-zz-ekonomik-model-23994": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-plus-350-on-teker-rulmani-608-zz-nmb-23993": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-pro-500-on-teker-rulmani-608-2rs-nmb-22489": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-pro-500-on-teker-rulmani-608-zz-ekonomik-model-23997": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-pro-500-on-teker-rulmani-608-zz-nmb-23996": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-x7-on-teker-rulmani-608-2rs-nmb-22491": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-x7-on-teker-rulmani-608-zz-ekonomik-model-24000": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/citymate-x7-on-teker-rulmani-608-zz-nmb-23999": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-city-on-teker-rulmani-608-2rs-nmb-22493": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-city-on-teker-rulmani-608-zz-ekonomik-model-24003": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-city-on-teker-rulmani-608-zz-nmb-24002": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-mini-on-teker-rulmani-608-2rs-nmb-22495": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-mini-on-teker-rulmani-608-zz-ekonomik-model-24006": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-mini-on-teker-rulmani-608-zz-nmb-24005": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-mini-special-delivery-on-teker-rulmani-608-2rs-nmb-22497": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-mini-special-delivery-on-teker-rulmani-608-zz-ekonomik-model-24009": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/dualtron-mini-special-delivery-on-teker-rulmani-608-zz-nmb-24008": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/ducati-lisansli-pro-i-evo-on-teker-rulmani-608-2rs-nmb-22499": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/ducati-lisansli-pro-i-evo-on-teker-rulmani-608-zz-ekonomik-model-24012": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/ducati-lisansli-pro-i-evo-on-teker-rulmani-608-zz-nmb-24011": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/ducati-lisansli-pro-iii-on-teker-rulmani-608-2rs-nmb-22501": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/ducati-lisansli-pro-iii-on-teker-rulmani-608-zz-ekonomik-model-24015": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/ducati-lisansli-pro-iii-on-teker-rulmani-608-zz-nmb-24014": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/e-twow-booster-s2es-on-teker-rulmani-608-2rs-nmb-22503": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/e-twow-booster-s2es-on-teker-rulmani-608-zz-ekonomik-model-24018": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/e-twow-booster-s2es-on-teker-rulmani-608-zz-nmb-24017": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/falcon-angel-50-krank-rulmani-6204-zz-ekonomik-model-22917": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/falcon-angel-50-sanziman-rulmani-6301-zz-ekonomik-model-22921": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-ates-110-arka-teker-rulmani-6203-2rs-ekonomik-model-22925": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/falcon-ates-110-motor-rulmani-6301-zz-ekonomik-model-22929": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-ates-110-on-teker-rulmani-6301-2rs-ekonomik-model-22933": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-legend-150-krank-rulmani-6205-zz-c3-ekonomik-model-22937": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/falcon-legend-150-sanziman-rulmani-6004-zz-c3-ekonomik-model-22941": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/falcon-quick-50-krank-rulmani-6204-zz-ekonomik-model-22945": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/falcon-quick-50-motor-rulmani-6301-zz-ekonomik-model-22949": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-quick-50-sanziman-rulmani-6301-zz-ekonomik-model-22953": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-soft-50-soft-100-arka-teker-rulmani-6203-2rs-ekonomik-model-22957": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/falcon-soft-50-soft-100-motor-rulmani-6301-zz-ekonomik-model-22961": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-soft-50-soft-100-on-teker-rulmani-6301-2rs-ekonomik-model-22965": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/falcon-wind-125-krank-rulmani-6205-zz-c3-ekonomik-model-22969": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/falcon-wind-125-sanziman-rulmani-6004-zz-c3-ekonomik-model-22973": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/fosti-ft-125-150-serisi-krank-rulmani-6205-zz-c3-ekonomik-model-22977": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/fosti-ft-125-150-serisi-sanziman-rulmani-6004-zz-c3-ekonomik-model-22981": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/frisby-fts-2000-on-teker-rulmani-608-2rs-nmb-22505": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/frisby-fts-2000-on-teker-rulmani-608-zz-ekonomik-model-24021": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/frisby-fts-2000-on-teker-rulmani-608-zz-nmb-24020": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/hero-splendor-passion-on-teker-rulmani-6301-2rs-ekonomik-model-22985": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-activa-125-on-teker-rulmani-6201-2rs-ekonomik-model-22991": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-activa-125-sanziman-rulmani-6004-zz-c3-ekonomik-model-23010": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/honda-activa-125-sanziman-rulmani-6201-c3-ekonomik-model-23003": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-activa-125-sanziman-rulmani-6202-c3-ekonomik-model-23006": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/honda-activa-125-sanziman-rulmani-6204-zz-ekonomik-model-22995": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-activa-125-sanziman-rulmani-6301-zz-ekonomik-model-22999": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-activa-125-varyator-rulmani-6902-zz-ekonomik-model-22987": {
+  "B": 7,
+  "D": 28,
+  "d": 15
+ },
+ "/honda-activa-s-125-on-teker-rulmani-6201-2rs-ekonomik-model-23016": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-activa-s-125-sanziman-rulmani-6004-zz-c3-ekonomik-model-23035": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/honda-activa-s-125-sanziman-rulmani-6201-c3-ekonomik-model-23028": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-activa-s-125-sanziman-rulmani-6202-c3-ekonomik-model-23031": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/honda-activa-s-125-sanziman-rulmani-6204-zz-ekonomik-model-23020": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-activa-s-125-sanziman-rulmani-6301-zz-ekonomik-model-23024": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-activa-s-125-varyator-rulmani-6902-zz-ekonomik-model-23012": {
+  "B": 7,
+  "D": 28,
+  "d": 15
+ },
+ "/honda-c100-biz-cub-arka-teker-rulmani-6203-2rs-ekonomik-model-23039": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/honda-c100-biz-cub-motor-rulmani-6301-zz-ekonomik-model-23043": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-c100-biz-cub-on-teker-rulmani-6301-2rs-ekonomik-model-23047": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-cb-125f-on-teker-rulmani-6301-2rs-ekonomik-model-23051": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-cbf-150-arka-teker-rulmani-6302-2rs-ekonomik-model-23055": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/honda-cbf-150-motor-rulmani-6005-zz-ekonomik-model-23059": {
+  "B": 12,
+  "D": 47,
+  "d": 25
+ },
+ "/honda-cbf-150-on-teker-rulmani-6301-2rs-ekonomik-model-23063": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-cg-125-arka-teker-rulmani-6202-2rs-ekonomik-model-23071": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/honda-cg-125-arka-teker-rulmani-6302-2rs-ekonomik-model-23067": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/honda-cg-125-motor-rulmani-6204-zz-ekonomik-model-23075": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-cg-125-on-teker-rulmani-6301-2rs-ekonomik-model-23079": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-crf-150f-motor-ici-rulmani-tmb203-620342-c3-ntn-27786": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/honda-crf-250l-arka-teker-rulmani-6303-2rs-ekonomik-model-23083": {
+  "B": 14,
+  "D": 47,
+  "d": 17
+ },
+ "/honda-crf-250l-on-teker-rulmani-6202-2rs-ekonomik-model-23087": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/honda-dio-110-on-teker-rulmani-6201-2rs-ekonomik-model-23093": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-dio-110-sanziman-rulmani-6004-zz-c3-ekonomik-model-23105": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/honda-dio-110-sanziman-rulmani-6204-zz-ekonomik-model-23097": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-dio-110-sanziman-rulmani-6301-zz-ekonomik-model-23101": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-dio-110-varyator-rulmani-6902-zz-ekonomik-model-23089": {
+  "B": 7,
+  "D": 28,
+  "d": 15
+ },
+ "/honda-forza-250-on-teker-rulmani-6301-2rs-ekonomik-model-23109": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-forza-250-sanziman-rulmani-6204-zz-ekonomik-model-23113": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-forza-250-sanziman-rulmani-6304-zz-ekonomik-model-23117": {
+  "B": 15,
+  "D": 52,
+  "d": 20
+ },
+ "/honda-nx-250-motor-ici-rulmani-tmb203-620342-c3-ntn-27788": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/honda-pcx-125-arka-teker-rulmani-6202-2rs-ekonomik-model-23121": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/honda-pcx-125-on-teker-rulmani-6201-2rs-ekonomik-model-23127": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-pcx-125-sanziman-rulmani-6201-c3-ekonomik-model-23135": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-pcx-125-sanziman-rulmani-6204-zz-ekonomik-model-23131": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-pcx-125-sanziman-rulmani-6205-zz-c3-ekonomik-model-23143": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/honda-pcx-125-sanziman-rulmani-6301-zz-ekonomik-model-23139": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-pcx-125-varyator-rulmani-6902-zz-ekonomik-model-23123": {
+  "B": 7,
+  "D": 28,
+  "d": 15
+ },
+ "/honda-sh-125i-on-teker-rulmani-6201-2rs-ekonomik-model-23147": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-spacy-110-on-teker-rulmani-6201-2rs-ekonomik-model-23151": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-spacy-110-sanziman-rulmani-6201-c3-ekonomik-model-23155": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-spacy-110-sanziman-rulmani-6204-zz-ekonomik-model-23160": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-supra-x-astrea-arka-teker-rulmani-6203-2rs-ekonomik-model-23164": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/honda-supra-x-astrea-motor-rulmani-6301-zz-ekonomik-model-23168": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-supra-x-astrea-on-teker-rulmani-6301-2rs-ekonomik-model-23172": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-titan-150-cg150-arka-teker-rulmani-6202-2rs-ekonomik-model-23180": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/honda-titan-150-cg150-arka-teker-rulmani-6302-2rs-ekonomik-model-23176": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/honda-titan-150-cg150-motor-rulmani-6204-zz-ekonomik-model-23184": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-titan-150-cg150-on-teker-rulmani-6301-2rs-ekonomik-model-23188": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/honda-vision-110-nsc110-on-teker-rulmani-6201-2rs-ekonomik-model-23192": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-vision-110-nsc110-sanziman-rulmani-6201-c3-ekonomik-model-23196": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/honda-vision-110-nsc110-sanziman-rulmani-6204-zz-ekonomik-model-23201": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/honda-xr-250-motor-ici-rulmani-tmb203-620342-c3-ntn-27787": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/hoofer-s1-on-teker-rulmani-608-2rs-nmb-22507": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/hoofer-s1-on-teker-rulmani-608-zz-ekonomik-model-24024": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/hoofer-s1-on-teker-rulmani-608-zz-nmb-24023": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/hoofer-s3-on-teker-rulmani-608-2rs-nmb-22509": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/hoofer-s3-on-teker-rulmani-608-zz-ekonomik-model-24027": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/hoofer-s3-on-teker-rulmani-608-zz-nmb-24026": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/inokim-light-2-on-teker-rulmani-608-2rs-nmb-22511": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/inokim-light-2-on-teker-rulmani-608-zz-ekonomik-model-24030": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/inokim-light-2-on-teker-rulmani-608-zz-nmb-24029": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/inokim-ox-on-teker-rulmani-608-2rs-nmb-22513": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/inokim-ox-on-teker-rulmani-608-zz-ekonomik-model-24033": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/inokim-ox-on-teker-rulmani-608-zz-nmb-24032": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kaabo-mantis-10-on-teker-rulmani-608-2rs-nmb-22515": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kaabo-mantis-10-on-teker-rulmani-608-zz-ekonomik-model-24036": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kaabo-mantis-10-on-teker-rulmani-608-zz-nmb-24035": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kaabo-mantis-10-pro-on-teker-rulmani-608-2rs-nmb-22517": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kaabo-mantis-10-pro-on-teker-rulmani-608-zz-ekonomik-model-24039": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kaabo-mantis-10-pro-on-teker-rulmani-608-zz-nmb-24038": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kanuni-seyhan-125-arka-teker-rulmani-6202-2rs-ekonomik-model-23229": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kanuni-seyhan-125-arka-teker-rulmani-6302-2rs-ekonomik-model-23225": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kanuni-seyhan-125-motor-rulmani-6202-c3-ekonomik-model-23240": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kanuni-seyhan-125-motor-rulmani-6301-zz-ekonomik-model-23233": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kanuni-seyhan-125-motor-rulmani-6302-c3-ekonomik-model-23237": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kanuni-seyhan-125-on-teker-rulmani-6301-2rs-ekonomik-model-23244": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kanuni-seyhan-150-arka-teker-rulmani-6202-2rs-ekonomik-model-23252": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kanuni-seyhan-150-arka-teker-rulmani-6302-2rs-ekonomik-model-23248": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kanuni-seyhan-150-motor-rulmani-6202-c3-ekonomik-model-23263": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kanuni-seyhan-150-motor-rulmani-6301-zz-ekonomik-model-23256": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kanuni-seyhan-150-motor-rulmani-6302-c3-ekonomik-model-23260": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kanuni-seyhan-150-on-teker-rulmani-6301-2rs-ekonomik-model-23267": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kanuni-sym-fiddle-125-on-teker-rulmani-6201-2rs-ekonomik-model-23271": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/kanuni-sym-jet-14-125-on-teker-rulmani-6201-2rs-ekonomik-model-23275": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/kanuni-sym-symphony-125-on-teker-rulmani-6201-2rs-ekonomik-model-23279": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/kawasaki-d-tracker-250-motor-ici-rulmani-tmb203-620342-c3-ntn-27785": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/kawasaki-klx-250-motor-ici-rulmani-tmb203-620342-c3-ntn-27783": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/kawasaki-klx-300r-motor-ici-rulmani-tmb203-620342-c3-ntn-27784": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/kawasaki-kx-250f-motor-ici-rulmani-tmb203-620342-c3-ntn-27782": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/kawasaki-ninja-250-300-arka-teker-rulmani-6205-2rs-ekonomik-model-23283": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/kawasaki-ninja-250-300-on-teker-rulmani-6202-2rs-ekonomik-model-23287": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kron-etna-carbon-shimano-ep801-motor-ici-rulmani-6000-zz-ekonomik-model-22463": {
+  "B": 8,
+  "D": 26,
+  "d": 10
+ },
+ "/kron-etna-carbon-shimano-ep801-motor-ici-rulmani-6805-zz-ekonomik-model-22456": {
+  "B": 7,
+  "D": 37,
+  "d": 25
+ },
+ "/kron-etna-carbon-shimano-ep801-motor-ici-rulmani-6808-zz-ekonomik-model-22459": {
+  "B": 7,
+  "D": 52,
+  "d": 40
+ },
+ "/ktm-duke-125-on-teker-rulmani-6202-2rs-ekonomik-model-23205": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/ktm-duke-200-on-teker-rulmani-6202-2rs-ekonomik-model-23209": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/ktm-duke-250-390-arka-teker-rulmani-6205-2rs-ekonomik-model-23213": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/ktm-duke-250-390-arka-teker-rulmani-6303-2rs-ekonomik-model-23217": {
+  "B": 14,
+  "D": 47,
+  "d": 17
+ },
+ "/ktm-duke-250-390-on-teker-rulmani-6202-2rs-ekonomik-model-23221": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kuba-blueberry-bluberry-pro-krank-rulmani-6204-zz-ekonomik-model-23291": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-blueberry-bluberry-pro-sanziman-rulmani-6301-zz-ekonomik-model-23295": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-brilliant-50-pro-x-krank-rulmani-6204-zz-ekonomik-model-23299": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-brilliant-50-pro-x-sanziman-rulmani-6301-zz-ekonomik-model-23303": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-cg-100-km100-arka-teker-rulmani-6302-2rs-ekonomik-model-23307": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kuba-cg-100-km100-motor-rulmani-6204-zz-ekonomik-model-23311": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-cg-100-km100-on-teker-rulmani-6301-2rs-ekonomik-model-23315": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-cg-50-cg50-pro-arka-teker-rulmani-6302-2rs-ekonomik-model-23319": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kuba-cg-50-cg50-pro-motor-rulmani-6204-zz-ekonomik-model-23323": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-cg-50-cg50-pro-on-teker-rulmani-6301-2rs-ekonomik-model-23327": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-cita-100-cita-100r-arka-teker-rulmani-6301-2rs-ekonomik-model-23419": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-cita-100-cita-100r-motor-rulmani-6301-zz-ekonomik-model-23423": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-cita-100-cita-100r-on-teker-rulmani-6301-2rs-ekonomik-model-23427": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-city-50-krank-rulmani-6204-zz-ekonomik-model-23331": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-city-50-sanziman-rulmani-6301-zz-ekonomik-model-23335": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-ege-100-arka-teker-rulmani-6301-2rs-ekonomik-model-23339": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-ege-100-motor-rulmani-6301-zz-ekonomik-model-23343": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-ege-100-on-teker-rulmani-6301-2rs-ekonomik-model-23347": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-km-125-arka-teker-rulmani-6302-2rs-ekonomik-model-23351": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kuba-km-125-motor-rulmani-6204-zz-ekonomik-model-23355": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-km-125-on-teker-rulmani-6301-2rs-ekonomik-model-23359": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-max-50-krank-rulmani-6204-zz-ekonomik-model-23363": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-max-50-on-teker-rulmani-6201-2rs-ekonomik-model-23367": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/kuba-max-50-sanziman-rulmani-6204-zz-ekonomik-model-23371": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-space-50-space-pro-krank-rulmani-6204-zz-ekonomik-model-23375": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-space-50-space-pro-on-teker-rulmani-6201-2rs-ekonomik-model-23379": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/kuba-space-50-space-pro-sanziman-rulmani-6204-zz-ekonomik-model-23383": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-trendy-50-krank-rulmani-6204-zz-ekonomik-model-23387": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-trendy-50-sanziman-rulmani-6301-zz-ekonomik-model-23391": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-valentino-50-krank-rulmani-6204-zz-ekonomik-model-23395": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-valentino-50-sanziman-rulmani-6301-zz-ekonomik-model-23399": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kuba-xcg-150-arka-teker-rulmani-6202-2rs-ekonomik-model-23407": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/kuba-xcg-150-arka-teker-rulmani-6302-2rs-ekonomik-model-23403": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/kuba-xcg-150-motor-rulmani-6204-zz-ekonomik-model-23411": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/kuba-xcg-150-on-teker-rulmani-6301-2rs-ekonomik-model-23415": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kukirin-kugoo-kirin-m4-pro-on-teker-rulmani-608-2rs-nmb-22519": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kukirin-kugoo-kirin-m4-pro-on-teker-rulmani-608-zz-ekonomik-model-24042": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kukirin-kugoo-kirin-m4-pro-on-teker-rulmani-608-zz-nmb-24041": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/kymco-agility-125-r16-on-teker-rulmani-6301-2rs-ekonomik-model-23431": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/kymco-agility-125-r16-sanziman-rulmani-6203-c3-ekonomik-model-23435": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/kymco-agility-125-r16-sanziman-rulmani-6303-zz-ekonomik-model-23439": {
+  "B": 14,
+  "D": 47,
+  "d": 17
+ },
+ "/kymco-agility-delivery-125i-on-teker-rulmani-6301-2rs-ekonomik-model-23443": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/lifan-lf125-cg-serisi-arka-teker-rulmani-6202-2rs-ekonomik-model-23451": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/lifan-lf125-cg-serisi-arka-teker-rulmani-6302-2rs-ekonomik-model-23447": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/lifan-lf125-cg-serisi-motor-rulmani-6204-zz-ekonomik-model-23455": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/lifan-lf125-cg-serisi-on-teker-rulmani-6301-2rs-ekonomik-model-23459": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/marti-anadolu-1-yerli-uretim-on-teker-rulmani-608-2rs-nmb-22521": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/marti-anadolu-1-yerli-uretim-on-teker-rulmani-608-zz-ekonomik-model-24045": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/marti-anadolu-1-yerli-uretim-on-teker-rulmani-608-zz-nmb-24044": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/mondial-100-mg-prince-sport-superboy-arka-teker-rulmani-6203-2rs-ekonomik-model-23463": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-100-mg-prince-sport-superboy-motor-rulmani-6301-zz-ekonomik-model-23467": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-100-mg-prince-sport-superboy-on-teker-rulmani-6301-2rs-ekonomik-model-23471": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-100-rt-rt-sport-sanziman-rulmani-6002-c3-ekonomik-model-23483": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/mondial-100-rt-rt-sport-sanziman-rulmani-6004-zz-c3-ekonomik-model-23479": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/mondial-100-rt-rt-sport-sanziman-rulmani-6202-c3-ekonomik-model-23486": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/mondial-100-rt-rt-sport-sanziman-rulmani-6203-c3-ekonomik-model-23490": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-100-rt-rt-sport-sanziman-rulmani-6204-zz-ekonomik-model-23494": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-100-rt-rt-sport-sanziman-rulmani-6301-zz-ekonomik-model-23475": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-100-uag-arka-teker-rulmani-6203-2rs-ekonomik-model-23498": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-100-uag-motor-rulmani-6301-zz-ekonomik-model-23502": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-100-uag-on-teker-rulmani-6301-2rs-ekonomik-model-23506": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-100-ugk-arka-teker-rulmani-6203-2rs-ekonomik-model-23510": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-100-ugk-motor-rulmani-6301-zz-ekonomik-model-23514": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-100-ugk-on-teker-rulmani-6301-2rs-ekonomik-model-23518": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-125-drift-drift-l-arka-teker-rulmani-6202-2rs-ekonomik-model-23526": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/mondial-125-drift-drift-l-arka-teker-rulmani-6204-2rs-ekonomik-model-23522": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-125-drift-drift-l-arka-teker-rulmani-6302-2rs-ekonomik-model-23530": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/mondial-125-drift-drift-l-on-teker-rulmani-6301-2rs-ekonomik-model-23534": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-125-kt-arka-teker-rulmani-6202-2rs-ekonomik-model-23542": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/mondial-125-kt-arka-teker-rulmani-6302-2rs-ekonomik-model-23538": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/mondial-125-kt-motor-rulmani-6204-zz-ekonomik-model-23546": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-125-kt-on-teker-rulmani-6301-2rs-ekonomik-model-23550": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-125-znu-krank-rulmani-6205-zz-c3-ekonomik-model-23554": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/mondial-125-znu-sanziman-rulmani-6002-c3-ekonomik-model-23566": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/mondial-125-znu-sanziman-rulmani-6004-zz-c3-ekonomik-model-23562": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/mondial-125-znu-sanziman-rulmani-6202-c3-ekonomik-model-23569": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/mondial-125-znu-sanziman-rulmani-6203-c3-ekonomik-model-23573": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-125-znu-sanziman-rulmani-6204-zz-ekonomik-model-23577": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-125-znu-sanziman-rulmani-6301-zz-ekonomik-model-23558": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-150-znx-krank-rulmani-6205-zz-c3-ekonomik-model-23581": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/mondial-150-znx-sanziman-rulmani-6004-zz-c3-ekonomik-model-23585": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/mondial-50-uag-arka-teker-rulmani-6203-2rs-ekonomik-model-23589": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-50-uag-motor-rulmani-6301-zz-ekonomik-model-23593": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-50-uag-on-teker-rulmani-6301-2rs-ekonomik-model-23597": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-50-znu-krank-rulmani-6204-zz-ekonomik-model-23601": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-50-znu-sanziman-rulmani-6301-zz-ekonomik-model-23605": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-cup-100-arka-teker-rulmani-6203-2rs-ekonomik-model-23609": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/mondial-cup-100-motor-rulmani-6301-zz-ekonomik-model-23613": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-cup-100-on-teker-rulmani-6301-2rs-ekonomik-model-23617": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-revival-50-krank-rulmani-6204-zz-ekonomik-model-23621": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-revival-50-sanziman-rulmani-6301-zz-ekonomik-model-23625": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-snappy-x-125-krank-rulmani-6205-zz-c3-ekonomik-model-23629": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/mondial-snappy-x-125-sanziman-rulmani-6004-zz-c3-ekonomik-model-23633": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/mondial-turismo-50-krank-rulmani-6204-zz-ekonomik-model-23637": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-turismo-50-sanziman-rulmani-6301-zz-ekonomik-model-23641": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/mondial-wing-50i-krank-rulmani-6204-zz-ekonomik-model-23645": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/mondial-wing-50i-sanziman-rulmani-6201-c3-ekonomik-model-23649": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/motolux-americano-125-krank-rulmani-6205-zz-c3-ekonomik-model-23653": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/motolux-efsane-50-arka-teker-rulmani-6203-2rs-ekonomik-model-23657": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/motolux-efsane-50-motor-rulmani-6301-zz-ekonomik-model-23661": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/motolux-efsane-50-on-teker-rulmani-6301-2rs-ekonomik-model-23665": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/motolux-rossi-fx-50-rs-50-krank-rulmani-6204-zz-ekonomik-model-23669": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/motolux-rossi-fx-50-rs-50-sanziman-rulmani-6301-zz-ekonomik-model-23673": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/motolux-vegas-125-krank-rulmani-6205-zz-c3-ekonomik-model-23677": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/navee-gt3-max-on-teker-rulmani-608-2rs-nmb-22525": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-max-on-teker-rulmani-608-zz-ekonomik-model-24051": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-max-on-teker-rulmani-608-zz-nmb-24050": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-on-teker-rulmani-608-2rs-nmb-22523": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-on-teker-rulmani-608-zz-ekonomik-model-24048": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-on-teker-rulmani-608-zz-nmb-24047": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-pro-on-teker-rulmani-608-2rs-nmb-22527": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-pro-on-teker-rulmani-608-zz-ekonomik-model-24054": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-gt3-pro-on-teker-rulmani-608-zz-nmb-24053": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-n65i-on-teker-rulmani-608-2rs-nmb-22529": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-n65i-on-teker-rulmani-608-zz-ekonomik-model-24057": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-n65i-on-teker-rulmani-608-zz-nmb-24056": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-st3-on-teker-rulmani-608-2rs-nmb-22531": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-st3-on-teker-rulmani-608-zz-ekonomik-model-24060": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-st3-on-teker-rulmani-608-zz-nmb-24059": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-v25i-pro-2-on-teker-rulmani-608-2rs-nmb-22533": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-v25i-pro-2-on-teker-rulmani-608-zz-ekonomik-model-24063": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/navee-v25i-pro-2-on-teker-rulmani-608-zz-nmb-24062": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/okai-es200-on-teker-rulmani-608-2rs-nmb-22535": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/okai-es200-on-teker-rulmani-608-zz-ekonomik-model-24066": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/okai-es200-on-teker-rulmani-608-zz-nmb-24065": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-mx-02-on-teker-rulmani-608-2rs-nmb-22537": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-mx-02-on-teker-rulmani-608-zz-ekonomik-model-24069": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-mx-02-on-teker-rulmani-608-zz-nmb-24068": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-007-on-teker-rulmani-608-2rs-nmb-22539": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-007-on-teker-rulmani-608-zz-ekonomik-model-24072": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-007-on-teker-rulmani-608-zz-nmb-24071": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-007x-on-teker-rulmani-608-2rs-nmb-22541": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-007x-on-teker-rulmani-608-zz-ekonomik-model-24075": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-007x-on-teker-rulmani-608-zz-nmb-24074": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-010-on-teker-rulmani-608-2rs-nmb-22543": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-010-on-teker-rulmani-608-zz-ekonomik-model-24078": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-010-on-teker-rulmani-608-zz-nmb-24077": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-012-on-teker-rulmani-608-2rs-nmb-22545": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-012-on-teker-rulmani-608-zz-ekonomik-model-24081": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-012-on-teker-rulmani-608-zz-nmb-24080": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-012-x-plus-on-teker-rulmani-608-2rs-nmb-22547": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-012-x-plus-on-teker-rulmani-608-zz-ekonomik-model-24084": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-012-x-plus-on-teker-rulmani-608-zz-nmb-24083": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-rx-7-on-teker-rulmani-608-2rs-nmb-22549": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-rx-7-on-teker-rulmani-608-zz-ekonomik-model-24087": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-ov-rx-7-on-teker-rulmani-608-zz-nmb-24086": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-rx-10-on-teker-rulmani-608-2rs-nmb-22551": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-rx-10-on-teker-rulmani-608-zz-ekonomik-model-24090": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/onvo-rx-10-on-teker-rulmani-608-zz-nmb-24089": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/rks-125-r-krank-rulmani-6301-zz-ekonomik-model-23681": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/rks-blazer-250-motor-ici-rulmani-tmb203-620342-c3-ntn-27789": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/rks-cityblade-125-krank-rulmani-6205-zz-c3-ekonomik-model-23685": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/rks-cityblade-125-sanziman-rulmani-6002-c3-ekonomik-model-23689": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/rks-freccia-125-krank-rulmani-6205-zz-c3-ekonomik-model-23693": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/rks-freccia-125-sanziman-rulmani-6002-c3-ekonomik-model-23697": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/rks-newlight-125-pro-arka-teker-rulmani-6201-2rs-ekonomik-model-23701": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/rks-newlight-125-pro-krank-rulmani-6201-c3-ekonomik-model-23709": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/rks-newlight-125-pro-krank-rulmani-6204-zz-ekonomik-model-23705": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/rks-newlight-125-pro-on-teker-rulmani-6201-2rs-ekonomik-model-23713": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/rks-rs2-on-teker-rulmani-608-2rs-nmb-22553": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/rks-rs2-on-teker-rulmani-608-zz-ekonomik-model-24093": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/rks-rs2-on-teker-rulmani-608-zz-nmb-24092": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/rks-spontini-110-arka-teker-rulmani-6301-2rs-ekonomik-model-23717": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/rks-spontini-110-motor-rulmani-6301-zz-ekonomik-model-23721": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/rks-spontini-110-on-teker-rulmani-6301-2rs-ekonomik-model-23725": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/rks-titanic-250-sanziman-rulmani-6002-c3-ekonomik-model-23729": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/salcano-cappadocia-nirvana-ep8-cues-motor-ici-rulmani-6000-zz-ekonomik-model-22472": {
+  "B": 8,
+  "D": 26,
+  "d": 10
+ },
+ "/salcano-cappadocia-nirvana-ep8-cues-motor-ici-rulmani-6805-zz-ekonomik-model-22465": {
+  "B": 7,
+  "D": 37,
+  "d": 25
+ },
+ "/salcano-cappadocia-nirvana-ep8-cues-motor-ici-rulmani-6808-zz-ekonomik-model-22468": {
+  "B": 7,
+  "D": 52,
+  "d": 40
+ },
+ "/salcano-cappadocia-nirvana-ep8-deore-motor-ici-rulmani-6000-zz-ekonomik-model-22481": {
+  "B": 8,
+  "D": 26,
+  "d": 10
+ },
+ "/salcano-cappadocia-nirvana-ep8-deore-motor-ici-rulmani-6805-zz-ekonomik-model-22474": {
+  "B": 7,
+  "D": 37,
+  "d": 25
+ },
+ "/salcano-cappadocia-nirvana-ep8-deore-motor-ici-rulmani-6808-zz-ekonomik-model-22477": {
+  "B": 7,
+  "D": 52,
+  "d": 40
+ },
+ "/segway-ninebot-e2-on-teker-rulmani-608-2rs-nmb-22555": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-on-teker-rulmani-608-zz-ekonomik-model-24096": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-on-teker-rulmani-608-zz-nmb-24095": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-plus-on-teker-rulmani-608-2rs-nmb-22557": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-plus-on-teker-rulmani-608-zz-ekonomik-model-24099": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-plus-on-teker-rulmani-608-zz-nmb-24098": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-pro-on-teker-rulmani-608-2rs-nmb-22559": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-pro-on-teker-rulmani-608-zz-ekonomik-model-24102": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e2-pro-on-teker-rulmani-608-zz-nmb-24101": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-e22-on-teker-rulmani-6002-2rs-ekonomik-model-22563": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/segway-ninebot-e25-on-teker-rulmani-6002-2rs-ekonomik-model-22567": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/segway-ninebot-e45-on-teker-rulmani-6002-2rs-ekonomik-model-22571": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/segway-ninebot-es1-on-teker-rulmani-6002-2rs-ekonomik-model-22575": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/segway-ninebot-es2-on-teker-rulmani-6002-2rs-ekonomik-model-22579": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/segway-ninebot-es4-on-teker-rulmani-6002-2rs-ekonomik-model-22583": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/segway-ninebot-f2-arka-teker-rulmani-6203-2rs-ekonomik-model-22587": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f2-on-teker-rulmani-6203-2rs-ekonomik-model-22591": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f2-pro-arka-teker-rulmani-6203-2rs-ekonomik-model-22595": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f2-pro-on-teker-rulmani-6203-2rs-ekonomik-model-22599": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f25-arka-teker-rulmani-6203-2rs-ekonomik-model-22603": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f25-on-teker-rulmani-6203-2rs-ekonomik-model-22607": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f30-arka-teker-rulmani-6203-2rs-ekonomik-model-22611": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f30-on-teker-rulmani-6203-2rs-ekonomik-model-22615": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f40-arka-teker-rulmani-6203-2rs-ekonomik-model-22619": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-f40-on-teker-rulmani-6203-2rs-ekonomik-model-22623": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/segway-ninebot-max-g2-on-teker-rulmani-608-2rs-nmb-22625": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-max-g2-on-teker-rulmani-608-zz-ekonomik-model-24105": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-max-g2-on-teker-rulmani-608-zz-nmb-24104": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/segway-ninebot-max-g30-arka-teker-rulmani-6003-2rs-ekonomik-model-22629": {
+  "B": 10,
+  "D": 35,
+  "d": 17
+ },
+ "/segway-ninebot-max-g30-on-teker-rulmani-6001-2rs-ekonomik-model-22633": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/segway-ninebot-max-g30lp-arka-teker-rulmani-6003-2rs-ekonomik-model-22637": {
+  "B": 10,
+  "D": 35,
+  "d": 17
+ },
+ "/segway-ninebot-max-g30lp-on-teker-rulmani-6001-2rs-ekonomik-model-22641": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/segway-ninebot-max-plus-x-arka-teker-rulmani-6003-2rs-ekonomik-model-22645": {
+  "B": 10,
+  "D": 35,
+  "d": 17
+ },
+ "/segway-ninebot-max-plus-x-on-teker-rulmani-6001-2rs-ekonomik-model-22649": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/stmax-x-pro-on-teker-rulmani-608-2rs-nmb-22651": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/stmax-x-pro-on-teker-rulmani-608-zz-ekonomik-model-24108": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/stmax-x-pro-on-teker-rulmani-608-zz-nmb-24107": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/suzuki-access-125-on-teker-rulmani-6201-2rs-ekonomik-model-23733": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/suzuki-access-125-on-teker-rulmani-6301-2rs-ekonomik-model-23737": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/suzuki-address-110-on-teker-rulmani-6201-2rs-ekonomik-model-23741": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/suzuki-address-110-on-teker-rulmani-6301-2rs-ekonomik-model-23745": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/suzuki-burgman-200-on-teker-rulmani-6201-2rs-ekonomik-model-23749": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/suzuki-rm-z-250-motor-ici-rulmani-tmb203-620342-c3-ntn-27781": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/tsx1-63314zzap5v3-ntn-sabit-bilyali-rulman-81346": {
+  "B": 35,
+  "D": 150,
+  "d": 70
+ },
+ "/tvs-apache-rtr-160-arka-teker-rulmani-6202-2rs-ekonomik-model-23761": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/tvs-apache-rtr-160-arka-teker-rulmani-6301-2rs-ekonomik-model-23753": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-apache-rtr-160-arka-teker-rulmani-6302-2rs-ekonomik-model-23757": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/tvs-apache-rtr-160-on-teker-rulmani-6301-2rs-ekonomik-model-23765": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-apache-rtr-200-arka-teker-rulmani-6202-2rs-ekonomik-model-23777": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/tvs-apache-rtr-200-arka-teker-rulmani-6301-2rs-ekonomik-model-23769": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-apache-rtr-200-arka-teker-rulmani-6302-2rs-ekonomik-model-23773": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/tvs-apache-rtr-200-on-teker-rulmani-6301-2rs-ekonomik-model-23781": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-jupiter-110-arka-teker-rulmani-6203-2rs-ekonomik-model-23785": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/tvs-jupiter-110-on-teker-rulmani-6201-2rs-ekonomik-model-23789": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/tvs-jupiter-110-sanziman-rulmani-6005-zz-ekonomik-model-23797": {
+  "B": 12,
+  "D": 47,
+  "d": 25
+ },
+ "/tvs-jupiter-110-sanziman-rulmani-6301-zz-ekonomik-model-23793": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-jupiter-125-arka-teker-rulmani-6203-2rs-ekonomik-model-23801": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/tvs-jupiter-125-arka-teker-rulmani-6301-2rs-ekonomik-model-23805": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-jupiter-125-on-teker-rulmani-6201-2rs-ekonomik-model-23809": {
+  "B": 10,
+  "D": 32,
+  "d": 12
+ },
+ "/tvs-ntorq-125-on-teker-rulmani-6301-2rs-ekonomik-model-23813": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/tvs-raider-125-on-teker-rulmani-6301-2rs-ekonomik-model-23817": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/volta-vs2-on-teker-rulmani-608-2rs-nmb-22653": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vs2-on-teker-rulmani-608-zz-ekonomik-model-24111": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vs2-on-teker-rulmani-608-zz-nmb-24110": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vs5-on-teker-rulmani-608-2rs-nmb-22655": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vs5-on-teker-rulmani-608-zz-ekonomik-model-24114": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vs5-on-teker-rulmani-608-zz-nmb-24113": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vsm-on-teker-rulmani-608-2rs-nmb-22657": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vsm-on-teker-rulmani-608-zz-ekonomik-model-24117": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/volta-vsm-on-teker-rulmani-608-zz-nmb-24116": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/vsett-10-apex-on-teker-rulmani-608-2rs-nmb-22659": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/vsett-10-apex-on-teker-rulmani-608-zz-ekonomik-model-24120": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/vsett-10-apex-on-teker-rulmani-608-zz-nmb-24119": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/vsett-9-apex-on-teker-rulmani-608-2rs-nmb-22661": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/vsett-9-apex-on-teker-rulmani-608-zz-ekonomik-model-24123": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/vsett-9-apex-on-teker-rulmani-608-zz-nmb-24122": {
+  "B": 7,
+  "D": 22,
+  "d": 8
+ },
+ "/xiaomi-3-lite-on-teker-rulmani-6002-2rs-ekonomik-model-22665": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/xiaomi-m365-arka-teker-rulmani-6001-2rs-ekonomik-model-22669": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/xiaomi-m365-on-teker-rulmani-6002-2rs-ekonomik-model-22673": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/xiaomi-m365-pro-arka-teker-rulmani-6001-2rs-ekonomik-model-22677": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/xiaomi-m365-pro-on-teker-rulmani-6002-2rs-ekonomik-model-22681": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/xiaomi-mi-1s-arka-teker-rulmani-6001-2rs-ekonomik-model-22685": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/xiaomi-mi-1s-on-teker-rulmani-6002-2rs-ekonomik-model-22689": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/xiaomi-mi-3-arka-teker-rulmani-6001-2rs-ekonomik-model-22693": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/xiaomi-mi-3-on-teker-rulmani-6002-2rs-ekonomik-model-22697": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/xiaomi-mi-essential-lite-arka-teker-rulmani-6001-2rs-ekonomik-model-22701": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/xiaomi-mi-essential-lite-on-teker-rulmani-6002-2rs-ekonomik-model-22705": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/xiaomi-mi-pro-2-arka-teker-rulmani-6001-2rs-ekonomik-model-22709": {
+  "B": 8,
+  "D": 28,
+  "d": 12
+ },
+ "/xiaomi-mi-pro-2-on-teker-rulmani-6002-2rs-ekonomik-model-22713": {
+  "B": 9,
+  "D": 32,
+  "d": 15
+ },
+ "/yamaha-aerox-155-on-teker-rulmani-6300-zz-c3-ekonomik-model-23821": {
+  "B": 11,
+  "D": 35,
+  "d": 10
+ },
+ "/yamaha-crypton-t105-on-teker-rulmani-6300-zz-c3-ekonomik-model-23825": {
+  "B": 11,
+  "D": 35,
+  "d": 10
+ },
+ "/yamaha-crypton-t110-x-on-teker-rulmani-6300-zz-c3-ekonomik-model-23829": {
+  "B": 11,
+  "D": 35,
+  "d": 10
+ },
+ "/yamaha-mt-07-on-teker-rulmani-6203-2rs-ekonomik-model-23833": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/yamaha-mt-25-arka-teker-rulmani-6203-2rs-ekonomik-model-23837": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/yamaha-mt-25-motor-rulmani-6304-zz-ekonomik-model-23841": {
+  "B": 15,
+  "D": 52,
+  "d": 20
+ },
+ "/yamaha-mt-25-on-teker-rulmani-6302-2rs-ekonomik-model-23845": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/yamaha-nmax-125-arka-teker-rulmani-6205-2rs-ekonomik-model-23849": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/yamaha-nmax-125-arka-teker-rulmani-6303-2rs-ekonomik-model-23853": {
+  "B": 14,
+  "D": 47,
+  "d": 17
+ },
+ "/yamaha-nmax-125-on-teker-rulmani-6300-zz-c3-ekonomik-model-23857": {
+  "B": 11,
+  "D": 35,
+  "d": 10
+ },
+ "/yamaha-nmax-125-sanziman-rulmani-6204-zz-ekonomik-model-23869": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/yamaha-nmax-125-sanziman-rulmani-6301-zz-ekonomik-model-23865": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/yamaha-nmax-125-sanziman-rulmani-6302-c3-ekonomik-model-23861": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/yamaha-nmax-155-arka-teker-rulmani-6205-2rs-ekonomik-model-23873": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/yamaha-nmax-155-arka-teker-rulmani-6303-2rs-ekonomik-model-23877": {
+  "B": 14,
+  "D": 47,
+  "d": 17
+ },
+ "/yamaha-nmax-155-on-teker-rulmani-6300-zz-c3-ekonomik-model-23881": {
+  "B": 11,
+  "D": 35,
+  "d": 10
+ },
+ "/yamaha-nmax-155-sanziman-rulmani-6204-zz-ekonomik-model-23893": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/yamaha-nmax-155-sanziman-rulmani-6301-zz-ekonomik-model-23889": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/yamaha-nmax-155-sanziman-rulmani-6302-c3-ekonomik-model-23885": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/yamaha-xmax-250-on-teker-rulmani-6202-2rs-ekonomik-model-23897": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yamaha-xmax-300-on-teker-rulmani-6202-2rs-ekonomik-model-23901": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yamaha-ybr-125-arka-teker-rulmani-6202-2rs-ekonomik-model-23905": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yamaha-ybr-125-esd-arka-teker-rulmani-6202-2rs-ekonomik-model-23917": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yamaha-ybr-125-esd-motor-rulmani-6004-zz-c3-ekonomik-model-23921": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/yamaha-ybr-125-esd-on-teker-rulmani-6202-2rs-ekonomik-model-23925": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yamaha-ybr-125-motor-rulmani-6004-zz-c3-ekonomik-model-23909": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/yamaha-ybr-125-on-teker-rulmani-6202-2rs-ekonomik-model-23913": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yamaha-yzf-r25-arka-teker-rulmani-6203-2rs-ekonomik-model-23929": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/yamaha-yzf-r25-motor-rulmani-6304-zz-ekonomik-model-23933": {
+  "B": 15,
+  "D": 52,
+  "d": 20
+ },
+ "/yamaha-yzf-r25-on-teker-rulmani-6302-2rs-ekonomik-model-23937": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/yuki-aydos-150-krank-rulmani-6205-zz-c3-ekonomik-model-23941": {
+  "B": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/yuki-aydos-150-sanziman-rulmani-6004-zz-c3-ekonomik-model-23945": {
+  "B": 12,
+  "D": 42,
+  "d": 20
+ },
+ "/yuki-duty-125-arka-teker-rulmani-6202-2rs-ekonomik-model-23953": {
+  "B": 11,
+  "D": 35,
+  "d": 15
+ },
+ "/yuki-duty-125-arka-teker-rulmani-6302-2rs-ekonomik-model-23949": {
+  "B": 13,
+  "D": 42,
+  "d": 15
+ },
+ "/yuki-duty-125-on-teker-rulmani-6301-2rs-ekonomik-model-23957": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/yuki-prens-50-arka-teker-rulmani-6203-2rs-ekonomik-model-23961": {
+  "B": 12,
+  "D": 40,
+  "d": 17
+ },
+ "/yuki-prens-50-motor-rulmani-6301-zz-ekonomik-model-23965": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/yuki-prens-50-on-teker-rulmani-6301-2rs-ekonomik-model-23969": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/yuki-yk57-greta-50-krank-rulmani-6204-zz-ekonomik-model-23973": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/yuki-yk57-greta-50-sanziman-rulmani-6301-zz-ekonomik-model-23977": {
+  "B": 12,
+  "D": 37,
+  "d": 12
+ },
+ "/zontes-zt250-r-motor-rulmani-6204-zz-ekonomik-model-23981": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/zontes-zt310-r-t-v-x-motor-rulmani-6204-zz-ekonomik-model-23985": {
+  "B": 14,
+  "D": 47,
+  "d": 20
+ }
+}
