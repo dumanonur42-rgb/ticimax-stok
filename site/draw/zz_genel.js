@@ -22,7 +22,7 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  if((c1=='kafes ve burclar'||/kaymali burclar/.test(c1))&&/flansli burc/.test(ti))return 'fburc';
  if(/^rhp /.test(ti)&&/yatakli rulman inserti/.test(ti))return 'insert';
  if(/^(ina|fag) /.test(ti)&&/yatak rulmani/.test(ti)&&(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği/.test(x.l)}))return 'insert';
- if(/yatak rulmani|yatakli rulman inserti|insert ball bearing/.test(ti)||/\buc\s?\d{3}\b/.test(ti)&&/yatakli rulman/.test(ti)&&!/unitesi|govde|flansli|ayakli|gergi/.test(ti)){var dd=ctx.data||{},hc=dd.C>0||(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği|^C\b/.test(x.l)});return hc?'insert':'zarf'}
+ if(/yatak rulmani|yatakli rulman inserti|insert ball bearing|insert rulman/.test(ti)||/\buc\s?\d{3}\b/.test(ti)&&/yatakli rulman/.test(ti)&&!/unitesi|govde|flansli|ayakli|gergi/.test(ti)){var dd=ctx.data||{},hc=dd.C>0||(ctx.specs||[]).some(function(x){return /^Dış Bilezik Genişliği|^C\b/.test(x.l)});return hc?'insert':'zarf'}
  if(/\begf\d/.test(ti))return 'fburc';
  if(/saplamali kam makarasi/.test(ti))return 'kam';
  if(/kam makarasi|track roller/.test(ti)&&/\b(natr|natv|nutr|nntr|nast|sto|lr)\s?\d/.test(ti))return 'zarf';

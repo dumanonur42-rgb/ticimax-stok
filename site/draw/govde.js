@@ -64,7 +64,7 @@ function blok(z,id,dim){
  return {svg:finish(body,240,id,dim),keys:ks};
 }
 (window.YDRAW=window.YDRAW||{}).govde={
- match:function(ctx){var t=nz(ctx.title),z=ctx.data||{};if(!/RULMAN YATAG|YATAK GOVDESI|FLANSLI RULMAN YATAK/.test(t))return false;if(/YATAKLI RULMAN/.test(t)&&!/GOVDE/.test(t))return false;return !!(z.a>0&&z.h1>0&&z.h>0&&z.D>0&&(z.g>0||z.g2>0||z.g4>0))},
+ match:function(ctx){var t=nz(ctx.title),z=ctx.data||{};if(!/RULMAN YATAG|YATAK GOVDESI|FLANSLI RULMAN YATAK|YATAK UNITESI/.test(t))return false;if(/YATAKLI RULMAN/.test(t)&&!/GOVDE/.test(t))return false;return !!(z.a>0&&z.h1>0&&z.h>0&&z.D>0&&(z.g>0||z.g2>0||z.g4>0))},
  draw:function(ctx,opt){var z=ctx.data||{},id=(opt&&opt.id)||'gv',dim=(opt&&opt.dim)||'#0a2350';var r=(z.b>0&&z.g>0)?blok(z,id,dim):flans(z,id,dim);if(!r||/NaN|undefined|Infinity/.test(r.svg))return null;return r}
 };
 })();

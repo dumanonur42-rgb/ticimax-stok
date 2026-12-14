@@ -1,0 +1,23 @@
+{
+ "/kgha20-pp-ina-yatakli-lineer-rulman-65757": {
+  "H": 48.5,
+  "L": 39,
+  "W": 47,
+  "dr": 20,
+  "h": 25
+ },
+ "/kgha25-pp-ina-yatakli-lineer-rulman-65758": {
+  "H": 57.5,
+  "L": 49,
+  "W": 55,
+  "dr": 25,
+  "h": 30
+ },
+ "/kgsng40-pp-as-ina-yatakli-lineer-rulman-65759": {
+  "H": 90,
+  "L": 80,
+  "W": 108,
+  "dr": 40,
+  "h": 45
+ }
+}

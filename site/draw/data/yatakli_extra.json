@@ -1,4 +1,100 @@
 {
+ "/e40-krr-b-ina-yatak-rulmani-63736": {
+  "B": 56.5,
+  "C": 21,
+  "D": 80,
+  "d": 40
+ },
+ "/ex207g2l4x1-snr-rulman-yatagi-ve-insert-81322": {
+  "B": 51.1,
+  "C": 20,
+  "D": 72,
+  "d": 35
+ },
+ "/ex210g2-snr-rulman-yatagi-ve-insert-81325": {
+  "B": 62.7,
+  "C": 23,
+  "D": 90,
+  "d": 50
+ },
+ "/flan40-mst-ina-flansli-rulman-yatagi-85591": {
+  "A": 7,
+  "A1": 2,
+  "D": 40,
+  "H": 81,
+  "J": 63.5,
+  "L": 58.7,
+  "N": 7.1
+ },
+ "/flan52-mst-ina-flansli-rulman-yatagi-85592": {
+  "A": 8.7,
+  "A1": 2,
+  "D": 52,
+  "H": 95.2,
+  "J": 76.2,
+  "L": 71,
+  "N": 9
+ },
+ "/flan62-mst-ina-flansli-rulman-yatagi-85593": {
+  "A": 8.7,
+  "A1": 2.5,
+  "D": 62,
+  "H": 112.7,
+  "J": 90.5,
+  "L": 84,
+  "N": 11
+ },
+ "/flan72-mst-ina-flansli-rulman-yatagi-85594": {
+  "A": 10.5,
+  "A1": 2.5,
+  "D": 72,
+  "H": 123,
+  "J": 100,
+  "L": 93.7,
+  "N": 11
+ },
+ "/gra010-npp-b-as2-v-ina-yatak-rulmani-64810": {
+  "B": 19,
+  "C": 12,
+  "D": 40,
+  "d": 15.875
+ },
+ "/gsh20-xl-2rsr-b-ina-yatak-rulmani-64934": {
+  "B": 28,
+  "C": 14,
+  "D": 47,
+  "d": 20
+ },
+ "/gsh25-xl-2rsr-b-ina-yatak-rulmani-64935": {
+  "B": 28,
+  "C": 15,
+  "D": 52,
+  "d": 25
+ },
+ "/gsh30-xl-2rsr-b-ina-yatak-rulmani-64936": {
+  "B": 32,
+  "C": 18,
+  "D": 62,
+  "d": 30
+ },
+ "/gsh35-xl-2rsr-b-ina-yatak-rulmani-64937": {
+  "B": 34,
+  "C": 19,
+  "D": 72,
+  "d": 35
+ },
+ "/gsh40-xl-2rsr-b-ina-yatak-rulmani-64938": {
+  "B": 38,
+  "C": 22,
+  "D": 80,
+  "d": 40
+ },
+ "/gsh50-xl-2rsr-b-ina-yatak-rulmani-64939": {
+  "B": 40,
+  "C": 22,
+  "D": 90,
+  "d": 50
+ },
  "/nsk-f-uc205lp99-pillow-block-yatakli-rulman-25-mm-104331": {
   "B": 34.1,
   "C": 17,
@@ -22,6 +118,15 @@
   "C": 21,
   "D": 80,
   "d": 40
+ },
+ "/nsk-f1-dort-delikli-flansli-yatakli-rulman-104329": {
+  "A": 28.6,
+  "A1": 38.84,
+  "B": 34.1,
+  "J": 70,
+  "L": 95.3,
+  "M": 10,
+  "d": 25.4
  },
  "/nsk-mcs70-kartus-yatakli-rulman-70-mm-104159": {
   "A": 50.8,
@@ -261,6 +366,66 @@
   "L": 148,
   "N": 11.5,
   "d": 40
+ },
+ "/psft20-xl-ina-gergi-tipi-yatakli-rulman-67103": {
+  "A": 18,
+  "A1": 10,
+  "A2": 10.5,
+  "B1": 31,
+  "J": 90,
+  "L": 112,
+  "N": 11.5,
+  "N1": 30,
+  "N2": 11.5,
+  "U": 34,
+  "V": 61,
+  "W": 52,
+  "d": 20
+ },
+ "/psft25-xl-ina-gergi-tipi-yatakli-rulman-67104": {
+  "A": 20,
+  "A1": 11,
+  "A2": 12.5,
+  "B1": 31,
+  "J": 99,
+  "L": 124,
+  "N": 11.5,
+  "N1": 37.5,
+  "N2": 11.5,
+  "U": 36,
+  "V": 70,
+  "W": 63,
+  "d": 25
+ },
+ "/psft30-xl-ina-gergi-tipi-yatakli-rulman-67105": {
+  "A": 22,
+  "A1": 12,
+  "A2": 13,
+  "B1": 35.8,
+  "J": 117,
+  "L": 142,
+  "N": 11.5,
+  "N1": 40,
+  "N2": 11.5,
+  "U": 39.7,
+  "V": 80,
+  "W": 65,
+  "d": 30
+ },
+ "/psft35-xl-ina-gergi-tipi-yatakli-rulman-67106": {
+  "A": 25,
+  "A1": 12.5,
+  "A2": 15,
+  "B1": 39,
+  "J": 128,
+  "L": 155,
+  "N": 14,
+  "N1": 45,
+  "N2": 14,
+  "U": 44.5,
+  "V": 90,
+  "W": 75,
+  "d": 35
  },
  "/rhp-14al-sac-ucgen-flansli-yatakli-rulman-1-14-inc-105479": {
   "A": 10,
@@ -743,6 +908,30 @@
   "L1": 174,
   "N": 53,
   "S": 34,
+  "d": 80
+ },
+ "/uk207-koyo-yatak-rulmani-insert-88204": {
+  "B": 30,
+  "C": 20,
+  "D": 72,
+  "d": 35
+ },
+ "/uk208-koyo-yatak-rulmani-insert-88205": {
+  "B": 34,
+  "C": 21,
+  "D": 80,
+  "d": 40
+ },
+ "/uk212-koyo-yatak-rulmani-insert-88206": {
+  "B": 40,
+  "C": 27,
+  "D": 110,
+  "d": 60
+ },
+ "/uk216-koyo-yatak-rulmani-insert-88207": {
+  "B": 45,
+  "C": 33,
+  "D": 140,
   "d": 80
  },
  "/usfd203-snr-sac-yatakli-rulman-90478": {

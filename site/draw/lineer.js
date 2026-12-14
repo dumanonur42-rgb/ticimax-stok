@@ -34,6 +34,7 @@ function sub(ctx){
   if(/VIDALI MIL/.test(c)||/VIDALI MIL (UÇ )?YATA/.test(t))return 'bkbf';
   if(/KROM KAPLI/.test(c)||/KROM KAPLI.*MIL/.test(t))return 'mil';
   if(/MIL TUTUCU/.test(c)||/MIL TUTUCU/.test(t))return /\bSHF\b/.test(t)?'shf':(/\bSK\b/.test(t)?'sk':null);
+  if(/\b(KGHA|KGSNG|KGSNS)\s?\d/.test(t))return 'sce';
   if(/\bSBR\b/.test(t))return 'sbr';
   if(/\bSC[ESV]?\s?\d/.test(t)||/SCE SERI/.test(c))return 'sce';
   if(/\bLM[E]?F\s?\d/.test(t)||/LMEF SERI/.test(c))return 'lmf';
