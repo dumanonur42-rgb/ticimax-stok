@@ -1,0 +1,188 @@
+{
+ "/010080182c-wanda-doner-tabla-slewing-rulmani-81360": {
+  "B": 25.5,
+  "D": 225.0,
+  "d": 125.0,
+  "force": 1
+ },
+ "/0101101921-wanda-doner-tabla-slewing-rulmani-81365": {
+  "B": 24.0,
+  "D": 250.0,
+  "d": 150.0,
+  "force": 1
+ },
+ "/010110208a-wanda-doner-tabla-slewing-rulmani-81369": {
+  "B": 41.5,
+  "D": 260.0,
+  "d": 62.0,
+  "force": 1
+ },
+ "/010110208d-wanda-doner-tabla-slewing-rulmani-81370": {
+  "B": 25.0,
+  "D": 260.0,
+  "d": 145.0,
+  "force": 1
+ },
+ "/010110208h00-wanda-doner-tabla-slewing-rulmani-90488": {
+  "B": 27.0,
+  "D": 260.0,
+  "d": 62.0,
+  "force": 1
+ },
+ "/010110208i-wanda-doner-tabla-slewing-rulmani-81371": {
+  "B": 25.0,
+  "D": 260.0,
+  "d": 145.0,
+  "force": 1
+ },
+ "/010110208i1-wanda-doner-tabla-slewing-rulmani-81372": {
+  "B": 25.0,
+  "D": 260.0,
+  "d": 145.0,
+  "force": 1
+ },
+ "/010110208i2-wanda-doner-tabla-slewing-rulmani-81373": {
+  "B": 25.0,
+  "D": 260.0,
+  "d": 145.0,
+  "force": 1
+ },
+ "/010110208l-wanda-doner-tabla-slewing-rulmani-81374": {
+  "B": 25.0,
+  "D": 260.0,
+  "d": 145.0,
+  "force": 1
+ },
+ "/010110208n-wanda-doner-tabla-slewing-rulmani-81375": {
+  "B": 25.0,
+  "D": 260.0,
+  "d": 145.0,
+  "force": 1
+ },
+ "/010110226c-wanda-doner-tabla-slewing-rulmani-81377": {
+  "B": 44.5,
+  "D": 295.0,
+  "d": 180.0,
+  "force": 1
+ },
+ "/010110226d-wanda-doner-tabla-slewing-rulmani-81378": {
+  "B": 47.5,
+  "D": 295.0,
+  "d": 180.0,
+  "force": 1
+ },
+ "/010110227a-00-wanda-doner-tabla-slewing-rulmani-90489": {
+  "B": 30.0,
+  "D": 286.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010110227b2-wanda-doner-tabla-slewing-rulmani-81379": {
+  "B": 28.0,
+  "D": 289.5,
+  "d": 180.0,
+  "force": 1
+ },
+ "/010110227b3-wanda-doner-tabla-slewing-rulmani-81380": {
+  "B": 28.0,
+  "D": 289.5,
+  "d": 180.0,
+  "force": 1
+ },
+ "/010110227d-wanda-doner-tabla-slewing-rulmani-81381": {
+  "B": 28.0,
+  "D": 289.5,
+  "d": 180.0,
+  "force": 1
+ },
+ "/010110250a-wanda-doner-tabla-slewing-rulmani-81382": {
+  "B": 30.0,
+  "D": 304.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010120226a-wanda-doner-tabla-slewing-rulmani-90491": {
+  "B": 35.0,
+  "D": 305.0,
+  "d": 178.0,
+  "force": 1
+ },
+ "/010120226c-wanda-doner-tabla-slewing-rulmani-90492": {
+  "B": 35.0,
+  "D": 305.0,
+  "d": 180.0,
+  "force": 1
+ },
+ "/010120252a-wanda-doner-tabla-slewing-rulmani-90493": {
+  "B": 30.0,
+  "D": 304.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010120252b-wanda-doner-tabla-slewing-rulmani-90494": {
+  "B": 30.0,
+  "D": 304.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010120254-wanda-doner-tabla-slewing-rulmani-90495": {
+  "B": 29.5,
+  "D": 304.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/01012025413-wanda-doner-tabla-slewing-rulmani-90497": {
+  "B": 29.5,
+  "D": 304.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010120254c-001-wanda-doner-tabla-slewing-rulmani-81387": {
+  "B": 29.5,
+  "D": 304.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010120255b-wanda-doner-tabla-slewing-rulmani-90500": {
+  "B": 31.5,
+  "D": 320.0,
+  "d": 191.8,
+  "force": 1
+ },
+ "/010130226a-wanda-doner-tabla-slewing-rulmani-90501": {
+  "B": 24.0,
+  "D": 289.5,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010140224-6-wanda-doner-tabla-slewing-rulmani-81389": {
+  "B": 24.0,
+  "D": 309.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/010140224d1-wanda-doner-tabla-slewing-rulmani-90504": {
+  "B": 24.0,
+  "D": 289.0,
+  "d": 200.0,
+  "force": 1
+ },
+ "/011120306b-wanda-doner-tabla-slewing-rulmani-81394": {
+  "B": 38.5,
+  "D": 369.8,
+  "d": 240.0,
+  "force": 1
+ },
+ "/0111602581015112-wanda-doner-tabla-slewing-rulmani-90506": {
+  "B": 42.0,
+  "D": 342.0,
+  "d": 179.0,
+  "force": 1
+ },
+ "/11004212a-001a-wanda-doner-tabla-slewing-rulmani-90507": {
+  "B": 38.0,
+  "D": 290.0,
+  "d": 180.0,
+  "force": 1
+ }
+}

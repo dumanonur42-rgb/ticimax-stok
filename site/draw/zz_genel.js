@@ -50,7 +50,7 @@ var MAP={halka:{d:/^(ic cap|igne dizisi ic capi)( \(d\))?$/,D:/^(dis cap|igne di
  manson:{d:/^(mil capi|delik capi)$/,B:/^(manson genisligi|manson boyu|genislik)$/,D:/^somun dis capi$/},
  vk:{a:/^ust genislik$/,h:/^yukseklik$/,Lr:/^(referans boy|uzunluk|etkin uzunluk|dis cevre|ic cevre)$/},
  pk:{n:/^kanal sayisi$/,p:/^kanal (adimi|araligi)$/,Lr:/^(etkin uzunluk|uzunluk)$/}};
-function olcu(ctx,o){var bad=false;
+function olcu(ctx,o){if(ctx.data&&ctx.data.force)return true;var bad=false;
  if(/forklift rulmani/.test(nz(ctx.title))){(ctx.specs||[]).concat(ctx.onyazi||[]).forEach(function(s){if(!/^olcu( bilgisi|ler)?$/.test(nz(s.l)))return;
   var mm2=String(s.v).replace(/\s+/g,'').match(/(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)[xX×](\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)[xX×](\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)/);if(!mm2)return;
   ['d','D','B'].forEach(function(kk,ii){var raw=mm2[ii+1],ps=raw.split('/'),ns=ps.map(function(z){return parseFloat(z.replace(',','.'))}),nn=kk=='d'?Math.min.apply(null,ns):Math.max.apply(null,ns);if(!o[kk])o[kk]={n:nn,t:ps.length>1?ps.map(function(z){return z.replace('.',',')}).join('/'):null,l:{d:'İç Çap (d)',D:'Dış Çap (D)',B:'Genişlik (B)'}[kk],v:(ps.length>1?ps.map(function(z){return z.replace('.',',')}).join('/'):String(nn).replace('.',','))+' mm'}})});
