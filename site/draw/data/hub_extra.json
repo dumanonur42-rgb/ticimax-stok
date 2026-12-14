@@ -51,6 +51,14 @@
    "J": 135.0
   }
  },
+ "/3dacf032f-1es-koyo-teker-aks-rulmani-86759": {
+  "force": true,
+  "simple": {
+   "B": 44.5,
+   "D": 139,
+   "d": 32
+  }
+ },
  "/3dacf033f-5cs-am-koyo-teker-aks-rulmani-78705": {
   "force": true,
   "hub": {
@@ -90,6 +98,14 @@
    "J": 139.0
   }
  },
+ "/3dacf041f-1br-am-koyo-teker-aks-rulmani-78706": {
+  "force": true,
+  "simple": {
+   "B": 37,
+   "D": 75,
+   "d": 42
+  }
+ },
  "/3dacf044d-9gr-koyo-teker-aks-rulmani-86762": {
   "force": true,
   "hub": {
@@ -103,6 +119,22 @@
    "J": 154.0
   }
  },
+ "/dacf1015d-koyo-teker-aks-rulmani-87215": {
+  "force": true,
+  "simple": {
+   "B": 66,
+   "D": 135.5,
+   "d": 30
+  }
+ },
+ "/dacf1086-2-koyo-teker-aks-rulmani-87216": {
+  "force": true,
+  "simple": {
+   "B": 50,
+   "D": 140,
+   "d": 30
+  }
+ },
  "/dacf2104csh2-koyo-teker-aks-rulmani-87217": {
   "force": true,
   "hub": {
@@ -114,6 +146,14 @@
    "H": 120.0,
    "I": 79.0,
    "J": 139.0
+  }
+ },
+ "/gh-042200-gmb-teker-aks-rulmani-83131": {
+  "force": true,
+  "simple": {
+   "B": 39,
+   "D": 84,
+   "d": 42
   }
  }
 }

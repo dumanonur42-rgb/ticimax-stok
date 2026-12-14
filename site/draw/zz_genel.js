@@ -36,7 +36,7 @@ function kind(ctx){ctx=ctx||{};var a=txt(ctx),ti=nz(ctx.title);
  if(/kayis/.test(a)){if(/zaman|triger|varyator|poly|yuvarlak|kaplin/.test(a))return null;return /kanalli/.test(a)?'pk':'vk'}
  if(/x-ring/.test(ti))return 'xring';
  if(/o-ring|oring/.test(ti)&&!/back-?up|destek|destegi/.test(ti))return 'oring';
- if(/rod kece|toz kece|piston kece|u-cup|wear ring|yataklama halka|back-?up|rotary seal|buffer|\bpul\b|\bpulu\b|duz burc|igne kafesi|ic bilezigi/.test(a)&&!/manson/.test(ti))return 'halka';
+ if(/rod kece|toz kece|piston kece|u-cup|wear ring|yataklama halka|l profilli halka|back-?up|rotary seal|buffer|\bpul\b|\bpulu\b|duz burc|igne kafesi|ic bilezigi/.test(a)&&!/manson/.test(ti))return 'halka';
  if(/kompakt set|l segman/.test(ti))return 'halka';
  if((c0=='rulman'||c0=='oto rulmanlari')&&!/yatakli|yatak govde|rot basi|mafsal|saplamali|lineer|vidali|manson|somun|konik burc|kombine|flans/.test(a))return 'zarf';
  return null}

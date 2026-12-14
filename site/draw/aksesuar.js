@@ -7,13 +7,14 @@ function num(v){var m=String(v||'').replace(/\s+/g,' ').match(/^(\d+(?:[.,]\d+)?
 function f(n){return String(Math.round(n*100)/100).replace('.',',')}
 function info(ctx){
  var t=nz(ctx.title),cr=nz((ctx.crumbs||[]).join('|')),kind=null;
- if(/rulman kilit somunu/.test(t)||/rulman somunu/.test(t))kind='somun';else if(/emniyet pulu/.test(t))kind='pul';else if(/tespit bilezigi/.test(t)||/\bfrm\d/.test(t))kind='frm';else if(/segman/.test(t))kind='seg';
+ if(/rulman kilit somunu/.test(t)||/rulman somunu/.test(t))kind='somun';else if(/emniyet pulu/.test(t))kind='pul';else if(/tespit bilezigi/.test(t)||/\bfrm\d/.test(t)||/\bfe\d+\//.test(t))kind='frm';else if(/segman/.test(t))kind='seg';
  if(!kind)return null;var o={kind:kind},vals=(ctx.specs||[]).concat(ctx.onyazi||[]);
  vals.forEach(function(s){var l=nz(s.l),n=num(s.v);if(!(n>0))return;if(/dis cap/.test(l)&&!o.D)o.D=n;if(/^(genislik|kalinlik|yukseklik)/.test(l)&&!o.B)o.B=n;if(/^dis$/.test(l)&&!o.M)o.M=String(s.v).replace(/\s/g,'');if(/^d1$/.test(l)&&!o.d1)o.d1=n;if(/^d3$/.test(l)&&!o.d3)o.d3=n;if(/^b$/.test(l)&&!o.b)o.b=n});
  if(kind=='somun'){var m=String(ctx.title).match(/(?:M|Tr)(\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?)/i);if(m)o.M=(/tr/i.test(m[0])?'Tr':'M')+m[1];else{var km=String(ctx.title).match(/\bKM(\d{1,2})\b/i);if(km){var n=+km[1],dia=n?5*n+10:10,pit=n<=4?(n<=1?0.75:1):n<=10?1.5:2;if(n==2||n==3||n==4)pit=1;o.M='M'+dia+'x'+String(pit).replace('.',',')}}}
  var dd=ctx.data||{};if(dd.D>0)o.D=+dd.D;if(dd.B>0)o.B=+dd.B;if(dd.M)o.M=String(dd.M);
- if(kind=='frm'&&!(o.B>0)){var fm=String(ctx.title).match(/FRM\d+(?:[.,]\d+)?\/(\d+(?:[.,]\d+)?)/i);if(fm)o.B=parseFloat(fm[1].replace(',','.'))}
+ if(kind=='frm'&&!(o.B>0)){var fm=String(ctx.title).match(/(?:FRM|FE)\d+(?:[.,]\d+)?\/(\d+(?:[.,]\d+)?)/i);if(fm)o.B=parseFloat(fm[1].replace(',','.'))}
  if(kind=='seg')return (o.d1>0&&o.d3>0&&o.B>0&&o.b>0)?o:null;
+ if(kind=='frm'&&!(o.D>0)){var fd=String(ctx.title).match(/\bFE(\d+(?:[.,]\d+)?)\//i);if(fd)o.D=parseFloat(fd[1].replace(',','.'))}
  if(!(o.D>0&&o.B>0))return null;return o}
 function match(ctx){return !!info(ctx)}
 function draw(ctx,opt){

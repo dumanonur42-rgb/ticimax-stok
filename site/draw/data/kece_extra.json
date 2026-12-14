@@ -1,0 +1,308 @@
+{
+ "/dh207-fag-yatak-kecesi-60906": {
+  "B": 9.0,
+  "D": 64.5,
+  "d": 35.0,
+  "force": true
+ },
+ "/dh208-fag-yatak-kecesi-60907": {
+  "B": 9.0,
+  "D": 70.5,
+  "d": 40.0,
+  "force": true
+ },
+ "/dh209-fag-yatak-kecesi-60908": {
+  "B": 11.0,
+  "D": 75.5,
+  "d": 45.0,
+  "force": true
+ },
+ "/dh210-fag-yatak-kecesi-60909": {
+  "B": 11.0,
+  "D": 80.5,
+  "d": 50.0,
+  "force": true
+ },
+ "/dh211-fag-yatak-kecesi-60910": {
+  "B": 11.0,
+  "D": 85.5,
+  "d": 55.0,
+  "force": true
+ },
+ "/dh212-fag-yatak-kecesi-60911": {
+  "B": 11.0,
+  "D": 95.0,
+  "d": 60.0,
+  "force": true
+ },
+ "/dh213-fag-yatak-kecesi-60912": {
+  "B": 11.0,
+  "D": 101.0,
+  "d": 65.0,
+  "force": true
+ },
+ "/dh214-fag-yatak-kecesi-60913": {
+  "B": 13.5,
+  "D": 120.5,
+  "d": 70.0,
+  "force": true
+ },
+ "/dh216-fag-yatak-kecesi-60914": {
+  "B": 13.5,
+  "D": 116.5,
+  "d": 80.0,
+  "force": true
+ },
+ "/dh217-fag-yatak-kecesi-60915": {
+  "B": 13.5,
+  "D": 120.5,
+  "d": 85.0,
+  "force": true
+ },
+ "/dh218-fag-yatak-kecesi-60916": {
+  "B": 13.5,
+  "D": 128.5,
+  "d": 90.0,
+  "force": true
+ },
+ "/dh219-fag-yatak-kecesi-60917": {
+  "B": 14.5,
+  "D": 141.0,
+  "d": 95.0,
+  "force": true
+ },
+ "/dh220-fag-yatak-kecesi-60918": {
+  "B": 14.5,
+  "D": 147.5,
+  "d": 100.0,
+  "force": true
+ },
+ "/dh222-fag-yatak-kecesi-60919": {
+  "B": 14.5,
+  "D": 157.5,
+  "d": 110.0,
+  "force": true
+ },
+ "/dh224-fag-yatak-kecesi-60920": {
+  "B": 14.5,
+  "D": 167.5,
+  "d": 120.0,
+  "force": true
+ },
+ "/dh226-fag-yatak-kecesi-60921": {
+  "B": 16.5,
+  "D": 177.5,
+  "d": 130.0,
+  "force": true
+ },
+ "/dh228-fag-yatak-kecesi-60922": {
+  "B": 16.5,
+  "D": 187.5,
+  "d": 140.0,
+  "force": true
+ },
+ "/dh230-fag-yatak-kecesi-60923": {
+  "B": 16.5,
+  "D": 202.5,
+  "d": 150.0,
+  "force": true
+ },
+ "/dh232-fag-yatak-kecesi-60924": {
+  "B": 16.5,
+  "D": 212.5,
+  "d": 160.0,
+  "force": true
+ },
+ "/dh316-fag-yatak-kecesi-60929": {
+  "B": 14.5,
+  "D": 141.0,
+  "d": 80.0,
+  "force": true
+ },
+ "/dh320-fag-yatak-kecesi-60930": {
+  "B": 14.5,
+  "D": 167.5,
+  "d": 100.0,
+  "force": true
+ },
+ "/dh506-fag-yatak-kecesi-60932": {
+  "B": 9.0,
+  "D": 44.5,
+  "d": 25.0,
+  "force": true
+ },
+ "/dh508-fag-yatak-kecesi-60934": {
+  "B": 9.0,
+  "D": 59.5,
+  "d": 35.0,
+  "force": true
+ },
+ "/dh509-fag-yatak-kecesi-60935": {
+  "B": 11.0,
+  "D": 64.5,
+  "d": 40.0,
+  "force": true
+ },
+ "/dh510-fag-yatak-kecesi-60936": {
+  "B": 9.0,
+  "D": 70.5,
+  "d": 45.0,
+  "force": true
+ },
+ "/dh511-fag-yatak-kecesi-60937": {
+  "B": 11.0,
+  "D": 75.5,
+  "d": 50.0,
+  "force": true
+ },
+ "/dh512-fag-yatak-kecesi-60938": {
+  "B": 11.0,
+  "D": 80.5,
+  "d": 55.0,
+  "force": true
+ },
+ "/dh513-fag-yatak-kecesi-60939": {
+  "B": 11.0,
+  "D": 85.5,
+  "d": 60.0,
+  "force": true
+ },
+ "/dh515-fag-yatak-kecesi-60940": {
+  "B": 11.0,
+  "D": 95.5,
+  "d": 65.0,
+  "force": true
+ },
+ "/dh516-fag-yatak-kecesi-60941": {
+  "B": 13.5,
+  "D": 101.0,
+  "d": 70.0,
+  "force": true
+ },
+ "/dh517-fag-yatak-kecesi-60942": {
+  "B": 13.5,
+  "D": 106.0,
+  "d": 75.0,
+  "force": true
+ },
+ "/dh518-fag-yatak-kecesi-60943": {
+  "B": 11.5,
+  "D": 111.0,
+  "d": 80.0,
+  "force": true
+ },
+ "/dh519-fag-yatak-kecesi-60944": {
+  "B": 14.5,
+  "D": 141.0,
+  "d": 85.0,
+  "force": true
+ },
+ "/dh520-fag-yatak-kecesi-60945": {
+  "B": 14.5,
+  "D": 147.5,
+  "d": 90.0,
+  "force": true
+ },
+ "/dh522-fag-yatak-kecesi-60946": {
+  "B": 14.5,
+  "D": 157.5,
+  "d": 100.0,
+  "force": true
+ },
+ "/dh524-fag-yatak-kecesi-60947": {
+  "B": 14.5,
+  "D": 167.5,
+  "d": 110.0,
+  "force": true
+ },
+ "/dh526-fag-yatak-kecesi-60948": {
+  "B": 16.5,
+  "D": 177.5,
+  "d": 115.0,
+  "force": true
+ },
+ "/dh528-fag-yatak-kecesi-60949": {
+  "B": 16.5,
+  "D": 187.5,
+  "d": 125.0,
+  "force": true
+ },
+ "/dh530-fag-yatak-kecesi-60950": {
+  "B": 16.5,
+  "D": 202.5,
+  "d": 135.0,
+  "force": true
+ },
+ "/dh532-fag-yatak-kecesi-60951": {
+  "B": 16.5,
+  "D": 212.5,
+  "d": 140.0,
+  "force": true
+ },
+ "/dh608-fag-yatak-kecesi-60952": {
+  "B": 9.0,
+  "D": 70.5,
+  "d": 35.0,
+  "force": true
+ },
+ "/dh609-fag-yatak-kecesi-60953": {
+  "B": 11.0,
+  "D": 75.5,
+  "d": 40.0,
+  "force": true
+ },
+ "/dh610-fag-yatak-kecesi-60954": {
+  "B": 11.0,
+  "D": 80.5,
+  "d": 45.0,
+  "force": true
+ },
+ "/dh611-fag-yatak-kecesi-60955": {
+  "B": 11.0,
+  "D": 85.5,
+  "d": 50.0,
+  "force": true
+ },
+ "/dh612-fag-yatak-kecesi-60956": {
+  "B": 11.0,
+  "D": 95.5,
+  "d": 55.0,
+  "force": true
+ },
+ "/dh613-fag-yatak-kecesi-60957": {
+  "B": 12.0,
+  "D": 101.0,
+  "d": 60.0,
+  "force": true
+ },
+ "/dh615-fag-yatak-kecesi-60958": {
+  "B": 11.0,
+  "D": 111.0,
+  "d": 65.0,
+  "force": true
+ },
+ "/dh616-fag-yatak-kecesi-60959": {
+  "B": 14.5,
+  "D": 141.0,
+  "d": 70.0,
+  "force": true
+ },
+ "/dh617-fag-yatak-kecesi-60960": {
+  "B": 14.5,
+  "D": 147.5,
+  "d": 75.0,
+  "force": true
+ },
+ "/dh619-fag-yatak-kecesi-60961": {
+  "B": 14.5,
+  "D": 157.5,
+  "d": 85.0,
+  "force": true
+ },
+ "/dh620-fag-yatak-kecesi-60962": {
+  "B": 14.5,
+  "D": 167.5,
+  "d": 90.0,
+  "force": true
+ }
+}

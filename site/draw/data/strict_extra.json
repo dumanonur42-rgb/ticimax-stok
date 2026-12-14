@@ -61,6 +61,18 @@
   "d": 42,
   "force": true
  },
+ "/hj228-e-fag-l-halka-aci-bilezigi-61170": {
+  "B": 18,
+  "D": 180.2,
+  "d": 140,
+  "force": true
+ },
+ "/hj328-e-fag-l-halka-aci-bilezigi-61171": {
+  "B": 25,
+  "D": 196,
+  "d": 140,
+  "force": true
+ },
  "/honda-spacy-110-sanziman-rulmani-6022-ddu-nsk-23156": {
   "B": 12,
   "D": 44,
@@ -73,10 +85,35 @@
   "d": 22,
   "force": true
  },
+ "/jd174-95-4037-cnjdb-forklift-rulmani-82789": {
+  "B": 95,
+  "C": 71,
+  "D": 174,
+  "d": 80,
+  "force": true
+ },
+ "/paf2015p10-bms-kaymali-burc-92146": {
+  "B": 15,
+  "D": 23,
+  "d": 20,
+  "force": true
+ },
+ "/paf2520p10-bms-kaymali-burc-92147": {
+  "B": 20,
+  "D": 28,
+  "d": 25,
+  "force": true
+ },
  "/pap2020p10-bms-kaymali-burc-92151": {
   "B": 20,
   "D": 23,
   "d": 20,
+  "force": true
+ },
+ "/pfdl-2410-cnjdb-forklift-rulmani-82797": {
+  "B": 23,
+  "D": 24,
+  "d": 10,
   "force": true
  },
  "/pu115327rr1h-koyo-gergi-rulmani-79074": {
@@ -147,6 +184,12 @@
   "B": 56,
   "D": 516,
   "d": 325,
+  "force": true
+ },
+ "/w6r078arj9y-koyo-su-pompasi-devirdaim-rulmani-79110": {
+  "D": 30,
+  "L": 77.7,
+  "d": 12,
   "force": true
  },
  "/wns-2500-15mm-imb-su-pompasi-rulmani-93012": {

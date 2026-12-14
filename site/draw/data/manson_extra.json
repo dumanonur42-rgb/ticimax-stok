@@ -724,6 +724,11 @@
   "d": 19.05,
   "force": true
  },
+ "/rhp-he306-1-rulman-adaptor-mansonu-1-mm-104526": {
+  "B": 31,
+  "d": 25.4,
+  "force": true
+ },
  "/rhp-he306-1516-rulman-adaptor-mansonu-1516-inc-104524": {
   "B": 31,
   "d": 23.812,
@@ -772,6 +777,11 @@
  "/rhp-he311-1.1516-rulman-adaptor-mansonu-1-1516-inc-104559": {
   "B": 45,
   "d": 49.212,
+  "force": true
+ },
+ "/rhp-he311-2-rulman-adaptor-mansonu-2-mm-104561": {
+  "B": 45,
+  "d": 50.8,
   "force": true
  }
 }
