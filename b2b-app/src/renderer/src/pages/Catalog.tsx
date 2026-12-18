@@ -2,7 +2,7 @@ import type { CatalogProduct, Facets, Perm, Product, ProductFilter, Currency } f
 import { hasPerm } from '@shared/perms'
 import { effectivePrice } from '@shared/pricing'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft, Copy, Download, Filter, MapPin, Plus, Search, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft, Copy, Download, Filter, LayoutGrid, List, MapPin, Plus, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ProductDrawer } from '@/components/ProductDrawer'
 import { ProductEditor } from '@/components/ProductEditor'
@@ -48,6 +48,7 @@ interface Column {
 
 const COLUMNS: Column[] = [
   { key: 'pick', label: '', min: 36 },
+  { key: 'photo', label: '', min: 56, drop: 6 },
   { key: 'shelf', label: 'Raf', min: 240, drop: 4, sort: 'shelf', perm: 'shelf' },
   { key: 'sku', label: 'Ürün Kodu', min: 194, grow: 1.6, sort: 'sku' },
   { key: 'brand', label: 'Marka', min: 96, grow: 0.6, drop: 5 },
@@ -65,8 +66,20 @@ function boxClass(box: string): string {
   return c === 'Kutulu' ? 'kutulu' : c === 'Kutusuz' ? 'kutusuz' : ''
 }
 
+/** Clean product photo, or a neutral bearing ring when the product has none (or it fails to load). */
+function ProductPhoto({ src }: { src: string }): ReactNode {
+  const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [src])
+  if (!src || failed) return <span className="photo-none" aria-hidden />
+  return <img src={src} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setFailed(true)} />
+}
+
 /** Horizontal padding of `.vgrid-head` / `.vrow` (4px each side). */
 const GRID_PAD = 8
+
+const VIEW_KEY = 'catalog-view'
+const CARD_MIN = 216
+const CARD_GAP = 14
 
 /** Drops the lowest-priority columns until the minimum widths fit into `width`. */
 function fitColumns(all: Column[], width: number): Column[] {
@@ -95,6 +108,7 @@ function useDebounced<T>(value: T, ms: number): T {
 
 export function Catalog(): ReactNode {
   const { settings, session, toast } = useApp()
+  const catalogQuery = useApp((state) => state.catalogQuery)
   const addToCart = useCart((s) => s.add)
   const isAdmin = session?.user.role === 'admin'
   const canShelf = hasPerm(session?.user, 'shelf')
@@ -102,7 +116,12 @@ export function Catalog(): ReactNode {
   const priceOf = (prod: Product): { price: number | null; currency: Currency; source: 'manual' | 'auto' | null } => effectivePrice(prod, settings ?? {})
   const threshold = settings?.low_stock_threshold ?? 5
 
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(catalogQuery)
+  useEffect(() => {
+    if (!catalogQuery) return
+    setQ(catalogQuery)
+    useApp.setState({ catalogQuery: '' })
+  }, [catalogQuery])
   const lastLoggedSearch = useRef('')
   useEffect(() => {
     const query = q.trim()
@@ -210,21 +229,35 @@ export function Catalog(): ReactNode {
     [fullFilter, toast]
   )
 
-  const rowH = settings?.density === 'compact' ? 34 : 44
+  const [view, setView] = useState<'list' | 'card'>(() => (localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'))
+  const chooseView = (next: 'list' | 'card'): void => {
+    setView(next)
+    localStorage.setItem(VIEW_KEY, next)
+  }
+  const [gridW, setGridW] = useState(() => window.innerWidth)
+  const [preview, setPreview] = useState<{ src: string; x: number; y: number } | null>(null)
+  const cardView = view === 'card'
+  // Cards are laid out in virtual rows of `perRow`; the list keeps one product per row.
+  const perRow = cardView ? Math.max(1, Math.floor((gridW - CARD_GAP) / (CARD_MIN + CARD_GAP))) : 1
+  const rowH = cardView ? (showPrices ? 348 : 312) : settings?.density === 'compact' ? 40 : 52
   const virt = useVirtualizer({
-    count: total,
+    count: Math.ceil(total / perRow),
     getScrollElement: () => bodyRef.current,
     estimateSize: () => rowH,
-    overscan: 12
+    overscan: cardView ? 3 : 12
   })
+  useEffect(() => {
+    virt.measure()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rowH, perRow])
   const vItems = virt.getVirtualItems()
   useEffect(() => {
     const needed = new Set<number>()
-    for (const v of vItems) if (!rows.has(v.index)) needed.add(Math.floor(v.index / PAGE))
+    for (const v of vItems)
+      for (let index = v.index * perRow; index < Math.min(total, (v.index + 1) * perRow); index++) if (!rows.has(index)) needed.add(Math.floor(index / PAGE))
     needed.forEach(loadPage)
-  }, [vItems, rows, loadPage])
+  }, [vItems, rows, loadPage, perRow, total])
 
-  const [gridW, setGridW] = useState(() => window.innerWidth)
   useEffect(() => {
     const el = bodyRef.current
     if (!el) return
@@ -366,10 +399,12 @@ export function Catalog(): ReactNode {
       e.preventDefault()
       const next = Math.min(total - 1, Math.max(0, activeIdx + n))
       setActiveIdx(next)
-      virt.scrollToIndex(next, { align: 'auto' })
+      virt.scrollToIndex(Math.floor(next / perRow), { align: 'auto' })
     }
-    if (e.key === 'ArrowDown') move(1)
-    else if (e.key === 'ArrowUp') move(-1)
+    if (e.key === 'ArrowDown') move(perRow)
+    else if (e.key === 'ArrowUp') move(-perRow)
+    else if (cardView && e.key === 'ArrowRight') move(1)
+    else if (cardView && e.key === 'ArrowLeft') move(-1)
     else if (e.key === 'PageDown') move(20)
     else if (e.key === 'PageUp') move(-20)
     else if (e.key === 'Home') move(-total)
@@ -563,6 +598,14 @@ export function Catalog(): ReactNode {
           <span id="search-help" className="sr-only">
             Yazdıkça sonuçlar filtrelenir. Aşağı ok ile listeye geçebilirsiniz.
           </span>
+          <div className="view-toggle" role="group" aria-label="Ürün görünümü">
+            <button type="button" className={cardView ? '' : 'active'} aria-pressed={!cardView} onClick={() => chooseView('list')}>
+              <List size={16} aria-hidden /> Liste
+            </button>
+            <button type="button" className={cardView ? 'active' : ''} aria-pressed={cardView} onClick={() => chooseView('card')}>
+              <LayoutGrid size={16} aria-hidden /> Kart
+            </button>
+          </div>
           <label className="row small" style={{ gap: 6 }}>
             <span className="muted">Sırala</span>
             <select
@@ -684,7 +727,7 @@ export function Catalog(): ReactNode {
           </div>
         )}
 
-        <div className="vgrid" style={{ ['--cols' as string]: gridCols }}>
+        <div className={`vgrid${cardView ? ' cards' : ''}`} style={{ ['--cols' as string]: gridCols, ['--row-h' as string]: `${rowH}px` }}>
           <div className="vgrid-head" role="row">
             {cols.map((c) => (
               <div key={c.key} role="columnheader" aria-sort={filter.sort === c.sort ? (filter.sortDir === 'desc' ? 'descending' : 'ascending') : undefined} className={c.align === 'right' ? 'right' : ''}>
@@ -727,7 +770,72 @@ export function Catalog(): ReactNode {
               </div>
             )}
             <div style={{ height: virt.getTotalSize(), position: 'relative' }}>
-              {vItems.map((v) => {
+              {cardView && vItems.map((v) => (
+                <div key={v.key} className="pcard-row" role="row" style={{ transform: `translateY(${v.start}px)`, height: v.size, gridTemplateColumns: `repeat(${perRow}, minmax(0, 1fr))` }}>
+                  {Array.from({ length: Math.min(perRow, total - v.index * perRow) }, (_, offset) => {
+                    const index = v.index * perRow + offset
+                    const p = rows.get(index)
+                    if (!p) return <div key={index} className="pcard loading" role="gridcell" />
+                    const brand = brandOrigin(p.brand)
+                    const price = priceOf(p)
+                    return (
+                      <div
+                        key={index}
+                        id={`prow-${index}`}
+                        className={`pcard${p.active ? '' : ' inactive'}${picked.has(p.id) ? ' picked' : ''}`}
+                        role="gridcell"
+                        tabIndex={-1}
+                        aria-selected={index === activeIdx}
+                        onClick={() => {
+                          setActiveIdx(index)
+                          bodyRef.current?.focus()
+                          setSelected(p)
+                        }}
+                      >
+                        <input
+                          className="pcard-pick"
+                          type="checkbox"
+                          checked={picked.has(p.id)}
+                          onChange={() => togglePicked(p)}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setActiveIdx(index)
+                          }}
+                          aria-label={`${p.sku} seç`}
+                        />
+                        <div className="pcard-photo"><ProductPhoto src={p.image} /></div>
+                        <div className="pcard-body">
+                          <div className="pcard-top">
+                            <span className="pcard-brand" title={p.brand}>{brand.base}{brand.condition ? ` · ${brand.condition}` : ''}</span>
+                            <StockPill stock={p.stock} threshold={threshold} unit={p.unit} />
+                          </div>
+                          <span className="pcard-sku" title={`${p.sku} · ${p.name}`}>{p.sku}</span>
+                          <span className="pcard-meta">
+                            {p.d_inner != null || p.d_outer != null || p.width != null ? `${num(p.d_inner)}×${num(p.d_outer)}×${num(p.width)}` : ''}
+                            {p.box && <span className={`box-tag ${boxClass(p.box)}`}>{p.box}</span>}
+                          </span>
+                          <div className="pcard-foot">
+                            {showPrices && (price.price != null ? <b className="pcard-price">{money(price.price, price.currency)}</b> : <span className="badge low">Fiyat sorunuz</span>)}
+                            <button
+                              className="btn sm primary cart-btn"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                addToCart(p)
+                                toast(`${p.sku} sepete eklendi.`, 'success')
+                              }}
+                              aria-label={`${p.sku} sepete ekle`}
+                              disabled={(p.stock <= 0 && !isAdmin) || price.price == null}
+                            >
+                              <Plus size={16} aria-hidden /> Sepet
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              ))}
+              {!cardView && vItems.map((v) => {
                 const p = rows.get(v.index)
                 const isActive = v.index === activeIdx
                 if (!p)
@@ -782,6 +890,20 @@ export function Catalog(): ReactNode {
                         aria-label={`${p.sku} seç`}
                       />
                     </div>
+                    {has.has('photo') && (
+                      <div
+                        className="cell photo-cell"
+                        role="gridcell"
+                        onMouseEnter={(e) => {
+                          if (!p.image) return
+                          const box = e.currentTarget.getBoundingClientRect()
+                          setPreview({ src: p.image, x: box.right + 8, y: Math.min(box.top - 60, window.innerHeight - 250) })
+                        }}
+                        onMouseLeave={() => setPreview(null)}
+                      >
+                        <ProductPhoto src={p.image} />
+                      </div>
+                    )}
                     {has.has('shelf') && (
                       <div className="cell shelf-cell" role="gridcell">
                         {shelfNames.length > 0 ? <div className="shelf-summary" title={locationTitle} aria-label={locationTitle || 'Raf bilgisi yok'}>
@@ -859,8 +981,9 @@ export function Catalog(): ReactNode {
           </div>
           <div className="toolbar small muted" style={{ borderTop: '1px solid var(--border)', borderBottom: 0, padding: '6px 14px' }} aria-live="polite">
             {loading ? 'Aranıyor…' : `${num(total)} ürün`}
-            {activeIdx < total && total > 0 && <span className="faint"> · {num(activeIdx + 1)}. satır</span>}
+            {activeIdx < total && total > 0 && <span className="faint"> · {num(activeIdx + 1)}. {cardView ? 'ürün' : 'satır'}</span>}
             <span className="spacer" />
+            {preview && <img className="photo-preview" src={preview.src} alt="" style={{ left: preview.x, top: Math.max(8, preview.y) }} />}
             <span className="faint">↑↓ gezin · Boşluk seç · Ctrl+C kopyala · Enter ayrıntı · + sepete ekle</span>
           </div>
         </div>
