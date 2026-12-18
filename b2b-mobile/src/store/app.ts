@@ -126,6 +126,8 @@ interface AppState {
   products: Product[]
   catalogBrands: string[]
   catalogDimensions: DimensionFilters
+  /** Search text handed from the home page to the next opening of the catalog. */
+  catalogQuery: string
   online: boolean
   syncBusy: boolean
   toast: string
@@ -139,6 +141,7 @@ interface AppState {
   setCustomers: (customers: Customer[]) => void
   setProducts: (products: Product[]) => void
   setCatalogFilters: (brands: string[], dimensions: DimensionFilters) => void
+  setCatalogQuery: (query: string) => void
   setOnline: (online: boolean) => void
   setSyncBusy: (busy: boolean) => void
   showToast: (toast: string) => void
@@ -157,6 +160,7 @@ export const useApp = create<AppState>((set) => ({
   products: [],
   catalogBrands: [],
   catalogDimensions: { dMin: null, dMax: null, DMin: null, DMax: null, bMin: null, bMax: null },
+  catalogQuery: '',
   online: navigator.onLine,
   syncBusy: false,
   toast: '',
@@ -175,6 +179,7 @@ export const useApp = create<AppState>((set) => ({
   setCustomers: (customers) => set({ customers }),
   setProducts: (products) => set((state) => ({ products: applyPricePolicy(products, state.settings) })),
   setCatalogFilters: (catalogBrands, catalogDimensions) => set({ catalogBrands, catalogDimensions }),
+  setCatalogQuery: (catalogQuery) => set({ catalogQuery }),
   setOnline: (online) => set({ online }),
   setSyncBusy: (syncBusy) => set({ syncBusy }),
   showToast: (toast) => set({ toast }),

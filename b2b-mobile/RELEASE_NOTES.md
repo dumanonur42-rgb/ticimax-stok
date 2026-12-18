@@ -1,5 +1,10 @@
 # Sürüm notları
 
+## 1.0.12
+
+- Ana sayfa yenilendi: Yamansa logolu karşılama bandı, arama ve sepet kısayolu, vitrin ve kampanya görselleri, kampanyalı ürünler, yeni "Bize ulaşın" alanı.
+- Ürün listesinde (Tablo ve Kart) ve ürün bilgisinde ürün fotoğrafları; fotoğrafı olmayan üründe sade bir işaret gösterilir.
+
 ## 1.0.10
 
 - Giriş ekranı yenilendi; uygulamadan "Kayıt ol" ile bayilik başvurusu yapılabilir.

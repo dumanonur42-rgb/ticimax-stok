@@ -1,4 +1,4 @@
-import { SUPPORT_PHONE, type Settings } from '@shared/types'
+import { EMPTY_SHOWCASE, SUPPORT_PHONE, type Settings } from '@shared/types'
 
 const SHOW_PRICES_CACHE = 'yb2b.showPricesToDealers'
 
@@ -24,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   company_web: 'yamansarulman.com',
   default_currency: 'TRY',
   brand_aliases: {},
+  showcase: EMPTY_SHOWCASE,
   rate_usd: 0,
   rate_eur: 0,
   vat_pct: 20,
@@ -58,6 +59,7 @@ export const SHARED_SETTING_KEYS = new Set<keyof Settings>([
   'price_preference',
   'auto_disable_on_manual',
   'card_price_pct',
+  'showcase',
   'min_version_android',
   'min_version_ios',
   'min_version_windows'
