@@ -7418,6 +7418,7 @@ dialog.update-dialog {
   opacity: 1;
 }
 .pcard-photo {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: grid;
@@ -7426,8 +7427,10 @@ dialog.update-dialog {
   background: radial-gradient(70% 70% at 50% 45%, #fff 0, #f3f6fa 100%);
 }
 .pcard-photo img {
-  max-width: 100%;
-  max-height: 100%;
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
   object-fit: contain;
   mix-blend-mode: multiply;
 }
