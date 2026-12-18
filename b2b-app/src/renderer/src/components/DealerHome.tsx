@@ -113,11 +113,13 @@ export function CampaignProducts({ showPrices, onOpen }: { showPrices: boolean; 
         .then((found) => {
           if (!active) return
           const order = new Map(wanted.map((sku, index) => [normalize(sku), index]))
+          const exact = new Set(wanted.map((sku) => sku.toLocaleUpperCase('tr')))
+          const rank = (product: Product): number => (exact.has(product.sku.toLocaleUpperCase('tr')) ? 0 : 2) + (product.stock > 0 ? 0 : 1)
           const seen = new Set<string>()
           setProducts(
             found
               .filter((product) => product.active && order.has(normalize(product.sku)))
-              .sort((a, b) => (order.get(normalize(a.sku)) ?? 0) - (order.get(normalize(b.sku)) ?? 0) || Number(b.stock > 0) - Number(a.stock > 0))
+              .sort((a, b) => (order.get(normalize(a.sku)) ?? 0) - (order.get(normalize(b.sku)) ?? 0) || rank(a) - rank(b))
               .filter((product) => !seen.has(normalize(product.sku)) && !!seen.add(normalize(product.sku)))
           )
         })
