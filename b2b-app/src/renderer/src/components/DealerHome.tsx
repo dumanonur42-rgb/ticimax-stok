@@ -1,6 +1,6 @@
 import { bannerVisible, EMPTY_SHOWCASE, SUPPORT_CONTACTS, type Product, type ShowcaseBanner } from '@shared/types'
 import { effectivePrice } from '@shared/pricing'
-import { brandOrigin } from '@shared/identity'
+import { brandOrigin, normalize } from '@shared/identity'
 import { ArrowRight, Phone, Search, ShoppingCart } from 'lucide-react'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import mark from '@/assets/mark.png'
@@ -112,12 +112,13 @@ export function CampaignProducts({ showPrices, onOpen }: { showPrices: boolean; 
       api('products:bySkus', wanted)
         .then((found) => {
           if (!active) return
-          const order = new Map(wanted.map((sku, index) => [sku.toLocaleUpperCase('tr'), index]))
+          const order = new Map(wanted.map((sku, index) => [normalize(sku), index]))
           const seen = new Set<string>()
           setProducts(
             found
-              .filter((product) => product.active && order.has(product.sku.toLocaleUpperCase('tr')) && !seen.has(product.sku) && !!seen.add(product.sku))
-              .sort((a, b) => (order.get(a.sku.toLocaleUpperCase('tr')) ?? 0) - (order.get(b.sku.toLocaleUpperCase('tr')) ?? 0))
+              .filter((product) => product.active && order.has(normalize(product.sku)))
+              .sort((a, b) => (order.get(normalize(a.sku)) ?? 0) - (order.get(normalize(b.sku)) ?? 0) || Number(b.stock > 0) - Number(a.stock > 0))
+              .filter((product) => !seen.has(normalize(product.sku)) && !!seen.add(normalize(product.sku)))
           )
         })
         .catch(() => undefined)
@@ -152,7 +153,7 @@ export function CampaignProducts({ showPrices, onOpen }: { showPrices: boolean; 
               role="button"
               tabIndex={0}
               onClick={() => onOpen(product)}
-              onKeyDown={(event) => event.key === 'Enter' && onOpen(product)}
+              onKeyDown={(event) => event.key === 'Enter' && event.target === event.currentTarget && onOpen(product)}
             >
               {off > 0 && <span className="of">%{off} indirim</span>}
               <div className="ph">{product.image ? <img src={product.image} alt="" loading="lazy" draggable={false} /> : <span className="none" aria-hidden />}</div>
