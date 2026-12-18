@@ -948,7 +948,9 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
   const catalogError = products.length === 0 && catalogStatus === 'error'
   const cartCount = useCart((state) => state.lines.length)
   const openSearch = (query: string): void => {
-    useApp.getState().setCatalogQuery(query)
+    const app = useApp.getState()
+    app.setCatalogFilters([], { dMin: null, dMax: null, DMin: null, DMax: null, bMin: null, bMax: null })
+    app.setCatalogQuery(query)
     onNavigate('products')
   }
   const openProducts = (): void => {
