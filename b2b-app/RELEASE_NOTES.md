@@ -4,6 +4,12 @@ Her sürüm `## <sürüm>` başlığı altında, kullanıcıya yönelik Türkçe
 Bu bölüm CI tarafından GitHub Release açıklamasına kopyalanır; uygulama içinde gösterilmez. Yalnızca yöneticiyi ilgilendiren maddeler
 `[yönetici]` ile başlar; bayilere gösterilmez. Bayiyi ilgilendiren madde yoksa bölüm boş kalır.
 
+## 1.0.49
+
+- Ana sayfada Markalar şeridi: markaya tıklayınca o markanın ürünleri açılır.
+- Ürünler ekranı, arama kutusu boşken en çok stoklu üründen başlar; arama yazılınca uygunluk sıralamasına döner.
+- Kart görünümünde markalar logolarıyla gösterilir.
+
 ## 1.0.48
 
 - Ana sayfa yenilendi: yeni karşılama alanı ve içinden ürün arama, vitrin ve kampanya alanları, kampanyalı ürünler, yeni "Bize ulaşın" bölümü.
