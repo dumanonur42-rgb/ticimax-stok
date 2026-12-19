@@ -949,6 +949,7 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
   const catalogError = products.length === 0 && catalogStatus === 'error'
   const cartCount = useCart((state) => state.lines.length)
   const openSearch = (query: string): void => {
+    if (!query.trim()) return onNavigate('products')
     const app = useApp.getState()
     app.setCatalogFilters([], { dMin: null, dMax: null, DMin: null, DMax: null, bMin: null, bMax: null })
     app.setCatalogQuery(query)
@@ -1067,7 +1068,7 @@ function HomeBrands({ products, onOpen }: { products: Product[]; onOpen: (brands
       const logo = brandLogo(base)
       if (!logo || logo.flag) continue
       const group = groups.get(logo.src) ?? { base, src: logo.src, names: new Set<string>(), stock: 0 }
-      group.names.add(product.brand)
+      group.names.add(normalize(base))
       group.stock += 1
       groups.set(logo.src, group)
     }
@@ -1152,7 +1153,8 @@ function ProductsPage({ entries, variantIndex, settings, session, loading, onToa
     return cancelActivitySearch
   }, [query])
   const results = useMemo(() => {
-    if (!sort) return searchResult.matches
+    // With nothing typed there is no relevance to rank by: the fullest shelves come first.
+    if (!sort) return query.trim() ? searchResult.matches : [...searchResult.matches].sort((a, b) => b.stock - a.stock)
     const direction = sort.direction === 'asc' ? 1 : -1
     return [...searchResult.matches].sort((a, b) => {
       const left = a[sort.key]
@@ -1162,7 +1164,7 @@ function ProductsPage({ entries, variantIndex, settings, session, loading, onToa
         : Number(left ?? 0) - Number(right ?? 0)
       return comparison * direction
     })
-  }, [searchResult.matches, sort])
+  }, [searchResult.matches, sort, query])
   const searchMs = searchResult.elapsed
   const getItemKey = useCallback((index: number) => results[index].id, [results])
   const virtualizer = useVirtualizer({
