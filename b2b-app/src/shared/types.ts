@@ -49,6 +49,8 @@ export interface ProductFilter {
   type?: string[]
   seal?: string[]
   inStock?: boolean
+  /** Facets only: return every brand instead of the top 60. */
+  allBrands?: boolean
   dInner?: [number | null, number | null]
   dOuter?: [number | null, number | null]
   width?: [number | null, number | null]

@@ -99,11 +99,12 @@ export function ShowcaseBanners(): ReactNode {
 /** The makers with the most products in stock, as logo tiles that open the catalog filtered to that maker. */
 export function HomeBrands(): ReactNode {
   const openBrands = useApp((state) => state.openBrands)
+  const [all, setAll] = useState(false)
   const [facet, setFacet] = useState<FacetValue[]>([])
   useEffect(() => {
     let active = true
     const load = (): void => {
-      api('products:facets', { inStock: true })
+      api('products:facets', { inStock: true, allBrands: true })
         .then((facets) => active && setFacet(facets.brand))
         .catch(() => undefined)
     }
@@ -125,14 +126,21 @@ export function HomeBrands(): ReactNode {
       group.count += count
       groups.set(logo.src, group)
     }
-    return [...groups.values()].sort((a, b) => b.count - a.count).slice(0, 12)
+    return [...groups.values()].sort((a, b) => b.count - a.count)
   }, [facet])
   if (brands.length < 4) return null
   return (
-    <section className="mk6" aria-labelledby="mk6-title">
-      <h3 id="mk6-title">Markalar</h3>
+    <section className={`mk6${all ? ' all' : ''}`} aria-labelledby="mk6-title">
+      <header>
+        <h3 id="mk6-title">Markalar</h3>
+        {brands.length > 12 && (
+          <button type="button" className="mk6-more" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? 'Daha az göster' : `Tüm markalar (${brands.length})`}
+          </button>
+        )}
+      </header>
       <div>
-        {brands.map((brand) => (
+        {(all ? brands : brands.slice(0, 12)).map((brand) => (
           <button key={brand.src} type="button" onClick={() => openBrands(brand.names)} title={`${brand.base} ürünleri`} aria-label={`${brand.base} ürünleri`}>
             <img src={brand.src} alt="" draggable={false} />
           </button>

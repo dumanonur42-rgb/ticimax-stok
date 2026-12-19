@@ -57,13 +57,16 @@
 .b6.sb .pi{height:112%;right:-7%;top:-6%}
 .b6.sa h3,.b6.sb h3{font-size:1.2rem;max-width:62%}.b6.sa p,.b6.sb p{max-width:60%}
 /* brands */
-.mk6{display:flex;align-items:center;gap:18px;padding:14px 20px;border-radius:18px;background:var(--bg-elev);border:1px solid var(--border-soft)}
+.mk6{display:flex;flex-direction:column;gap:12px;padding:14px 20px 16px;border-radius:18px;background:var(--bg-elev);border:1px solid var(--border-soft)}
+.mk6 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mk6 h3{margin:0;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
-.mk6>div{flex:1;min-width:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
-.mk6 button{min-width:0;height:48px;display:grid;place-items:center;padding:0;border-radius:12px;background:#fff;border:1px solid #e3e8f1;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
-.mk6 button:hover,.mk6 button:focus-visible{transform:translateY(-2px);border-color:#9db7e0;box-shadow:0 10px 18px -12px rgba(11,42,91,.5)}
+.mk6 .mk6-more{color:var(--dh-ink);font-weight:700;font-size:.84rem;white-space:nowrap;border:1px solid var(--border-soft);border-radius:99px;padding:6px 14px;background:var(--bg-elev);cursor:pointer}
+.mk6 .mk6-more:hover,.mk6 .mk6-more:focus-visible{border-color:#9db7e0}
+.mk6>div{min-width:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.mk6>div button{min-width:0;height:48px;display:grid;place-items:center;padding:0;border-radius:12px;background:#fff;border:1px solid #e3e8f1;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.mk6>div button:hover,.mk6>div button:focus-visible{transform:translateY(-2px);border-color:#9db7e0;box-shadow:0 10px 18px -12px rgba(11,42,91,.5)}
 .mk6 img{max-width:78%;max-height:32px;object-fit:contain}
-@media(max-width:1280px){.mk6{flex-direction:column;align-items:stretch;gap:10px}.mk6>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1280px){.mk6>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:700px){.mk6>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* section head */
 .v6 .sh6{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 14px}
