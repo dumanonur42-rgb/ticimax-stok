@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 1.0.14
+
+- Ana sayfadaki Markalar bölümü "Tümü" düğmesiyle genişler ve stokta ürünü olan tüm markaları gösterir.
+
 ## 1.0.13
 
 - Ana sayfa: sade karşılama satırı, yeni vitrin düzeni (ürün fotoğrafı ve yazı ayrı), kampanya kutularında fotoğraf üstte yazı altta.
