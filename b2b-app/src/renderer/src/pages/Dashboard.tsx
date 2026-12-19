@@ -4,7 +4,7 @@ import { hasPerm } from '@shared/perms'
 import { AlertTriangle, Boxes, ClipboardList, PackageCheck, PackageX, ShoppingCart, UserCheck, Users } from 'lucide-react'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { ContactCard } from '@/components/ContactCard'
-import { CampaignProducts, ContactBand, ShowcaseBanners, WelcomeBand } from '@/components/DealerHome'
+import { CampaignProducts, ContactBand, HomeBrands, ShowcaseBanners, WelcomeBand } from '@/components/DealerHome'
 import { ProductDrawer } from '@/components/ProductDrawer'
 import { ProductEditor } from '@/components/ProductEditor'
 import { Empty, LoadError, Spinner } from '@/components/ui'
@@ -66,6 +66,7 @@ export function Dashboard(): ReactNode {
         {loadWarning}
         <WelcomeBand name={session?.customer?.name ?? ''} cartCount={cartCount} />
         <ShowcaseBanners />
+        <HomeBrands />
         <CampaignProducts showPrices={showPrices} onOpen={setSelected} />
         <ContactBand />
         <div className="grid g4">

@@ -109,6 +109,7 @@ function useDebounced<T>(value: T, ms: number): T {
 export function Catalog(): ReactNode {
   const { settings, session, toast } = useApp()
   const catalogQuery = useApp((state) => state.catalogQuery)
+  const catalogBrands = useApp((state) => state.catalogBrands)
   const addToCart = useCart((s) => s.add)
   const isAdmin = session?.user.role === 'admin'
   const canShelf = hasPerm(session?.user, 'shelf')
@@ -133,7 +134,13 @@ export function Catalog(): ReactNode {
     return () => window.clearTimeout(timer)
   }, [q])
   const dq = useDebounced(q, 120)
-  const [filter, setFilter] = useState<Omit<ProductFilter, 'q' | 'offset' | 'limit'>>({ sort: 'relevance', sortDir: 'asc' })
+  const [filter, setFilter] = useState<Omit<ProductFilter, 'q' | 'offset' | 'limit'>>({ sort: 'relevance', sortDir: 'asc', ...(catalogBrands ? { brand: catalogBrands } : {}) })
+  useEffect(() => {
+    if (!catalogBrands) return
+    setQ('')
+    setFilter({ sort: 'relevance', sortDir: 'asc', brand: catalogBrands })
+    useApp.setState({ catalogBrands: null })
+  }, [catalogBrands])
   const [showFilters, setShowFilters] = useState(true)
   const [facetQ, setFacetQ] = useState<Partial<Record<FacetKey, string>>>({})
   const [facetMore, setFacetMore] = useState<Partial<Record<FacetKey, boolean>>>({})

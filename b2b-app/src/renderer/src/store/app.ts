@@ -22,6 +22,8 @@ interface AppState {
   pageParam: number | null
   /** Search text handed to the catalog by a home page banner or the welcome search box. */
   catalogQuery: string
+  /** Brand filter handed to the catalog by the home page brand strip; null when nothing is pending. */
+  catalogBrands: string[] | null
   toasts: Toast[]
   sidebarCollapsed: boolean
   setSession: (s: Session | null) => void
@@ -29,6 +31,7 @@ interface AppState {
   updateSettings: (patch: Partial<Settings>) => Promise<void>
   go: (page: Page, param?: number | null) => void
   openCatalog: (query: string) => void
+  openBrands: (brands: string[]) => void
   toast: (text: string, kind?: Toast['kind']) => void
   dismissToast: (id: number) => void
   toggleSidebar: () => void
@@ -43,6 +46,7 @@ export const useApp = create<AppState>()((set, get) => ({
   page: 'dashboard',
   pageParam: null,
   catalogQuery: '',
+  catalogBrands: null,
   toasts: [],
   sidebarCollapsed: false,
   setSession: (session) => set({ session }),
@@ -60,6 +64,7 @@ export const useApp = create<AppState>()((set, get) => ({
   },
   go: (page, param = null) => set({ page, pageParam: param }),
   openCatalog: (query) => set({ page: 'catalog', pageParam: null, catalogQuery: query.trim() }),
+  openBrands: (brands) => set({ page: 'catalog', pageParam: null, catalogQuery: '', catalogBrands: brands }),
   toast: (text, kind = 'info') => {
     const key = `${kind}:${text}`
     const now = Date.now()

@@ -1,11 +1,12 @@
-import { bannerVisible, EMPTY_SHOWCASE, SUPPORT_CONTACTS, type Product, type ShowcaseBanner } from '@shared/types'
+import { bannerVisible, EMPTY_SHOWCASE, SUPPORT_CONTACTS, type FacetValue, type Product, type ShowcaseBanner } from '@shared/types'
 import { effectivePrice } from '@shared/pricing'
 import { brandOrigin, normalize } from '@shared/identity'
 import { ArrowRight, Phone, Search, ShoppingCart } from 'lucide-react'
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import mark from '@/assets/mark.png'
 import { WhatsAppIcon } from '@/components/ContactCard'
 import { api, onEvent } from '@/lib/api'
+import { brandLogo } from '@/lib/brandLogos'
 import { money } from '@/lib/format'
 import { useApp, useCart } from '@/store/app'
 import '@/pages/dealer-home.css'
@@ -92,6 +93,52 @@ export function ShowcaseBanners(): ReactNode {
         <Banner key={index} banner={tile} kind={index === 0 ? 'sa' : 'sb'} />
       ))}
     </div>
+  )
+}
+
+/** The makers with the most products in stock, as logo tiles that open the catalog filtered to that maker. */
+export function HomeBrands(): ReactNode {
+  const openBrands = useApp((state) => state.openBrands)
+  const [facet, setFacet] = useState<FacetValue[]>([])
+  useEffect(() => {
+    let active = true
+    const load = (): void => {
+      api('products:facets', { inStock: true })
+        .then((facets) => active && setFacet(facets.brand))
+        .catch(() => undefined)
+    }
+    load()
+    const off = onEvent('products:changed', load)
+    return () => {
+      active = false
+      off()
+    }
+  }, [])
+  const brands = useMemo(() => {
+    const groups = new Map<string, { base: string; src: string; names: string[]; count: number }>()
+    for (const { value, count } of facet) {
+      const { base } = brandOrigin(value)
+      const logo = brandLogo(base)
+      if (!logo || logo.flag) continue
+      const group = groups.get(logo.src) ?? { base, src: logo.src, names: [], count: 0 }
+      group.names.push(value)
+      group.count += count
+      groups.set(logo.src, group)
+    }
+    return [...groups.values()].sort((a, b) => b.count - a.count).slice(0, 12)
+  }, [facet])
+  if (brands.length < 4) return null
+  return (
+    <section className="mk6" aria-labelledby="mk6-title">
+      <h3 id="mk6-title">Markalar</h3>
+      <div>
+        {brands.map((brand) => (
+          <button key={brand.src} type="button" onClick={() => openBrands(brand.names)} title={`${brand.base} ürünleri`} aria-label={`${brand.base} ürünleri`}>
+            <img src={brand.src} alt="" draggable={false} />
+          </button>
+        ))}
+      </div>
+    </section>
   )
 }
 
