@@ -187,7 +187,11 @@ export function Catalog(): ReactNode {
     return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [copyMenuOpen])
 
-  const fullFilter = useMemo<ProductFilter>(() => ({ ...filter, q: dq }), [filter, dq])
+  // With nothing typed there is no relevance to rank by: the fullest shelves come first.
+  const fullFilter = useMemo<ProductFilter>(
+    () => (!dq.trim() && (filter.sort ?? 'relevance') === 'relevance' ? { ...filter, q: dq, sort: 'stock', sortDir: 'desc' } : { ...filter, q: dq }),
+    [filter, dq]
+  )
   const hasActiveFilter = Boolean(
     dq.trim() ||
       Object.entries(filter).some(([key, value]) => key !== 'sort' && key !== 'sortDir' && (Array.isArray(value) ? value.some(Boolean) : Boolean(value)))
