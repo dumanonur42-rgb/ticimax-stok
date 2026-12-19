@@ -7461,14 +7461,10 @@ dialog.update-dialog {
 }
 .pcard-brand {
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }
 .pcard-sku {
   font-family: var(--mono);

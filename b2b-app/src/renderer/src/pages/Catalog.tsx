@@ -106,6 +106,28 @@ function useDebounced<T>(value: T, ms: number): T {
   return v
 }
 
+/** A brand as its logo on a plate (its name on the plate when there is no logo), with its condition beside it. */
+function BrandPlate({ brand: raw }: { brand: string }): ReactNode {
+  const brand = brandOrigin(raw)
+  const logo = brandLogo(brand.base)
+  // A short name fits inside the plate beside its emblem.
+  const brandInside = !!logo?.emblem && /^[^\s\-/().,&]{1,4}$/.test(brand.base)
+  return (
+    <>
+      {logo
+        ? <>
+          <span className={`brand-plate${logo.flag ? ' flag' : ''}`}>
+            <img src={logo.src} style={logo.size} alt="" loading="lazy" decoding="async" draggable={false} />
+            {brandInside && <b>{brand.base}</b>}
+          </span>
+          {logo.named && <span className="sr-only">{brand.base} </span>}
+        </>
+        : brand.base && <span className={`brand-plate text${brand.base.length > 7 ? ' long' : ''}`}><span>{brand.base}</span></span>}
+      {brand.condition && <span className="brand-cond">{brand.condition}</span>}
+    </>
+  )
+}
+
 export function Catalog(): ReactNode {
   const { settings, session, toast } = useApp()
   const catalogQuery = useApp((state) => state.catalogQuery)
@@ -817,7 +839,7 @@ export function Catalog(): ReactNode {
                         <div className="pcard-photo"><ProductPhoto src={p.image} /></div>
                         <div className="pcard-body">
                           <div className="pcard-top">
-                            <span className="pcard-brand" title={p.brand}>{brand.base}{brand.condition ? ` · ${brand.condition}` : ''}</span>
+                            <span className="pcard-brand" title={p.brand}><BrandPlate brand={p.brand} /></span>
                             <StockPill stock={p.stock} threshold={threshold} unit={p.unit} />
                           </div>
                           <span className="pcard-sku" title={`${p.sku} · ${p.name}`}>{p.sku}</span>
@@ -869,9 +891,6 @@ export function Catalog(): ReactNode {
                 ].filter(Boolean).join(' · ')).filter(Boolean).join(', ')
                 const shelfNames = [...new Set(locationEntries.map(({ location }) => location.shelf.trim()).filter(Boolean))]
                 const brand = brandOrigin(p.brand)
-                const logo = brandLogo(brand.base)
-                // A short one-word name fits inside the plate beside an emblem; anything longer goes after it.
-                const brandInside = !!logo?.emblem && /^[^\s\-/().,&]{1,4}$/.test(brand.base)
                 return (
                   <div
                     key={v.key}
@@ -933,16 +952,7 @@ export function Catalog(): ReactNode {
                     </div>
                     {has.has('brand') && (
                       <div className="cell muted brand-cell" role="gridcell" title={p.brand}>
-                        {logo
-                          ? <>
-                            <span className={`brand-plate${logo.flag ? ' flag' : ''}`}>
-                              <img src={logo.src} style={logo.size} alt="" loading="lazy" decoding="async" draggable={false} />
-                              {brandInside && <b>{brand.base}</b>}
-                            </span>
-                            {logo.named && <span className="sr-only">{brand.base} </span>}
-                          </>
-                          : brand.base && <span className={`brand-plate text${brand.base.length > 7 ? ' long' : ''}`}><span>{brand.base}</span></span>}
-                        {brand.condition && <span className="brand-cond">{brand.condition}</span>}
+                        <BrandPlate brand={p.brand} />
                       </div>
                     )}
                     {has.has('dims') && (
