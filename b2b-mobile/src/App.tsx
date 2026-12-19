@@ -47,6 +47,7 @@ import { androidReleasesPage, checkAndroidUpdate, checkLiveUpdate, completePendi
 import { useApp, useCart, type Tab, type ThemePreference } from './store/app'
 import { BoxBadge } from './components/BoxBadge'
 import { BrandMark } from './components/BrandMark'
+import { brandLogo } from './lib/brandLogos'
 import { ProductPhoto } from './components/ProductPhoto'
 import { locationLabel, shelfBreakdown, shelfQuantitySummary, type ShelfBreakdownItem } from '@shared/locations'
 import { GlobeScene } from './components/GlobeScene'
@@ -953,6 +954,12 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
     app.setCatalogQuery(query)
     onNavigate('products')
   }
+  const openBrand = (brands: string[]): void => {
+    const app = useApp.getState()
+    app.setCatalogFilters(brands, { dMin: null, dMax: null, DMin: null, DMax: null, bMin: null, bMax: null })
+    app.setCatalogQuery('')
+    onNavigate('products')
+  }
   const openProducts = (): void => {
     if (catalogError) onRetryCatalog()
     else onNavigate('products')
@@ -960,16 +967,21 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
   return (
     <div className="page home-page">
       <section className="home-hero">
-        <img className="home-hero-logo" src={mark} alt="" aria-hidden="true" />
-        <p className="eyebrow">{session.user.role === 'admin' ? 'YÖNETİM PANELİ' : 'BAYİ PANELİ'}</p>
-        <h1>Merhaba, <em>{greetingName}</em></h1>
-        {showCompany && <p className="home-hero-company">{customerName}</p>}
+        <div className="home-hero-head">
+          <img className="home-hero-logo" src={mark} alt="" aria-hidden="true" />
+          <div>
+            <p className="eyebrow">{session.user.role === 'admin' ? 'YÖNETİM PANELİ' : 'BAYİ PANELİ'}</p>
+            <h1>Merhaba, <em>{greetingName}</em></h1>
+            {showCompany && <p className="home-hero-company">{customerName}</p>}
+          </div>
+        </div>
         <div className="home-hero-actions">
           <button className="home-hero-search" onClick={() => onNavigate('products')}><Search size={18} aria-hidden="true" /><span>Ürün kodu veya ölçü ara</span></button>
           <button className="home-hero-cart" onClick={() => onNavigate('cart')} aria-label={`Sepet, ${cartCount} kalem`}><ShoppingCart size={20} aria-hidden="true" />{cartCount > 0 && <span>{cartCount}</span>}</button>
         </div>
       </section>
       <Showcase settings={settings} onSearch={openSearch} />
+      <HomeBrands products={products} onOpen={openBrand} />
       <CampaignProducts settings={settings} session={session} products={products} onToast={onToast} />
       <div className="summary-grid">
         <button className="summary-card" onClick={openProducts}>
@@ -1024,26 +1036,49 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
 
 function Showcase({ settings, onSearch }: { settings: Settings; onSearch: (query: string) => void }): ReactNode {
   const hero = settings.showcase?.hero
-  const tiles = (settings.showcase?.tiles ?? []).filter(bannerVisible)
+  const tiles = (settings.showcase?.tiles ?? []).filter(bannerVisible).slice(0, 2)
   if (!bannerVisible(hero) && tiles.length === 0) return null
   const banner = (item: ShowcaseBanner, kind: 'hero' | 'tile', key: number): ReactNode => {
-    const body = <>
-      {item.image && <img src={item.image} alt="" loading="lazy" draggable={false} onError={(event) => { event.currentTarget.hidden = true }} />}
+    const more = kind === 'hero' ? 'Ürünleri gör' : 'İncele'
+    return <button key={key} type="button" className={`showcase-banner ${kind}${kind === 'tile' && key === 1 ? ' warm' : ''}${item.image ? '' : ' bare'}`} onClick={() => onSearch(item.query)}>
+      {item.image && <span className="showcase-art"><img src={item.image} alt="" loading="lazy" draggable={false} onError={(event) => { event.currentTarget.parentElement!.hidden = true }} /></span>}
       <span className="showcase-copy">
         {item.label && <small>{item.label}</small>}
         {item.title && <strong>{item.title}</strong>}
         {item.text && <span>{item.text}</span>}
-        {item.query && <i>İncele <ChevronRight size={14} aria-hidden="true" /></i>}
+        <i>{more} <ChevronRight size={14} aria-hidden="true" /></i>
       </span>
       {kind === 'hero' && item.badge && <b className="showcase-badge">{item.badge}</b>}
-    </>
-    return item.query
-      ? <button key={key} type="button" className={`showcase-banner ${kind}`} onClick={() => onSearch(item.query)}>{body}</button>
-      : <div key={key} className={`showcase-banner ${kind}`}>{body}</div>
+    </button>
   }
   return <section className="showcase" aria-label="Vitrin">
     {bannerVisible(hero) && banner(hero, 'hero', -1)}
     {tiles.length > 0 && <div className={`showcase-tiles${tiles.length === 1 ? ' single' : ''}`}>{tiles.map((tile, index) => banner(tile, 'tile', index))}</div>}
+  </section>
+}
+
+/** The makers with the most products in stock, as logo tiles that open the catalog filtered to that maker. */
+function HomeBrands({ products, onOpen }: { products: Product[]; onOpen: (brands: string[]) => void }): ReactNode {
+  const brands = useMemo(() => {
+    const groups = new Map<string, { base: string; src: string; names: Set<string>; stock: number }>()
+    for (const product of products) {
+      if (!product.active || product.stock <= 0 || !product.brand) continue
+      const { base } = brandOrigin(product.brand)
+      const logo = brandLogo(base)
+      if (!logo || logo.flag) continue
+      const group = groups.get(logo.src) ?? { base, src: logo.src, names: new Set<string>(), stock: 0 }
+      group.names.add(product.brand)
+      group.stock += 1
+      groups.set(logo.src, group)
+    }
+    return [...groups.values()].sort((a, b) => b.stock - a.stock).slice(0, 8)
+  }, [products])
+  if (brands.length < 4) return null
+  return <section className="home-brands" aria-labelledby="home-brands-title">
+    <h2 id="home-brands-title">Markalar</h2>
+    <div className="home-brands-grid">
+      {brands.map((brand) => <button key={brand.src} type="button" onClick={() => onOpen([...brand.names])} aria-label={`${brand.base} ürünleri`}><img src={brand.src} alt="" loading="lazy" draggable={false} /></button>)}
+    </div>
   </section>
 }
 
