@@ -1,5 +1,11 @@
 # Sürüm notları
 
+## 1.0.13
+
+- Ana sayfa: sade karşılama satırı, yeni vitrin düzeni (ürün fotoğrafı ve yazı ayrı), kampanya kutularında fotoğraf üstte yazı altta.
+- Ana sayfada Markalar bölümü: markaya dokununca o markanın ürünleri açılır.
+- Ürünler ekranı, arama kutusu boşken en çok stoklu üründen başlar.
+
 ## 1.0.12
 
 - Ana sayfa yenilendi: Yamansa logolu karşılama bandı, arama ve sepet kısayolu, vitrin ve kampanya görselleri, kampanyalı ürünler, yeni "Bize ulaşın" alanı.
