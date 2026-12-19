@@ -7466,6 +7466,14 @@ dialog.update-dialog {
   gap: 6px;
   overflow: hidden;
 }
+/* The condition (Çıkma) always stays readable; the logo plate gives way first. */
+.pcard-brand .brand-plate {
+  flex: 0 1 68px;
+  min-width: 36px;
+}
+.pcard-brand .brand-cond {
+  flex: none;
+}
 .pcard-sku {
   font-family: var(--mono);
   font-weight: 700;
