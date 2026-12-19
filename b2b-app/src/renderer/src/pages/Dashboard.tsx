@@ -1,9 +1,10 @@
 import type { DashboardStats, Product } from '@shared/types'
 import { brandLabel } from '@shared/identity'
 import { hasPerm } from '@shared/perms'
-import { AlertTriangle, Boxes, ClipboardList, PackageCheck, PackageX, Search, ShoppingCart, UserCheck, Users } from 'lucide-react'
+import { AlertTriangle, Boxes, ClipboardList, PackageCheck, PackageX, ShoppingCart, UserCheck, Users } from 'lucide-react'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { ContactCard } from '@/components/ContactCard'
+import { CampaignProducts, ContactBand, HomeBrands, ShowcaseBanners, WelcomeBand } from '@/components/DealerHome'
 import { ProductDrawer } from '@/components/ProductDrawer'
 import { ProductEditor } from '@/components/ProductEditor'
 import { Empty, LoadError, Spinner } from '@/components/ui'
@@ -61,25 +62,13 @@ export function Dashboard(): ReactNode {
 
   if (isDealer)
     return (
-      <div className="grid" style={{ gap: 18 }}>
+      <div className="v6">
         {loadWarning}
-        <section className="hero card" aria-labelledby="welcome">
-          <div>
-            {session?.user.role === 'ara' && <span className="badge info dashboard-role-label">BAYİ PANELİ</span>}
-            <h2 id="welcome">Hoş geldiniz{session?.customer ? `, ${session.customer.name}` : ''}</h2>
-            <p className="muted">Stok kodu, ölçü (örn. 25x52x15) veya marka ile arayın; ürünü sepete ekleyip sipariş oluşturun.</p>
-            <div className="row wrap">
-              <button className="btn primary lg" onClick={() => go('catalog')}>
-                <Search size={18} aria-hidden /> Ürün ara <kbd className="kbd">Ctrl+K</kbd>
-              </button>
-              <button className="btn lg" onClick={() => go('cart')}>
-                <ShoppingCart size={18} aria-hidden /> Sepet{cartCount > 0 ? ` (${cartCount})` : ''}
-              </button>
-            </div>
-          </div>
-          <div className="hero-art" aria-hidden />
-        </section>
-        <ContactCard subtitle="Sipariş, stok ve fiyat sorularınız için WhatsApp'tan yazın veya doğrudan arayın" headingId="contact-title" />
+        <WelcomeBand name={session?.customer?.name ?? ''} cartCount={cartCount} />
+        <ShowcaseBanners />
+        <HomeBrands />
+        <CampaignProducts showPrices={showPrices} onOpen={setSelected} />
+        <ContactBand />
         <div className="grid g4">
           <Stat icon={<Boxes size={18} aria-hidden />} label="Katalogdaki ürün" value={num(stats.productCount)} onClick={() => go('catalog')} />
           <Stat icon={<PackageCheck size={18} aria-hidden />} label="Stokta" value={num(stats.inStockCount)} />
@@ -115,6 +104,7 @@ export function Dashboard(): ReactNode {
             </table>
           )}
         </section>
+        {selected && <ProductDrawer product={selected} onClose={() => setSelected(null)} showPrices={showPrices} threshold={threshold} />}
       </div>
     )
 

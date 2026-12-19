@@ -1,21 +1,24 @@
 import { type Currency, type CustomerProfile, type Settings as S, type SyncStatus, type User } from '@shared/types'
-import { Building2, Check, ChevronRight, Copy, Contrast, Database, Eye, EyeOff, LockKeyhole, Minus, Monitor, Moon, Pencil, Plus, RotateCcw, Save, Sun, Trash2, Users as UsersIcon, type LucideIcon } from 'lucide-react'
+import { Building2, Check, ChevronRight, Copy, Contrast, Database, Eye, EyeOff, Images, LockKeyhole, Minus, Monitor, Moon, Pencil, Plus, RotateCcw, Save, Sun, Trash2, Users as UsersIcon, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { Confirm, Field, Modal } from '@/components/ui'
 import { emptyUser, UserEditorModal, type UserForm } from '@/components/UserEditor'
 import { CUSTOMERS_PENDING } from '@/pages/Customers'
 import { api, onEvent } from '@/lib/api'
 import { date } from '@/lib/format'
+import { useUpdateState } from '@/components/UpdateDialog'
 import { useApp } from '@/store/app'
+import { ShowcaseEditor } from '@/components/ShowcaseEditor'
 import { brandAliasEntries, DEFAULT_BRAND_ALIASES, normalize } from '@shared/identity'
 import './settings.css'
 
-type Tab = 'gorunum' | 'profil' | 'firma' | 'marka' | 'kullanicilar' | 'veri' | 'sifre'
+type Tab = 'gorunum' | 'profil' | 'firma' | 'vitrin' | 'marka' | 'kullanicilar' | 'veri' | 'sifre'
 
 const SECTIONS: { id: Tab; label: string; hint: string; icon: LucideIcon; admin?: boolean; dealer?: boolean }[] = [
   { id: 'gorunum', label: 'Görünüm & Erişilebilirlik', hint: 'Tema, yazı ve kullanım', icon: Monitor },
   { id: 'profil', label: 'Firma bilgileri', hint: 'Firma ve iletişim bilgileri', icon: Building2, dealer: true },
   { id: 'firma', label: 'Firma & Fiyat', hint: 'Şirket ve fiyat ayarları', icon: Building2, admin: true },
+  { id: 'vitrin', label: 'Vitrin & Kampanya', hint: 'Ana sayfa fotoğrafları ve kampanyalı ürünler', icon: Images, admin: true },
   { id: 'marka', label: 'Marka eşleştirme', hint: 'Yazım farklılıklarını birleştirin', icon: Pencil, admin: true },
   { id: 'kullanicilar', label: 'Yöneticiler', hint: 'Yönetici hesapları', icon: UsersIcon, admin: true },
   { id: 'veri', label: 'Bulut & Veri', hint: 'Eşitleme ve yerel kopya', icon: Database, admin: true },
@@ -76,6 +79,7 @@ export function SettingsPage(): ReactNode {
           {tab === 'gorunum' && settings && <Appearance s={settings} />}
           {tab === 'profil' && <MyCompany />}
           {tab === 'firma' && settings && <Company s={settings} />}
+          {tab === 'vitrin' && settings && <ShowcaseEditor s={settings} />}
           {tab === 'marka' && settings && <BrandAliases s={settings} />}
           {tab === 'kullanicilar' && <section className="settings-group"><header><h3>Yöneticiler</h3><p>Uygulamayı yöneten hesaplar. Bayi girişleri Bayiler ekranında.</p></header><Users /></section>}
           {tab === 'veri' && <Data />}
@@ -141,8 +145,8 @@ function Appearance({ s }: { s: S }): ReactNode {
   const { session, updateSettings, toast, go } = useApp()
   const isAdmin = session?.user.role === 'admin'
   const [version, setVersion] = useState('—')
-  const [checking, setChecking] = useState(false)
-  const [updateStatus, setUpdateStatus] = useState('Otomatik denetim açık')
+  const update = useUpdateState()
+  const [checkError, setCheckError] = useState('')
   useEffect(() => {
     let active = true
     api('app:info', undefined)
@@ -155,19 +159,28 @@ function Appearance({ s }: { s: S }): ReactNode {
   const set = (patch: Partial<S>): void => {
     updateSettings(patch).catch((e) => toast(e.message, 'error'))
   }
-  const checkUpdates = async (): Promise<void> => {
-    setChecking(true)
-    try {
-      await api('app:checkUpdates', undefined)
-      setUpdateStatus('Denetim başlatıldı')
-    } catch (error) {
-      const message = (error as Error).message
-      setUpdateStatus(message.startsWith('Güncelleme') ? message : `Güncelleme denetlenemedi: ${message}`)
-      toast(message, 'error')
-    } finally {
-      setChecking(false)
-    }
+  const checkUpdates = (): void => {
+    setCheckError('')
+    api('app:checkUpdates', undefined).catch((error) => setCheckError((error as Error).message))
   }
+  const checking = update?.status === 'checking'
+  const updateStatus = checkError
+    ? checkError
+    : update?.storeBuild
+      ? 'Güncellemeler Microsoft Store üzerinden gelir'
+      : update?.status === 'checking'
+        ? 'Denetleniyor…'
+        : update?.status === 'available' || update?.status === 'downloading'
+          ? `Yeni sürüm ${update.version ?? ''} indiriliyor${update.percent ? ` · %${update.percent}` : '…'}`
+          : update?.status === 'downloaded'
+            ? `Yeni sürüm ${update.version ?? ''} hazır`
+            : update?.status === 'installing'
+              ? 'Güncelleme kuruluyor…'
+              : update?.status === 'error'
+                ? (update.message ?? 'Güncelleme denetlenemedi')
+                : update?.checkedAt
+                  ? `Uygulama güncel · ${new Date(update.checkedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} denetlendi`
+                  : 'Otomatik denetim açık'
   const themes: { id: S['theme']; label: string; icon: LucideIcon }[] = [
     { id: 'system', label: 'Sistem', icon: Monitor },
     { id: 'light', label: 'Açık', icon: Sun },
@@ -199,7 +212,9 @@ function Appearance({ s }: { s: S }): ReactNode {
       </section>
       <section className="settings-group">
         <header><h3>Uygulama</h3><p>Yüklü sürümü ve güncelleme durumunu görün.</p></header>
-        <div className="settings-app-row"><span><b>Sürüm {version} </b><small>{updateStatus}</small></span><button className="btn" disabled={checking} onClick={() => void checkUpdates()}>{checking ? 'Denetleniyor…' : 'Güncellemeleri denetle'}</button></div>
+        <div className="settings-app-row"><span><b>Sürüm {version} </b><small role="status">{updateStatus}</small></span>{update?.status === 'downloaded'
+          ? <button className="btn primary" onClick={() => api('app:installUpdate', undefined).catch((error) => toast((error as Error).message, 'error'))}>Yeniden başlat ve güncelle</button>
+          : <button className="btn" disabled={checking || update?.status === 'downloading' || update?.status === 'available' || update?.status === 'installing'} onClick={checkUpdates}>{checking ? 'Denetleniyor…' : 'Güncellemeleri denetle'}</button>}</div>
       </section>
     </div>
   )

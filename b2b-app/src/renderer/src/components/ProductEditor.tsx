@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Confirm, Field, Modal } from '@/components/ui'
 import { api } from '@/lib/api'
 import { num } from '@/lib/format'
+import { PhotoField } from '@/components/PhotoField'
 import { useApp } from '@/store/app'
 
 const empty = (cur: Currency): ProductInput => ({
@@ -226,6 +227,9 @@ export function ProductEditor({
         <div style={{ gridColumn: 'span 3' }}>{text('equivalents', 'Muadiller', 'Virgülle ayırın: 6205-2RS1, 6205 DDU')}</div>
         <div style={{ gridColumn: 'span 3' }}>
           <Field label="Açıklama">{(id) => <textarea id={id} className="input" rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} />}</Field>
+        </div>
+        <div style={{ gridColumn: 'span 3' }}>
+          <PhotoField label="Ürün fotoğrafı" hint="Yalnızca ürünün kendisi, beyaz zeminde; logo veya yazı olmasın." folder="urun" value={form.image} onChange={(url) => set('image', url)} />
         </div>
         <label className="check">
           <input type="checkbox" checked={!!form.active} onChange={(e) => set('active', e.target.checked ? 1 : 0)} /> Aktif (listede görünsün)

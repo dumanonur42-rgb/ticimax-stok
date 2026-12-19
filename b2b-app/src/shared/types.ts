@@ -49,6 +49,8 @@ export interface ProductFilter {
   type?: string[]
   seal?: string[]
   inStock?: boolean
+  /** Facets only: return every brand instead of the top 60. */
+  allBrands?: boolean
   dInner?: [number | null, number | null]
   dOuter?: [number | null, number | null]
   width?: [number | null, number | null]
@@ -565,6 +567,8 @@ export interface UpdateState {
   required?: boolean
   storeBuild?: boolean
   minimumVersion?: string
+  /** Time of the last completed check that found nothing newer (ms since epoch). */
+  checkedAt?: number
 }
 
 /** Sales contacts shown on the dashboard (WhatsApp + direct call). */
@@ -574,6 +578,33 @@ export const SUPPORT_CONTACTS: ReadonlyArray<{ name: string; phone: string }> = 
 ]
 
 export const SUPPORT_PHONE = SUPPORT_CONTACTS[0].phone
+
+/** One photo slot on the dealer home page; `query` is the catalog search opened when it is clicked. */
+export interface ShowcaseBanner {
+  image: string
+  /** Small heading above the title, e.g. "ARALIK KAMPANYASI". */
+  label: string
+  title: string
+  text: string
+  /** Round sticker on the large banner, e.g. "%20 İNDİRİM". */
+  badge: string
+  query: string
+}
+
+/** Dealer home page showcase, edited by admins (Ayarlar → Vitrin) and shared through the `settings` table. */
+export interface Showcase {
+  hero: ShowcaseBanner
+  tiles: ShowcaseBanner[]
+  /** Campaign products, in display order. */
+  skus: string[]
+}
+
+export const EMPTY_BANNER: ShowcaseBanner = { image: '', label: '', title: '', text: '', badge: '', query: '' }
+export const EMPTY_SHOWCASE: Showcase = { hero: EMPTY_BANNER, tiles: [EMPTY_BANNER, EMPTY_BANNER], skus: [] }
+
+export function bannerVisible(banner: ShowcaseBanner | undefined): banner is ShowcaseBanner {
+  return !!banner && !!(banner.image || banner.title)
+}
 
 export interface Settings {
   company_name: string
@@ -602,6 +633,7 @@ export interface Settings {
   /** Admin devices: keep running in the tray after the window closes and show a Windows notification on new orders. */
   background_notifications: boolean
   brand_aliases: Record<string, string>
+  showcase: Showcase
   min_version_android?: string
   min_version_ios?: string
   min_version_windows?: string

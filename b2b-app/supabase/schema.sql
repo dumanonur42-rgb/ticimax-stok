@@ -1160,3 +1160,14 @@ begin
 end $$;
 revoke execute on function public.traffic_lost_products(text, timestamptz, timestamptz) from public, anon;
 grant execute on function public.traffic_lost_products(text, timestamptz, timestamptz) to authenticated;
+
+-- Showcase and product photos: publicly readable, written only by admins.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('b2b-media', 'b2b-media', true, 5242880, array['image/jpeg', 'image/png'])
+on conflict (id) do nothing;
+drop policy if exists "b2b-media admin insert" on storage.objects;
+create policy "b2b-media admin insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'b2b-media' and public.is_admin());
+drop policy if exists "b2b-media admin delete" on storage.objects;
+create policy "b2b-media admin delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'b2b-media' and public.is_admin());
