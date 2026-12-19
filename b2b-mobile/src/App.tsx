@@ -1060,6 +1060,7 @@ function Showcase({ settings, onSearch }: { settings: Settings; onSearch: (query
 
 /** The makers with the most products in stock, as logo tiles that open the catalog filtered to that maker. */
 function HomeBrands({ products, onOpen }: { products: Product[]; onOpen: (brands: string[]) => void }): ReactNode {
+  const [all, setAll] = useState(false)
   const brands = useMemo(() => {
     const groups = new Map<string, { base: string; src: string; names: Set<string>; stock: number }>()
     for (const product of products) {
@@ -1072,13 +1073,16 @@ function HomeBrands({ products, onOpen }: { products: Product[]; onOpen: (brands
       group.stock += 1
       groups.set(logo.src, group)
     }
-    return [...groups.values()].sort((a, b) => b.stock - a.stock).slice(0, 8)
+    return [...groups.values()].sort((a, b) => b.stock - a.stock)
   }, [products])
   if (brands.length < 4) return null
   return <section className="home-brands" aria-labelledby="home-brands-title">
-    <h2 id="home-brands-title">Markalar</h2>
+    <header>
+      <h2 id="home-brands-title">Markalar</h2>
+      {brands.length > 8 && <button type="button" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Daha az göster' : `Tümü (${brands.length})`}</button>}
+    </header>
     <div className="home-brands-grid">
-      {brands.map((brand) => <button key={brand.src} type="button" onClick={() => onOpen([...brand.names])} aria-label={`${brand.base} ürünleri`}><img src={brand.src} alt="" loading="lazy" draggable={false} /></button>)}
+      {(all ? brands : brands.slice(0, 8)).map((brand) => <button key={brand.src} type="button" onClick={() => onOpen([...brand.names])} aria-label={`${brand.base} ürünleri`}><img src={brand.src} alt="" loading="lazy" draggable={false} /></button>)}
     </div>
   </section>
 }
