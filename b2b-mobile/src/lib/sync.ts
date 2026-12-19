@@ -8,11 +8,11 @@ import { catalogRequest, CatalogSyncAbortedError } from './catalogRequest'
 import { catalogStorage } from './catalogStorage'
 
 const PAGE_SIZE = 1000
-const PRODUCT_CACHE_VERSION = '2'
+const PRODUCT_CACHE_VERSION = '3'
 const PRODUCT_COLUMNS = [
   'id', 'sku', 'name', 'brand', 'category', 'type', 'seal', 'd_inner', 'd_outer', 'width',
   'stock', 'unit', 'price', 'auto_price', 'auto_price_source', 'auto_price_at', 'price_source', 'currency', 'list_price', 'card_price', 'min_order', 'shelf', 'locations',
-  'box', 'barcode', 'description', 'equivalents', 'active', 'deleted', 'updated_at'
+  'box', 'barcode', 'image', 'description', 'equivalents', 'active', 'deleted', 'updated_at'
 ].join(',')
 
 interface ProductStoragePolicy {
@@ -78,7 +78,7 @@ function toProduct(row: ProductRow, policy: ProductStoragePolicy): Product {
     locations: policy.canSeeShelf ? row.locations ?? [] : [],
     box: row.box,
     barcode: row.barcode,
-    image: '',
+    image: row.image ?? '',
     description: policy.canSeeDescription ? row.description : '',
     equivalents: row.equivalents,
     active: row.active ? 1 : 0,

@@ -9,7 +9,7 @@ import {
   Check, ClipboardList, Copy, Home, Minus, ChevronDown,
   PackageSearch, Plus, RefreshCw, Search, Send, ShoppingCart, SlidersHorizontal,
   Trash2, UserRound, X, Eye, EyeOff, WifiOff, Phone, Download,
-  Package, Table2, LayoutGrid, ArrowUp, ArrowDown, ArrowUpDown, Box, MapPin, Sparkles,
+  Package, Table2, LayoutGrid, ArrowUp, ArrowDown, ArrowUpDown, Box, MapPin, ChevronRight,
   Monitor, Moon, Sun, Building2, IdCard, Lock, LogIn, UserPlus, CircleAlert, CircleCheck, Mail
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactNode } from 'react'
@@ -30,7 +30,7 @@ import { copyToClipboard } from './lib/clipboard'
 import { openExternal } from './lib/external'
 import { dismissIOSKeyboard } from './lib/iosKeyboard'
 import { priceFor } from '@shared/price'
-import { SUPPORT_CONTACTS, type Customer, type Order, type Product, type Settings, type Session } from '@shared/types'
+import { SUPPORT_CONTACTS, bannerVisible, type Customer, type Order, type Product, type Settings, type Session, type ShowcaseBanner } from '@shared/types'
 import { compareVersions } from '@shared/version'
 import { cacheOrder, cacheOrders, cancelOrder, createOrder, dashboardOrders, deleteMyAccount, getOrder, listCustomers, listOrders, loadSettings, readCachedOrder, readCachedOrders, restoreSession, signIn, signOut, signUp } from './lib/cloud'
 import { cancelActivitySearch, flushActivity, logActivity, scheduleActivitySearch, setActivitySession } from './lib/activity'
@@ -47,6 +47,8 @@ import { androidReleasesPage, checkAndroidUpdate, checkLiveUpdate, completePendi
 import { useApp, useCart, type Tab, type ThemePreference } from './store/app'
 import { BoxBadge } from './components/BoxBadge'
 import { BrandMark } from './components/BrandMark'
+import { brandLogo } from './lib/brandLogos'
+import { ProductPhoto } from './components/ProductPhoto'
 import { locationLabel, shelfBreakdown, shelfQuantitySummary, type ShelfBreakdownItem } from '@shared/locations'
 import { GlobeScene } from './components/GlobeScene'
 import logo from './assets/logo.png'
@@ -945,6 +947,20 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
   const showCompany = normalize(customerName) !== normalize(greetingName) && normalize(customerName) !== normalize('Yamansa Rulman')
   const catalogLoading = products.length === 0 && catalogStatus === 'loading'
   const catalogError = products.length === 0 && catalogStatus === 'error'
+  const cartCount = useCart((state) => state.lines.length)
+  const openSearch = (query: string): void => {
+    if (!query.trim()) return onNavigate('products')
+    const app = useApp.getState()
+    app.setCatalogFilters([], { dMin: null, dMax: null, DMin: null, DMax: null, bMin: null, bMax: null })
+    app.setCatalogQuery(query)
+    onNavigate('products')
+  }
+  const openBrand = (brands: string[]): void => {
+    const app = useApp.getState()
+    app.setCatalogFilters(brands, { dMin: null, dMax: null, DMin: null, DMax: null, bMin: null, bMax: null })
+    app.setCatalogQuery('')
+    onNavigate('products')
+  }
   const openProducts = (): void => {
     if (catalogError) onRetryCatalog()
     else onNavigate('products')
@@ -952,11 +968,22 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
   return (
     <div className="page home-page">
       <section className="home-hero">
-        <span className="home-hero-mark"><Sparkles size={20} /></span>
-        <p className="eyebrow">{session.user.role === 'admin' ? 'YÖNETİM PANELİ' : 'BAYİ PANELİ'}</p>
-        <h1>Merhaba, {greetingName}</h1>
-        {showCompany && <p>{customerName}</p>}
+        <div className="home-hero-head">
+          <img className="home-hero-logo" src={mark} alt="" aria-hidden="true" />
+          <div>
+            <p className="eyebrow">{session.user.role === 'admin' ? 'YÖNETİM PANELİ' : 'BAYİ PANELİ'}</p>
+            <h1>Merhaba, <em>{greetingName}</em></h1>
+            {showCompany && <p className="home-hero-company">{customerName}</p>}
+          </div>
+        </div>
+        <div className="home-hero-actions">
+          <button className="home-hero-search" onClick={() => onNavigate('products')}><Search size={18} aria-hidden="true" /><span>Ürün kodu veya ölçü ara</span></button>
+          <button className="home-hero-cart" onClick={() => onNavigate('cart')} aria-label={`Sepet, ${cartCount} kalem`}><ShoppingCart size={20} aria-hidden="true" />{cartCount > 0 && <span>{cartCount}</span>}</button>
+        </div>
       </section>
+      <Showcase settings={settings} onSearch={openSearch} />
+      <HomeBrands products={products} onOpen={openBrand} />
+      <CampaignProducts settings={settings} session={session} products={products} onToast={onToast} />
       <div className="summary-grid">
         <button className="summary-card" onClick={openProducts}>
           <span className="summary-icon"><Package size={20} /></span>
@@ -977,7 +1004,7 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
         </button>
         <button className="summary-card" onClick={() => onNavigate('cart')}>
           <span className="summary-icon"><ShoppingCart size={20} /></span>
-          <span className="summary-value">{useCart.getState().lines.length}</span>
+          <span className="summary-value">{cartCount}</span>
           <span className="summary-label">Sepetteki kalem</span>
         </button>
       </div>
@@ -987,7 +1014,9 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
         <button onClick={() => onNavigate('orders')}><ClipboardList size={17} /> Siparişler</button>
       </nav>
       <section className="contacts-section">
-        <h2>Size yardımcı olalım</h2>
+        <p className="eyebrow">DESTEK</p>
+        <h2>Bize ulaşın</h2>
+        <p className="contacts-lead">Sipariş, stok ve fiyat sorularınız için WhatsApp'tan yazın veya doğrudan arayın.</p>
         <div className="contact-list">
           {SUPPORT_CONTACTS.map((contact) => {
             const digits = contact.phone.replace(/\D/g, '')
@@ -1006,6 +1035,99 @@ function HomePage({ session, settings, openOrders, products, catalogStatus, onRe
   )
 }
 
+function Showcase({ settings, onSearch }: { settings: Settings; onSearch: (query: string) => void }): ReactNode {
+  const hero = settings.showcase?.hero
+  const tiles = (settings.showcase?.tiles ?? []).filter(bannerVisible).slice(0, 2)
+  if (!bannerVisible(hero) && tiles.length === 0) return null
+  const banner = (item: ShowcaseBanner, kind: 'hero' | 'tile', key: number): ReactNode => {
+    const more = kind === 'hero' ? 'Ürünleri gör' : 'İncele'
+    return <button key={key} type="button" className={`showcase-banner ${kind}${kind === 'tile' && key === 1 ? ' warm' : ''}${item.image ? '' : ' bare'}`} onClick={() => onSearch(item.query)}>
+      {item.image && <span className="showcase-art"><img src={item.image} alt="" loading="lazy" draggable={false} onError={(event) => { event.currentTarget.parentElement!.hidden = true }} /></span>}
+      <span className="showcase-copy">
+        {item.label && <small>{item.label}</small>}
+        {item.title && <strong>{item.title}</strong>}
+        {item.text && <span>{item.text}</span>}
+        <i>{more} <ChevronRight size={14} aria-hidden="true" /></i>
+      </span>
+      {kind === 'hero' && item.badge && <b className="showcase-badge">{item.badge}</b>}
+    </button>
+  }
+  return <section className="showcase" aria-label="Vitrin">
+    {bannerVisible(hero) && banner(hero, 'hero', -1)}
+    {tiles.length > 0 && <div className={`showcase-tiles${tiles.length === 1 ? ' single' : ''}`}>{tiles.map((tile, index) => banner(tile, 'tile', index))}</div>}
+  </section>
+}
+
+/** The makers with the most products in stock, as logo tiles that open the catalog filtered to that maker. */
+function HomeBrands({ products, onOpen }: { products: Product[]; onOpen: (brands: string[]) => void }): ReactNode {
+  const [all, setAll] = useState(false)
+  const brands = useMemo(() => {
+    const groups = new Map<string, { base: string; src: string; names: Set<string>; stock: number }>()
+    for (const product of products) {
+      if (!product.active || product.stock <= 0 || !product.brand) continue
+      const { base } = brandOrigin(product.brand)
+      const logo = brandLogo(base)
+      if (!logo || logo.flag) continue
+      const group = groups.get(logo.src) ?? { base, src: logo.src, names: new Set<string>(), stock: 0 }
+      group.names.add(normalize(base))
+      group.stock += 1
+      groups.set(logo.src, group)
+    }
+    return [...groups.values()].sort((a, b) => b.stock - a.stock)
+  }, [products])
+  if (brands.length < 4) return null
+  return <section className="home-brands" aria-labelledby="home-brands-title">
+    <header>
+      <h2 id="home-brands-title">Markalar</h2>
+      {brands.length > 8 && <button type="button" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Daha az göster' : `Tümü (${brands.length})`}</button>}
+    </header>
+    <div className="home-brands-grid">
+      {(all ? brands : brands.slice(0, 8)).map((brand) => <button key={brand.src} type="button" onClick={() => onOpen([...brand.names])} aria-label={`${brand.base} ürünleri`}><img src={brand.src} alt="" loading="lazy" draggable={false} /></button>)}
+    </div>
+  </section>
+}
+
+function CampaignProducts({ settings, session, products, onToast }: { settings: Settings; session: Session; products: Product[]; onToast: (message: string) => void }): ReactNode {
+  const setSheet = useApp((state) => state.setSheet)
+  const setSelectedProduct = useApp((state) => state.setSelectedProduct)
+  const key = (settings.showcase?.skus ?? []).join('\n')
+  const campaign = useMemo(() => {
+    const wanted = key ? key.split('\n') : []
+    if (wanted.length === 0) return []
+    const order = new Map(wanted.map((sku, index) => [normalize(sku), index]))
+    const exact = new Set(wanted.map((sku) => sku.toLocaleUpperCase('tr')))
+    const rank = (product: Product): number => (exact.has(product.sku.toLocaleUpperCase('tr')) ? 0 : 2) + (product.stock > 0 ? 0 : 1)
+    const seen = new Set<string>()
+    return products
+      .filter((product) => product.active && order.has(normalize(product.sku)))
+      .sort((a, b) => (order.get(normalize(a.sku)) ?? 0) - (order.get(normalize(b.sku)) ?? 0) || rank(a) - rank(b))
+      .filter((product) => !seen.has(normalize(product.sku)) && !!seen.add(normalize(product.sku)))
+  }, [key, products])
+  if (campaign.length === 0) return null
+  const showPrices = settings.show_prices_to_dealers !== false || hasPerm(session.user, 'prices')
+  return <section className="campaign" aria-labelledby="campaign-title">
+    <h2 id="campaign-title">Kampanyalı ürünler</h2>
+    <div className="campaign-rail">
+      {campaign.map((product) => {
+        const price = showPrices ? product.price : null
+        const list = product.list_price
+        const off = price != null && price > 0 && list != null && list > price && product.price_source !== 'auto' ? Math.round((1 - price / list) * 100) : 0
+        const inStock = product.stock > 0
+        return <article key={product.id} className="campaign-card">
+          <button type="button" className="campaign-main" onClick={() => { setSelectedProduct(product); setSheet('detail') }} aria-label={`${product.sku} ürün ayrıntıları`}>
+            {off > 0 && <span className="campaign-off">%{off} indirim</span>}
+            <ProductPhoto src={product.image} className="campaign-photo" />
+            <span className="campaign-top"><BrandMark brand={product.brand} empty="—" /><small className={inStock ? '' : 'out'}>{inStock ? 'Stokta' : 'Stokta yok'}</small></span>
+            <strong className="product-sku">{product.sku}</strong>
+            {showPrices && <span className="campaign-price">{off > 0 && <s>{money(list, product.currency)}</s>}<b>{displayPrice(price, product.currency)}</b></span>}
+          </button>
+          <ProductAddButton variant="button" product={product} qty={Math.max(1, product.min_order)} onToast={onToast} />
+        </article>
+      })}
+    </div>
+  </section>
+}
+
 function WhatsAppIcon(): ReactNode {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
 }
@@ -1017,7 +1139,8 @@ function ProductsPage({ entries, variantIndex, settings, session, loading, onToa
   const setSelectedProduct = useApp((state) => state.setSelectedProduct)
   const selectedBrands = useApp((state) => state.catalogBrands)
   const dims = useApp((state) => state.catalogDimensions)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => useApp.getState().catalogQuery)
+  useEffect(() => { useApp.getState().setCatalogQuery('') }, [])
   const [inStock, setInStock] = useState(false)
   const [view, setView] = useState<'table' | 'card'>(() => {
     try { return localStorage.getItem('yb2b.productView') === 'card' ? 'card' : 'table' } catch { return 'table' }
@@ -1034,7 +1157,8 @@ function ProductsPage({ entries, variantIndex, settings, session, loading, onToa
     return cancelActivitySearch
   }, [query])
   const results = useMemo(() => {
-    if (!sort) return searchResult.matches
+    // With nothing typed there is no relevance to rank by: the fullest shelves come first.
+    if (!sort) return query.trim() ? searchResult.matches : [...searchResult.matches].sort((a, b) => b.stock - a.stock)
     const direction = sort.direction === 'asc' ? 1 : -1
     return [...searchResult.matches].sort((a, b) => {
       const left = a[sort.key]
@@ -1044,7 +1168,7 @@ function ProductsPage({ entries, variantIndex, settings, session, loading, onToa
         : Number(left ?? 0) - Number(right ?? 0)
       return comparison * direction
     })
-  }, [searchResult.matches, sort])
+  }, [searchResult.matches, sort, query])
   const searchMs = searchResult.elapsed
   const getItemKey = useCallback((index: number) => results[index].id, [results])
   const virtualizer = useVirtualizer({
@@ -1138,7 +1262,7 @@ function ProductTableRow({ product, variantIndex, settings, showPrices, canShelf
   const price = displayPrice(product.price, product.currency)
 
   return <div key={product.id} ref={measure} data-index={index} role="row" tabIndex={0} aria-label={`${product.sku}, ${brandLabel(product.brand)}${box ? `, Kutu: ${box}` : ''}, ayrıntıları aç`} onClick={onOpen} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onOpen() } }} className={`catalog-table-row ${showPrices ? '' : 'no-price'} ${canShelf ? 'has-shelf' : ''} ${index % 2 === 1 ? 'is-alt' : ''}`} style={{ transform: `translateY(${start}px)` }}>
-    <div role="cell" className="sku-col"><strong className="table-sku">{product.sku}</strong><div className="sku-subline"><BoxBadge box={box} compact />{dimensions.some((value) => value !== null) && <small>{dimensions.map((value) => value === null ? '—' : num(value)).join('×')} mm</small>}</div></div>
+    <div role="cell" className="sku-col"><ProductPhoto src={product.image} className="table-photo" /><strong className="table-sku">{product.sku}</strong><div className="sku-subline"><BoxBadge box={box} compact />{dimensions.some((value) => value !== null) && <small>{dimensions.map((value) => value === null ? '—' : num(value)).join('×')} mm</small>}</div></div>
     <div role="cell" className="brand-col" title={product.brand}><BrandMark brand={product.brand} empty="—" /></div>
     <div role="cell" className="stock-col"><span className={`stock-badge ${stockClass}`}>{num(product.stock)}</span></div>
     <div role="cell" className="box-col">{box ? <BoxBadge box={box} /> : '—'}</div>
@@ -1262,6 +1386,7 @@ function ProductCard({ product, variantIndex, settings, showPrices, canShelf, on
   return (
     <article className="product-card">
       <button type="button" className="product-main" onClick={onOpen} aria-label={`${product.sku}, ${brandLabel(product.brand)}${box ? `, Kutu: ${box}` : ''} ürün ayrıntıları`}>
+        <ProductPhoto src={product.image} className="product-photo" />
         <div className="product-topline"><strong className="product-sku">{product.sku}</strong><span className={`stock-badge ${stockClass}`}>{num(product.stock)} <small>{product.unit || 'Adet'}</small></span></div>
         <div className="product-brand"><BrandMark brand={product.brand} empty="Marka belirtilmemiş" /></div>
         {(product.d_inner !== null || product.d_outer !== null || product.width !== null) && <div className="product-dims">{num(product.d_inner)} × {num(product.d_outer)} × {num(product.width)} <small>mm</small></div>}
@@ -1421,6 +1546,7 @@ function ProductDetail({ product, variantIndex, settings, session, copySheetOpen
   return (
     <>
     <Sheet title="Ürün bilgisi" onClose={onClose}>
+      {product.image && <ProductPhoto src={product.image} className="detail-photo" />}
       <div className="detail-product-header">
         <div className="detail-heading">
           <strong className="product-sku">{product.sku}</strong>

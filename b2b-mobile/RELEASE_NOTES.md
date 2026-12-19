@@ -1,5 +1,20 @@
 # Sürüm notları
 
+## 1.0.14
+
+- Ana sayfadaki Markalar bölümü "Tümü" düğmesiyle genişler ve stokta ürünü olan tüm markaları gösterir.
+
+## 1.0.13
+
+- Ana sayfa: sade karşılama satırı, yeni vitrin düzeni (ürün fotoğrafı ve yazı ayrı), kampanya kutularında fotoğraf üstte yazı altta.
+- Ana sayfada Markalar bölümü: markaya dokununca o markanın ürünleri açılır.
+- Ürünler ekranı, arama kutusu boşken en çok stoklu üründen başlar.
+
+## 1.0.12
+
+- Ana sayfa yenilendi: Yamansa logolu karşılama bandı, arama ve sepet kısayolu, vitrin ve kampanya görselleri, kampanyalı ürünler, yeni "Bize ulaşın" alanı.
+- Ürün listesinde (Tablo ve Kart) ve ürün bilgisinde ürün fotoğrafları; fotoğrafı olmayan üründe sade bir işaret gösterilir.
+
 ## 1.0.10
 
 - Giriş ekranı yenilendi; uygulamadan "Kayıt ol" ile bayilik başvurusu yapılabilir.
