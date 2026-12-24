@@ -462,15 +462,16 @@ language plpgsql security definer set search_path = public as $$
 declare remembered text;
 begin
   -- An upsert that empties the photo of a live product is a deliberate removal, not a re-import.
-  if new.image <> '' or new.deleted or exists (select 1 from products where key_norm = new.key_norm) then return new; end if;
+  if new.image <> '' or new.deleted or exists (select 1 from products where key_norm = new.key_norm and not deleted) then return new; end if;
   select image into remembered from product_images where key_norm = new.key_norm;
-  if remembered is null then
+  -- An empty remembered photo marks a deliberate removal: no fallback to a sibling.
+  if not found then
     -- Same code and brand in another packaging shares the photo.
     select image into remembered from product_images
-      where sku_brand = split_part(new.key_norm, '|', 1) || '|' || split_part(new.key_norm, '|', 2)
+      where sku_brand = split_part(new.key_norm, '|', 1) || '|' || split_part(new.key_norm, '|', 2) and image <> ''
       order by updated_at desc limit 1;
   end if;
-  if remembered is not null then new.image := remembered; end if;
+  if remembered <> '' then new.image := remembered; end if;
   return new;
 end $$;
 -- Named to run after `products_fill_key` (same-event triggers fire in name order).
@@ -487,8 +488,8 @@ begin
       values (new.key_norm, split_part(new.key_norm, '|', 1) || '|' || split_part(new.key_norm, '|', 2), new.image)
       on conflict (key_norm) do update set image = excluded.image, sku_brand = excluded.sku_brand, updated_at = now()
       where product_images.image is distinct from excluded.image;
-  elsif tg_op = 'UPDATE' and old.image <> '' then
-    delete from product_images where key_norm = new.key_norm;
+  elsif tg_op = 'UPDATE' and old.image <> '' and not old.deleted then
+    update product_images set image = '', updated_at = now() where key_norm = new.key_norm;
   end if;
   return null;
 end $$;
