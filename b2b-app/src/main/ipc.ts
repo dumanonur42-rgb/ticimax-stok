@@ -70,7 +70,8 @@ import {
 import { seedDemo } from './repo/seed'
 import { getSettings, isLocalSetting, pullSettings, setLiveExchangeRates, setLocalSettings, setSettings } from './repo/settings'
 import { approveUser, attachUser, changePassword, createDealerAccount, currentSession, deleteUser, isTransientRestoreError, listUsers, login, logout, registerUser, rememberedSession, revealPassword, saveUser, trySilentReauth } from './repo/users'
-import { requestUpdateCheck, updateState } from './updater'
+import { installUpdateNow, requestUpdateCheck, updateState } from './updater'
+import { uploadMedia } from './media'
 
 let session: Session | null = null
 let sessionExpiredNotice: string | null = null
@@ -1284,6 +1285,16 @@ export function registerIpc(onSetupError: (step: string, error: unknown) => void
 
   handle('app:info', () => ({ version: app.getVersion(), dbPath: dbPath(), platform: process.platform }))
   handle('app:checkUpdates', () => requestUpdateCheck())
+  handle('app:installUpdate', () => installUpdateNow())
+  handle('media:upload', async (folder, e) => {
+    requireAdmin()
+    const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender)!, {
+      properties: ['openFile'],
+      filters: [{ name: 'Fotoğraf', extensions: ['jpg', 'jpeg', 'png'] }]
+    })
+    if (r.canceled || !r.filePaths[0]) return null
+    return uploadMedia(folder, r.filePaths[0])
+  })
   handle('app:openPath', () => {
     requireAdmin()
     void shell.openPath(dirname(dbPath()))

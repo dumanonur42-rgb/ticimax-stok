@@ -1,4 +1,4 @@
-import { SUPPORT_PHONE, type Settings } from '@shared/types'
+import { EMPTY_SHOWCASE, SUPPORT_PHONE, type Settings } from '@shared/types'
 import { configurePermRestrictions } from '@shared/perms'
 import { DEFAULT_BRAND_ALIASES } from '@shared/identity'
 import { cloud, must, mustVoid } from '../cloud/client'
@@ -27,7 +27,8 @@ export const DEFAULT_SETTINGS: Settings = {
   reduce_motion: false,
   density: 'comfortable',
   background_notifications: true,
-  brand_aliases: DEFAULT_BRAND_ALIASES
+  brand_aliases: DEFAULT_BRAND_ALIASES,
+  showcase: EMPTY_SHOWCASE
 }
 
 /** Per-device preferences; everything else is shared company-wide through the cloud `settings` table. */

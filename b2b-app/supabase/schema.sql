@@ -445,6 +445,62 @@ begin
 end $$;
 revoke execute on function public.release_deleted_keys(text[]) from anon;
 
+-- Product photos outlive the product rows: "Ürün listesini sil" + a fresh stock import (or a replace import) recreates
+-- every row without `image`. The photo of each identity is remembered here and put back when the product returns.
+create table if not exists public.product_images (
+  key_norm text primary key,
+  sku_brand text not null,
+  image text not null,
+  updated_at timestamptz not null default now()
+);
+create index if not exists product_images_sku_brand on public.product_images (sku_brand, updated_at desc);
+alter table public.product_images enable row level security;
+revoke all on public.product_images from anon, authenticated;
+
+create or replace function public.products_image_restore() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare remembered text;
+begin
+  -- An upsert that empties the photo of a live product is a deliberate removal, not a re-import.
+  if new.image <> '' or new.deleted or exists (select 1 from products where key_norm = new.key_norm and not deleted) then return new; end if;
+  select image into remembered from product_images where key_norm = new.key_norm;
+  -- An empty remembered photo marks a deliberate removal: no fallback to a sibling.
+  if not found then
+    -- Same code and brand in another packaging shares the photo.
+    select image into remembered from product_images
+      where sku_brand = split_part(new.key_norm, '|', 1) || '|' || split_part(new.key_norm, '|', 2) and image <> ''
+      order by updated_at desc limit 1;
+  end if;
+  if remembered <> '' then new.image := remembered; end if;
+  return new;
+end $$;
+-- Named to run after `products_fill_key` (same-event triggers fire in name order).
+drop trigger if exists products_image_restore on public.products;
+create trigger products_image_restore before insert on public.products
+  for each row execute function public.products_image_restore();
+
+create or replace function public.products_image_remember() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.deleted or new.key_norm like '%~%' then return null; end if;
+  if new.image <> '' then
+    insert into product_images (key_norm, sku_brand, image)
+      values (new.key_norm, split_part(new.key_norm, '|', 1) || '|' || split_part(new.key_norm, '|', 2), new.image)
+      on conflict (key_norm) do update set image = excluded.image, sku_brand = excluded.sku_brand, updated_at = now()
+      where product_images.image is distinct from excluded.image;
+  elsif tg_op = 'UPDATE' and old.image <> '' and not old.deleted then
+    update product_images set image = '', updated_at = now() where key_norm = new.key_norm;
+  end if;
+  return null;
+end $$;
+drop trigger if exists products_image_remember on public.products;
+create trigger products_image_remember after insert or update of image, key_norm on public.products
+  for each row execute function public.products_image_remember();
+insert into public.product_images (key_norm, sku_brand, image)
+  select key_norm, split_part(key_norm, '|', 1) || '|' || split_part(key_norm, '|', 2), image
+  from public.products where image <> '' and not deleted and key_norm not like '%~%'
+  on conflict (key_norm) do nothing;
+
 -- Merges duplicate products into one: order lines are re-pointed to the surviving row, stock is summed,
 -- the surviving row takes the chosen field values (p_patch) and the sources are soft-deleted.
 -- Source key_norm values get a "~<id>" suffix so the survivor may adopt one of their identities.
@@ -1160,3 +1216,14 @@ begin
 end $$;
 revoke execute on function public.traffic_lost_products(text, timestamptz, timestamptz) from public, anon;
 grant execute on function public.traffic_lost_products(text, timestamptz, timestamptz) to authenticated;
+
+-- Showcase and product photos: publicly readable, written only by admins.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('b2b-media', 'b2b-media', true, 5242880, array['image/jpeg', 'image/png'])
+on conflict (id) do nothing;
+drop policy if exists "b2b-media admin insert" on storage.objects;
+create policy "b2b-media admin insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'b2b-media' and public.is_admin());
+drop policy if exists "b2b-media admin delete" on storage.objects;
+create policy "b2b-media admin delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'b2b-media' and public.is_admin());

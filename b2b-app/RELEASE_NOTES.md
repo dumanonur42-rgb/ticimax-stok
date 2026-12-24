@@ -4,6 +4,27 @@ Her sürüm `## <sürüm>` başlığı altında, kullanıcıya yönelik Türkçe
 Bu bölüm CI tarafından GitHub Release açıklamasına kopyalanır; uygulama içinde gösterilmez. Yalnızca yöneticiyi ilgilendiren maddeler
 `[yönetici]` ile başlar; bayilere gösterilmez. Bayiyi ilgilendiren madde yoksa bölüm boş kalır.
 
+## 1.0.50
+
+- Ana sayfadaki Markalar bölümü "Tüm markalar" düğmesiyle genişler ve stokta ürünü olan tüm markaları gösterir.
+- Dış adresten bağlanan ürün fotoğrafları artık görünür.
+- Dar kartlarda "Çıkma" etiketi kırpılmaz.
+
+## 1.0.49
+
+- Ana sayfada Markalar şeridi: markaya tıklayınca o markanın ürünleri açılır.
+- Ürünler ekranı, arama kutusu boşken en çok stoklu üründen başlar; arama yazılınca uygunluk sıralamasına döner.
+- Kart görünümünde markalar logolarıyla gösterilir.
+
+## 1.0.48
+
+- Ana sayfa yenilendi: yeni karşılama alanı ve içinden ürün arama, vitrin ve kampanya alanları, kampanyalı ürünler, yeni "Bize ulaşın" bölümü.
+- Ürünler ekranında ürün fotoğrafları ve Liste / Kart görünümü arasında geçiş düğmesi.
+- "Güncellemeleri denetle" artık sonucu gösterir: uygulama güncel, yeni sürüm indiriliyor, hazır ya da hata. Yeni sürüm hazırsa "Yeniden başlat ve güncelle" düğmesi çıkar.
+- Güncelleme denetiminin zaman zaman hata vermesi düzeltildi.
+- [yönetici] Ayarlar → Vitrin & Kampanya: ana sayfadaki vitrin fotoğrafı, iki kampanya kutusu ve kampanyalı ürün kodları buradan girilir.
+- [yönetici] Ürün düzenleme ekranından ürüne fotoğraf yüklenir.
+
 ## 1.0.47
 
 - [yönetici] "Bayiye bağla": kaydın telefon/e-postası bağlanan bayinin kartına taşınır; pasif bir hesap bağlanınca pasif kalır.

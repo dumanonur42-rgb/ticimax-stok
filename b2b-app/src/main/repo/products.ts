@@ -225,7 +225,7 @@ export function productFacets(f: ProductFilter): Facets {
     return db
       .prepare(
         `SELECT p.${column} value, COUNT(*) count FROM products p WHERE ${w.sql} AND p.${column} <> ''
-         GROUP BY p.${column} ORDER BY count DESC, value LIMIT 60`
+         GROUP BY p.${column} ORDER BY count DESC, value LIMIT ${col === 'brand' && f.allBrands ? 1000 : 60}`
       )
       .all(...w.params) as FacetValue[]
   }

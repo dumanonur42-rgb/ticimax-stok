@@ -9,6 +9,8 @@ import { getSettings } from './repo/settings'
 const CHECK_EVERY_MS = 30 * 60 * 1000
 const FOCUS_CHECK_MIN_GAP_MS = 10 * 60 * 1000
 const MAX_RETRY_MS = 30 * 60 * 1000
+const RELEASE_REPO = 'dumanonur42-rgb/ticimax-stok'
+const DESKTOP_TAG = /^b2b-v\d+\.\d+\.\d+$/
 
 let state: UpdateState = { status: 'idle', current: app.getVersion() }
 let lastCheckAt = 0
@@ -66,8 +68,22 @@ export function updateState(): UpdateState {
   }
 }
 
+/** Manual check from Ayarlar: unlike the background check it also retries after an earlier error. */
 export function requestUpdateCheck(): void {
+  if (process.windowsStore) throw new Error('Güncellemeler Microsoft Store üzerinden gelir.')
+  if (!app.isPackaged) throw new Error('Güncelleme yalnızca kurulu uygulamada denetlenir.')
+  if (retryTimer) {
+    clearTimeout(retryTimer)
+    retryTimer = null
+  }
   checkForUpdates()
+}
+
+export function installUpdateNow(): void {
+  if (!downloaded || installing) return
+  installing = true
+  set({ status: 'installing' })
+  installDownloadedUpdate()
 }
 
 /** Store (AppX) installs are updated by the Microsoft Store itself; the GitHub updater must stay off there. */
@@ -87,11 +103,36 @@ export function checkForUpdates(): void {
   if (!selfUpdating()) return
   if (state.status === 'checking' || state.status === 'available' || state.status === 'downloading' || state.status === 'downloaded' || state.status === 'installing') return
   lastCheckAt = Date.now()
-  autoUpdater.checkForUpdates().catch((error: Error) => {
-    console.warn('Güncelleme denetimi başarısız.', error)
-    set({ status: 'error', message: `Güncelleme denetlenemedi: ${error.message}` })
-    retrySilently()
-  })
+  set({ status: 'checking', message: undefined })
+  pinDesktopRelease()
+    .then(() => autoUpdater.checkForUpdates())
+    .catch((error: Error) => {
+      console.warn('Güncelleme denetimi başarısız.', error)
+      set({ status: 'error', message: `Güncelleme denetlenemedi: ${error.message}` })
+      retrySilently()
+    })
+}
+
+/**
+ * The repository also publishes Android / mobile-web releases. electron-updater reads GitHub's "latest release",
+ * which has no `latest.yml` whenever one of those is newer, so the feed is pinned to the newest `b2b-v*` release.
+ * When the release list cannot be read the built-in GitHub lookup is used unchanged.
+ */
+async function pinDesktopRelease(): Promise<void> {
+  try {
+    const response = await fetch(`https://api.github.com/repos/${RELEASE_REPO}/releases?per_page=30`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: AbortSignal.timeout(10_000)
+    })
+    if (!response.ok) return
+    const releases = (await response.json()) as { tag_name: string; draft: boolean; prerelease: boolean; assets: { name: string }[] }[]
+    const newest = releases
+      .filter((r) => !r.draft && !r.prerelease && DESKTOP_TAG.test(r.tag_name) && r.assets.some((a) => a.name === 'latest.yml'))
+      .sort((a, b) => compareVersions(b.tag_name.replace('b2b-v', ''), a.tag_name.replace('b2b-v', '')))[0]
+    if (newest) autoUpdater.setFeedURL({ provider: 'generic', url: `https://github.com/${RELEASE_REPO}/releases/download/${newest.tag_name}` })
+  } catch (error) {
+    console.warn('Sürüm listesi okunamadı; varsayılan güncelleme kaynağı kullanılıyor.', error)
+  }
 }
 
 function checkOnFocus(): void {
@@ -121,7 +162,7 @@ export function startUpdater(): void {
   autoUpdater.on('checking-for-update', () => set({ status: 'checking' }))
   autoUpdater.on('update-not-available', () => {
     retryDelay = 30_000
-    set({ status: 'idle', version: undefined, percent: undefined })
+    set({ status: 'idle', version: undefined, percent: undefined, message: undefined, checkedAt: Date.now() })
   })
   autoUpdater.on('update-available', (info) => set({ status: 'downloading', version: info.version, percent: 0 }))
   autoUpdater.on('download-progress', (p) => set({ status: 'downloading', percent: Math.round(p.percent) }))

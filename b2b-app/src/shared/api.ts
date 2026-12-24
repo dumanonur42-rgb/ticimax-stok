@@ -133,6 +133,9 @@ export interface ApiMap {
   'app:discardFailedOps': [void, number]
   'app:openPath': [string, void]
   'app:openExternal': [string, void]
+  'app:installUpdate': [void, void]
+  /** Admin picks an image; it is downscaled, uploaded and its public URL returned (null = cancelled). */
+  'media:upload': ['vitrin' | 'urun', string | null]
   'app:openStoreUpdates': [void, void]
   'app:checkUpdates': [void, void]
   'app:seedDemo': [number, number]
