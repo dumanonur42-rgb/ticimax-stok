@@ -2,6 +2,8 @@ function YO(){
 var T=document.querySelector('#divOnyazi table');if(!T||T.__yo)return;
 var c=[].slice.call(T.querySelectorAll('td')).map(function(td){var s=td.querySelector('strong,b');if(!s)return null;var l=s.textContent.replace(/:\s*$/,'').trim(),v=td.textContent.replace(s.textContent,'').trim();return l&&v?{l:l,v:v}:null});
 if(!c.length||c.indexOf(null)>-1)return;T.__yo=1;
+var h1=(document.querySelector('.ProductName h1,h1')||{}).textContent||'';
+if(document.querySelector('.ymg.ydmod')&&/krom kapl[iı] ind[uü]ksiyonlu mil/i.test(h1)){T.style.display='none';return}
 var ns='http://www.w3.org/2000/svg';
 var R=' stroke="#ff6b7d"';
 var I={
