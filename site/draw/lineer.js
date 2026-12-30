@@ -312,12 +312,25 @@ function bkbf(o,opt,fixed){
 /* ===== Krom kaplı mil ===== */
 function mil(o,opt){
   var d=o.dr,Lm=o.Lm;if(!(d>0&&Lm>d))return null;
-  var k=K(opt),cy=110,r=Math.min(40,Math.max(10,d*2))/2,x1=60,x2=400,c=Math.min(3,r*.25);
-  k.path('M'+(x1+c)+','+(cy-r)+'H'+(x2-c)+'L'+x2+','+(cy-r+c)+'V'+(cy+r-c)+'L'+(x2-c)+','+(cy+r)+'H'+(x1+c)+'L'+x1+','+(cy+r-c)+'V'+(cy-r+c)+'Z','#fff');
-  var m=(x1+x2)/2;k.add('<rect x="'+(m-6)+'" y="'+(cy-r-3)+'" width="12" height="'+(2*r+6)+'" fill="#fbfcfe"/>');k.path('M'+(m-6)+','+(cy-r-3)+'q4,'+(r+3)+' 0,'+(2*r+6)+'M'+(m+6)+','+(cy-r-3)+'q4,'+(r+3)+' 0,'+(2*r+6),'none',1.2);
-  k.axis(x1-10,cy,x2+10,cy);k.ext(x1,cy-r-2,x1,cy-r-28);k.ext(x2,cy-r-2,x2,cy-r-28);k.h('Lm',x1,x2,cy-r-22,f(Lm));
-  k.ext(x2+2,cy-r,x2+30,cy-r);k.ext(x2+2,cy+r,x2+30,cy+r);k.v('dr',cy-r,cy+r,x2+24,dia(d),'r');k.title(230,cy+r+30,'GÖRÜNÜŞ (ÖLÇEKSİZ)');
-  return {svg:k.svg(Math.max(200,cy+r+40)),keys:keyList(o,['dr','Lm'],{dr:'Mil Çapı (d)',Lm:'Boy (L)'})};
+  var k=K(opt),cy=112,r=15,x1=42,x2=292,c=4,b1=166,b2=190;
+  /* boy görünüşü: ortadaki kırılma, milin metre/istenen boyda geldiğini gösterir */
+  function seg(a,b){
+    k.path('M'+k.r(a+c)+','+k.r(cy-r)+'H'+k.r(b-c)+'L'+k.r(b)+','+k.r(cy-r+c)+'V'+k.r(cy+r-c)+'L'+k.r(b-c)+','+k.r(cy+r)+'H'+k.r(a+c)+'L'+k.r(a)+','+k.r(cy+r-c)+'V'+k.r(cy-r+c)+'Z','#fff');
+  }
+  seg(x1,b1);seg(b2,x2);
+  k.add('<rect x="'+k.r(b1-1)+'" y="'+k.r(cy-r-4)+'" width="'+k.r(b2-b1+2)+'" height="'+k.r(2*r+8)+'" fill="#fbfcfe" stroke="none"/>');
+  k.path('M'+k.r(b1)+','+k.r(cy-r-3)+'l6,'+k.r(r*.7)+'l-6,'+k.r(r*.7)+'l6,'+k.r(r*.7)+'l-6,'+k.r(r*.45),'none',1.3);
+  k.path('M'+k.r(b2)+','+k.r(cy-r-3)+'l6,'+k.r(r*.7)+'l-6,'+k.r(r*.7)+'l6,'+k.r(r*.7)+'l-6,'+k.r(r*.45),'none',1.3);
+  k.axis(x1-10,cy,x2+10,cy);
+  k.ext(x1,cy-r-2,x1,54);k.ext(x2,cy-r-2,x2,54);k.h('Lm',x1,x2,60,'L = '+f(Lm));
+  k.title((x1+x2)/2,178,'BOY GÖRÜNÜŞÜ');
+  /* kesit: dolu mil; çap ölçüsü yalnızca bir kez kesitte yazılır */
+  var cx=370,R=31;
+  k.circ(cx,cy,R,k.hatch(),1.7);
+  k.axis(cx-R-13,cy,cx+R+13,cy);k.axis(cx,cy-R-13,cx,cy+R+13);
+  k.add('<g class="hl" data-k="dr"><line x1="'+k.r(cx-R)+'" y1="'+k.r(cy)+'" x2="'+k.r(cx+R)+'" y2="'+k.r(cy)+'" stroke="'+k.dim+'" stroke-width="1" marker-start="url(#'+k.id+'a)" marker-end="url(#'+k.id+'a)"/><text x="'+k.r(cx)+'" y="'+k.r(cy-8)+'" fill="'+k.dim+'" font-size="12" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">'+dia(d)+'</text></g>');
+  k.title(cx,178,'KESİT');
+  return {svg:k.svg(190),keys:keyList(o,['dr','Lm'],{dr:'Mil Çapı (d)',Lm:'Boy (L)'})};
 }
 
 (window.YDRAW=window.YDRAW||{})['lineer']={

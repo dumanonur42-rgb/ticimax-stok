@@ -3,6 +3,10 @@
   "Lm": 1000,
   "dr": 6
  },
+ "/yamansa-30-mm-krom-kapli-induksiyonlu-mil": {
+  "Lm": 1000,
+  "dr": 30
+ },
  "/ff2010-0-2-ina-duz-kafes-85589": {
   "Dw": 2,
   "L": 32,
